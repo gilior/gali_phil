@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הכנה לבוחן בפילוסופיה: פיידון והגיונות</title>
+    <!-- טעינת גופן נקי וקריא בעברית -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #2563eb;
+            --primary-soft: #eff6ff;
+            --border-color: #cbd5e1;
+            --border-light: #e2e8f0;
+            --success: #15803d;
+            --success-bg: #f0fdf4;
+            --success-border: #86efac;
+            --danger: #b91c1c;
+            --danger-bg: #fef2f2;
+            --danger-border: #fca5a5;
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Heebo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            min-height: 100vh;
+            color: var(--text-main);
+            padding: 16px;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* כותרת עליונה */
+        header {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            border: 1px solid var(--border-light);
+            border-top: 4px solid var(--primary);
+        }
+
+        .header-title h1 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.25;
+            margin-bottom: 4px;
+        }
+
+        .header-title p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* כפתורים */
+        .btn {
+            border: 1px solid transparent;
+            border-radius: 8px;
+            min-height: 44px;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #172554;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-soft);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* תפריט בחירת נושאים */
+        .nav-pills {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .nav-pill {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            min-height: 56px;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 2px;
+        }
+
+        .nav-pill:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .nav-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .nav-pill .pill-count {
+            font-size: 0.78rem;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        /* סרגל התקדמות וניקוד */
+        .stats-bar {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stats-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.92rem;
+        }
+
+        .stat-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-item strong {
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* כרטיס שאלה */
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        .topic-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 0.01em;
+        }
+
+        .tag-plato {
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+
+        .tag-descartes {
+            background: #f5f3ff;
+            color: #5b21b6;
+            border: 1px solid #ddd6fe;
+        }
+
+        .tag-compare {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+        }
+
+        .question-text {
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 22px;
+            line-height: 1.55;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            border-radius: 10px;
+            min-height: 52px;
+            padding: 14px 16px;
+            text-align: right;
+            font-size: 1.02rem;
+            font-weight: 500;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            width: 100%;
+            line-height: 1.5;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--primary-soft);
+            border-color: var(--primary-light);
+        }
+
+        .option-letter {
+            background: #f1f5f9;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+            margin-top: 1px;
+        }
+
+        .option-btn.correct {
+            background: var(--success-bg);
+            border-color: var(--success);
+            color: #14532d;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            color: #ffffff;
+            border-color: var(--success);
+        }
+
+        .option-btn.wrong {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--danger);
+            color: #ffffff;
+            border-color: var(--danger);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* תיבת הסבר ומשוב */
+        .feedback-box {
+            margin-top: 22px;
+            padding: 18px 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback-box.correct {
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+        }
+
+        .feedback-box.wrong {
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+        }
+
+        .feedback-header {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .feedback-box.correct .feedback-header {
+            color: var(--success);
+        }
+
+        .feedback-box.wrong .feedback-header {
+            color: var(--danger);
+        }
+
+        .feedback-explanation {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .next-btn-wrapper {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* מצב שאלות פתוחות */
+        .open-questions-container {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .open-intro {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            border-right: 4px solid var(--primary);
+        }
+
+        .open-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        .open-q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .open-q-num {
+            background: var(--primary);
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .open-q-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .open-answer {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-right: 3px solid var(--primary-light);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            line-height: 1.65;
+            display: none;
+        }
+
+        .open-answer.visible {
+            display: block;
+        }
+
+        /* מסך סיום */
+        .results-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            display: none;
+        }
+
+        .results-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .results-subtitle {
+            font-size: 1.02rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .results-stats {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .result-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px 24px;
+            min-width: 140px;
+        }
+
+        .result-box .num {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .result-box .lbl {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .results-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* חלונית סיכום מושגים (Modal) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            border-radius: var(--radius);
+            max-width: 820px;
+            width: 100%;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 16px 22px;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .close-modal {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .modal-tabs {
+            display: flex;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            padding: 0 16px;
+            gap: 8px;
+            overflow-x: auto;
+        }
+
+        .modal-tab {
+            padding: 12px 14px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            min-height: 44px;
+        }
+
+        .modal-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .modal-body {
+            padding: 20px 22px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .concept-item {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 14px 16px;
+            border-right: 4px solid var(--primary);
+        }
+
+        .concept-title {
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .concept-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .concept-example {
+            font-size: 0.88rem;
+            background: #ffffff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            color: var(--text-main);
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+
+        /* התאמה למסכים קטנים ומובייל */
+        @media (max-width: 768px) {
+            .nav-pills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .nav-pills .nav-pill:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 10px;
+            }
+            header {
+                padding: 16px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .header-actions .btn {
+                width: 100%;
+            }
+            .header-title h1 {
+                font-size: 1.25rem;
+            }
+            .quiz-card {
+                padding: 18px 14px;
+            }
+            .question-text {
+                font-size: 1.08rem;
+            }
+            .option-btn {
+                padding: 12px;
+                font-size: 0.96rem;
+            }
+            .next-btn-wrapper .btn,
+            .results-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- כותרת עליונה -->
+    <header>
+        <div class="header-title">
+            <h1>הכנה לבוחן בפילוסופיה: פיידון והגיונות</h1>
+            <p>תרגול עיוני מעמיק על פי סיכום החומר למבחן</p>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-outline" id="open-guide-btn">סיכום מושגים</button>
+        </div>
+    </header>
+
+    <!-- בחירת מצב / קטגוריה -->
+    <nav class="nav-pills" aria-label="בחירת נושא לתרגול">
+        <button class="nav-pill active" data-category="all">
+            <span>כל הנושאים</span>
+            <span class="pill-count" id="count-all">28 שאלות</span>
+        </button>
+        <button class="nav-pill" data-category="plato">
+            <span>פיידון (אפלטון)</span>
+            <span class="pill-count" id="count-plato">11 שאלות</span>
+        </button>
+        <button class="nav-pill" data-category="descartes">
+            <span>ההגיונות (דקארט)</span>
+            <span class="pill-count" id="count-descartes">11 שאלות</span>
+        </button>
+        <button class="nav-pill" data-category="compare">
+            <span>אפלטון מול דקארט</span>
+            <span class="pill-count" id="count-compare">6 שאלות</span>
+        </button>
+        <button class="nav-pill" data-category="open">
+            <span>שאלות לבדיקה עצמית</span>
+            <span class="pill-count">8 שאלות פתוחות</span>
+        </button>
+    </nav>
+
+    <!-- סרגל התקדמות וניקוד -->
+    <div class="stats-bar" id="stats-bar">
+        <div class="stats-top">
+            <div class="stat-group">
+                <span class="stat-item">תשובות נכונות: <strong id="score-val">0</strong></span>
+                <span class="stat-item">דיוק: <strong id="accuracy-val">0%</strong></span>
+            </div>
+            <span class="stat-item" id="progress-text">שאלה 1 מתוך 28</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+    </div>
+
+    <!-- אזור החידון האמריקאי -->
+    <main class="quiz-card" id="quiz-card">
+        <span class="topic-tag tag-plato" id="question-tag">פיידון (אפלטון)</span>
+        <h2 class="question-text" id="question-text">טוען שאלה...</h2>
+        <div class="options-grid" id="options-container"></div>
+
+        <!-- תיבת הסבר ומשוב -->
+        <div class="feedback-box" id="feedback-box">
+            <div class="feedback-header" id="feedback-header"></div>
+            <p class="feedback-explanation" id="feedback-explanation"></p>
+            <div class="next-btn-wrapper">
+                <button class="btn btn-primary" id="next-question-btn">לשאלה הבאה</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- אזור שאלות פתוחות לבדיקה עצמית -->
+    <section class="open-questions-container" id="open-questions-section">
+        <div class="open-intro">
+            <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px;">
+                שאלות לבדיקה עצמית (מענה בעל פה)
+            </h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">
+                נסו לנסח תשובה מלאה ומדויקת בעל פה לפני פתיחת התשובה המוצעת מתוך הסיכום.
+            </p>
+        </div>
+        <div id="open-questions-list" style="display: flex; flex-direction: column; gap: 14px;"></div>
+    </section>
+
+    <!-- מסך סיום החידון -->
+    <section class="results-card" id="results-card">
+        <h2 class="results-title" id="results-title">סיכום התרגול</h2>
+        <p class="results-subtitle" id="results-subtitle">להלן פירוט הביצועים שלך בפרק זה:</p>
+
+        <div class="results-stats">
+            <div class="result-box">
+                <div class="num" id="final-correct">0/0</div>
+                <div class="lbl">תשובות נכונות</div>
+            </div>
+            <div class="result-box">
+                <div class="num" id="final-pct">0%</div>
+                <div class="lbl">ציון באחוזים</div>
+            </div>
+        </div>
+
+        <div class="results-actions">
+            <button class="btn btn-primary" id="restart-btn">תרגול מחדש של הפרק</button>
+            <button class="btn btn-outline" id="retry-wrong-btn" style="display: none;">
+                תרגול שאלות שגויות (<span id="wrong-count">0</span>)
+            </button>
+        </div>
+    </section>
+</div>
+
+<!-- חלונית סיכום מושגים (Modal) -->
+<div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modal-title">סיכום מושגים והשוואה</h2>
+            <button class="close-modal" id="close-guide-btn" aria-label="סגור חלונית">✕</button>
+        </div>
+        <div class="modal-tabs">
+            <button class="modal-tab active" data-guide-tab="plato">פיידון (אפלטון)</button>
+            <button class="modal-tab" data-guide-tab="descartes">ההגיונות (דקארט)</button>
+            <button class="modal-tab" data-guide-tab="compare">אפלטון מול דקארט</button>
+        </div>
+        <div class="modal-body" id="guide-body"></div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // מאגר השאלות ברמת מבחן מתקדמת (נאמן בלעדית לסיכום)
+    // ==========================================
+    const QUESTIONS_DB = [
+        // --- חלק 1: פיידון של אפלטון (11 שאלות) ---
+        {
+            id: 1,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'מדוע חבריו של סוקרטס (ביניהם סימיאס וקבס) דורשים ממנו הוכחות במהלך השיחה בכלא?',
+            options: [
+                'משום שהם אינם משוכנעים מטענתו שהנפש אכן נשארת בחיים לאחר שהגוף מת מהרעל',
+                'משום שהם סבורים שסוקרטס מפחד מהמוות ומסתיר זאת מפניהם',
+                'משום שהם מנסים לשכנע אותו להמית את עצמו לפני שיגיע השומר',
+                'משום שהם טוענים שהחושים מוכיחים שהנפש מתפוגגת מיד עם השינה'
+            ],
+            correctIndex: 0,
+            explanation: 'בסיפור המסגרת, סוקרטס רגוע ביום האחרון לחייו כי הוא מאמין שנפשו תמשיך לחיות אחרי המוות, אך חבריו (ביניהם סימיאס וקבס) אינם משוכנעים ודורשים הוכחות לכך.'
+        },
+        {
+            id: 2,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'כיצד מיישב סוקרטס את המתח שבין הגדרת הפילוסופיה כ"אימון למוות" ("השאיפה למוות") לבין האיסור על התאבדות?',
+            options: [
+                'האימון למוות הוא התמקדות בנפש ובמחשבה והתנתקות מתאוות הגוף כדי לא לפחד מהמוות, אך אסור לאדם להמית את עצמו',
+                'האימון למוות מיועד רק למי שכבר נידון למוות בכלא, ולכן לשאר בני האדם אסור להמית את עצמם',
+                'הפילוסוף שואף למות הגוף בכל רגע, אך החברים אוסרים עליו לעשות זאת לפני שיסיים להוכיח את טענותיו',
+                'המוות אינו הפרדה של הנפש מהגוף, ולכן המתת הגוף אינה מקרבת את האדם אל עולם הצורות'
+            ],
+            correctIndex: 0,
+            explanation: 'לפי סוקרטס, המוות הוא הפרדה של הנפש מהגוף, והפילוסוף מתרגל לכך כל חייו בכך שהוא מתרכז בנפש ובמחשבה ולא בתאוות הגוף; עם זאת, סוקרטס מדגיש שאין זה רצון להתאבד ואסור לאדם להמית את עצמו.'
+        },
+        {
+            id: 3,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'מהי המסקנה הלוגית שאליה מוביל "טיעון ההפכים" של סוקרטס אילו המתים לא היו חוזרים לחיים?',
+            options: [
+                'אילו לא הייתה חזרה ממוות לחיים, התהליך היה חד-כיווני ובסופו של דבר הכל היה נגמר במוות',
+                'אילו המתים לא היו חוזרים לחיים, לא היה הבדל בין ערות לבין שינה',
+                'אילו המתים לא היו חוזרים לחיים, החושים היו הופכים לדרך הבטוחה לידיעה אמיתית',
+                'אילו המתים לא היו חוזרים לחיים, הצורות עצמן היו מתכלות יחד עם הגוף'
+            ],
+            correctIndex: 0,
+            explanation: 'בטיעון ההפכים סוקרטס טוען שדברים נוצרים מהפכיהם (ערות משינה ושינה מערות). אם החיים נהיים מתים, המתים חייבים לחזור לחיים – אחרת הכל היה נגמר במוות.'
+        },
+        {
+            id: 4,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'מדוע היכולת שלנו לזהות "שוויון מושלם" כאשר אנו מביטים בשני עצים או שני מקלות מוכיחה את "טיעון ההיזכרות"?',
+            options: [
+                'משום שבמציאות אף שני עצים אינם שווים לחלוטין, ולכן הידיעה מהו שוויון מושלם מעידה שהנפש פגשה את הצורות לפני הלידה',
+                'משום שהחושים מסוגלים למדוד בדיוק מושלם כל שני מקלות בטבע ולהשוות ביניהם',
+                'משום שהעצים בטבע שייכים לעולם הצורות הקבוע ואינם משתנים לעולם',
+                'משום שהגוף מלמד את הנפש לזהות שוויון רק לאחר שהיא מתחברת אליו בלידה'
+            ],
+            correctIndex: 0,
+            explanation: 'לפי טיעון ההיזכרות, החושים אינם פוגשים בחיים דברים שווים לחלוטין (אף שני עצים או מקלות אינם שווים לחלוטין). העובדה שאנו יודעים מהו שוויון מושלם מרמזת שהנפש הכירה את "הצורות" לפני התחברותה לגוף, ולמידה היא היזכרות.'
+        },
+        {
+            id: 5,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'איזו תכונה מבדילה בין "הצורות" (כגון היופי עצמו או השוויון עצמו) לבין הדברים שאנו קולטים בחושים?',
+            options: [
+                'הצורות הן רעיונות מושלמים, קבועים ובלתי נראים הנתפסים במחשבה בלבד, ואילו הדברים המוחשיים נראים, משתנים ונובלים',
+                'הצורות משתנות בהתאם לחפץ היפה שנשבר, ואילו הדברים הנראים נשארים קבועים ונצחיים',
+                'הצורות נתפסות על ידי החושים כשמתבוננים בהן מקרוב, ואילו הדברים המשתנים נתפסים רק במחשבה',
+                'הצורות קיימות רק בתוך הגוף האנושי, ואילו הדברים המשתנים קיימים מחוץ לו'
+            ],
+            correctIndex: 0,
+            explanation: 'הצורות הן רעיונות מושלמים וקבועים, בלתי נראים, שרק המחשבה תופסת אותם (כמו היופי עצמו, שאינו הולך ונשבר כשחפץ יפה נשבר), בניגוד לדברים הנראים והמשתנים.'
+        },
+        {
+            id: 6,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'על איזה עיקרון מבוסס "טיעון הקרבה" בפיידון?',
+            options: [
+                'הנפש דומה לדברים הבלתי נראים, הקבועים והנצחיים (כמו הצורות), בעוד הגוף דומה לדברים הנראים והמתכלים – ולכן הגוף יתפוגג והנפש לא',
+                'הנפש קרובה מבחינה פיזית לאיברי המחשבה בגוף, ולכן היא מוגנת מפני התפוררות לאחר המוות',
+                'הגוף והנפש דומים שניהם לצורות הנצחיות, אך הגוף נפרד מהן באופן זמני בזמן השינה',
+                'הנפש נוצרת מתוך הגוף, ולכן ככל שהגוף מתבגר הנפש מתקרבת אל החושים'
+            ],
+            correctIndex: 0,
+            explanation: 'טיעון הקרבה משווה בין טבע הנפש לטבע הגוף: הנפש דומה לצורות (בלתי נראית, קבועה ונצחית), והגוף דומה לדברים הנראים, המשתנים והמתכלים; לכן הגוף יתפוגג והנפש לא.'
+        },
+        {
+            id: 7,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'מדוע אפלטון טוען שהחושים אינם דרך טובה להגיע לידיעה אמיתית?',
+            options: [
+                'משום שהחושים מראים לנו דברים משתנים ולא מושלמים, בעוד הידיעה האמיתית עוסקת בצורות הקבועות הנתפסות במחשבה',
+                'משום שקיים שד מתעתע שמשבש באופן שיטתי כל קלט שמגיע מן העיניים והאוזניים',
+                'משום שאין שום סימן ברור שמבדיל בין מצב של חלום לבין מצב של ערות',
+                'משום שהחושים פועלים רק כאשר הנפש נפרדת מן הגוף'
+            ],
+            correctIndex: 0,
+            explanation: 'אצל אפלטון, החושים מראים לנו דברים משתנים ולא מושלמים (כגון עצים שאינם שווים לחלוטין), ולכן אינם דרך טובה לידיעה אמיתית.'
+        },
+        {
+            id: 8,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'כיצד מסכם סוקרטס את הדיון לקראת סיום הדיאלוג "פיידון", רגע לפני שתיית הרעל?',
+            options: [
+                'הוא מסכם שהנפש מביאה חיים, ולכן אינה יכולה להיות מתה',
+                'הוא מסכם שאין ודאות מוחלטת לגבי גורל הנפש, אך כדאי לקוות לטוב',
+                'הוא מסכם שהגוף והנפש מתפוגגים יחד, ולכן אין סיבה לפחד',
+                'הוא מסכם שהספק השיטתי מוכיח שהנפש היא דבר חושב'
+            ],
+            correctIndex: 0,
+            explanation: 'בסיום השיחה סוקרטס מסכם שהנפש מביאה חיים, ולכן לא יכולה להיות מתה, ולאחר מכן הוא שותה את הרעל בשקט.'
+        },
+        {
+            id: 9,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'איזה מהמשפטים הבאים מתאר במדויק את המושג "למידה כהיזכרות"?',
+            options: [
+                'מה שאנו "לומדים" הוא בעצם דבר שהנפש כבר ידעה קודם להתחברות לגוף',
+                'למידה היא תהליך של הטלת ספק בכל אמונה שנרכשה בילדות ובניית ידע חדש מאפס',
+                'למידה מתרחשת כאשר השכל מזהה שינויים חומריים כמו שעווה הנמסה ליד האש',
+                'למידה היא היכולת לזכור את הדוגמאות שמציגים החושים בעולם הנראה'
+            ],
+            correctIndex: 0,
+            explanation: 'למידה כהיזכרות פירושה שמה שאנחנו "לומדים" בחיים הוא בעצם דבר שהנפש כבר ידעה קודם להתחברות לגוף, כאשר פגשה את הצורות.'
+        },
+        {
+            id: 10,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'מהי המשמעות הפילוסופית של ההיגד: "היופי עצמו לא הולך ונשבר כשיפה נשבר"?',
+            options: [
+                'הצורה המושלמת של היופי היא קבועה ובלתי תלויה בחפצים הנראים והמתכלים המשתתפים בה',
+                'חפצים יפים אינם יכולים להישבר באמת משום שהחושים רק מתעתעים בנו',
+                'היופי קיים רק במחשבתו של האדם המתבונן ואינו קיים כרעיון קבוע',
+                'כאשר חפץ יפה נשבר, הנפש נזכרת ביופי דרך תאוות הגוף'
+            ],
+            correctIndex: 0,
+            explanation: 'הדוגמה ממחישה את ההבדל בין הדברים הנראים והמתכלים לבין "הצורות": הצורות (כמו היופי עצמו) הן רעיונות מושלמים וקבועים שאינם מתכלים כשהדברים המוחשיים נשברים.'
+        },
+        {
+            id: 11,
+            category: 'plato',
+            tag: 'פיידון (אפלטון)',
+            question: 'מדוע סוקרטס טוען שהפילוסוף אינו אמור לפחד מן המוות?',
+            options: [
+                'משום שהמוות הוא הפרדה של הנפש מהגוף, והפילוסוף מתרכז כל חייו בנפש ובמחשבה ולא בתאוות הגוף',
+                'משום שהפילוסוף מטיל ספק בקיומו של המוות באמצעות ניסוי מחשבה',
+                'משום שהמוות מחזיר את הגוף אל מצב של ערות מתוך שינה',
+                'משום שבחלום הפילוסוף כבר חווה את המוות ורואה שאין בו סכנה'
+            ],
+            correctIndex: 0,
+            explanation: 'הפילוסוף מתרכז כל חייו בנפש ובמחשבה ולא בתאוות הגוף; מאחר שהמוות הוא הפרדה של הנפש מהגוף, הפילוסוף כבר מתאמן לכך ולכן אינו מפחד.'
+        },
+
+        // --- חלק 2: ההגיונות של דקארט (11 שאלות) ---
+        {
+            id: 12,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'מהי המטרה של דקארט בהפעלת "הספק השיטתי" (המתודה הספקנית)?',
+            options: [
+                'להשתמש בספק ככלי לבדיקה כדי לסנן אמונות שגויות מילדותו ולמצוא ידע בטוח שאפשר לבנות עליו מהיסוד',
+                'להוכיח שכל האמונות האנושיות שגויות ושאי אפשר לדעת שום דבר בוודאות',
+                'להראות שהנפש קיימת לפני הלידה ופוגשת את הצורות המושלמות',
+                'להוכיח שהשד המתעתע שולט בעולם החומרי ואינו מאפשר למחשבה לפעול'
+            ],
+            correctIndex: 0,
+            explanation: 'דקארט מבין שלמד בילדות אמונות שחלקן טעויות. הספק השיטתי הוא כלי לבדיקה – לא הסוף – שמטרתו למצוא דבר אחד בטוח שאפשר לבנות עליו ידע מהיסוד.'
+        },
+        {
+            id: 13,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'מהו הקריטריון של דקארט לפסילת אמונה במסגרת הספק השיטתי?',
+            options: [
+                'לא להאמין בשום דבר שיש עליו אפילו ספק קטן',
+                'לפסול רק אמונות שהתבררו בוודאות כשקריות בעבר',
+                'להאמין רק בדברים שרוב בני האדם מסכימים עליהם בערות',
+                'לפסול כל מחשבה שאינה נתמכת על ידי החושים'
+            ],
+            correctIndex: 0,
+            explanation: 'בספק השיטתי דקארט מחליט לא להאמין בשום דבר שיש עליו אפילו ספק קטן, כדי שרק מה שנותר בטוח לחלוטין יישאר.'
+        },
+        {
+            id: 14,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'מה נועד להדגים המשל של המגדל הרחוק הנראה עגול ומקרוב מתגלה כמרובע?',
+            options: [
+                'שהחושים יכולים לרמות ולטעות לפעמים, ולכן אין לסמוך עליהם "בעיניים עצומות"',
+                'שצורות גיאומטריות בעולם החומרי משתנות מעצמן כאשר מתקרבים אליהן',
+                'שאי אפשר להבחין בין מגדל אמיתי לבין מגדל שמופיע בחלום',
+                'שהשכל טועה בדיוק כמו החושים כאשר הוא מתבונן בחפצים רחוקים'
+            ],
+            correctIndex: 0,
+            explanation: 'המגדל הרחוק שנראה עגול ומקרוב הוא מרובע ממחיש שלפעמים החושים טועים, ולכן אין לסמוך עליהם בעיניים סגורות/עצומות.'
+        },
+        {
+            id: 15,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'מדוע "טיעון החלום" מעמיק את הספק מעבר לטעויות מקומיות של החושים?',
+            options: [
+                'משום שבחלום הכל נראה ומרגיש אמיתי ואין סימן ברור שמבדיל בין חלום לערות, ולכן אפשר להטיל ספק גם במציאות הנוכחית',
+                'משום שבחלום השד המתעתע משבש גם את חוקי החשיבה והספק',
+                'משום שחלומות מוכיחים שהנפש נפרדת מהגוף בכל לילה',
+                'משום שבחלום המגדל המרובע נראה תמיד עגול'
+            ],
+            correctIndex: 0,
+            explanation: 'בטיעון החלום דקארט מצביע על כך שבחלום הכל נראה ומרגיש אמיתי, ואין סימן ברור שמבדיל בין חלום לערות – ולכן עולה האפשרות שאולי גם עכשיו אני חולם.'
+        },
+        {
+            id: 16,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'מהו תפקידו של "השד המתעתע" במהלך הפילוסופי של דקארט?',
+            options: [
+                'זהו ניסוי מחשבה קיצוני שנועד לבדוק אם יש דבר שאפילו שד חזק ומרמה אינו יכול לעשותו לשגוי',
+                'זוהי אמונה דתית של דקארט בכך שקיים יצור המשבש את חושי האדם',
+                'זוהי הוכחה לכך שאלוהים אינו קיים ושהעולם מנוהל על ידי תעתוע',
+                'זהו הסבר לכך שהשכל אינו מסוגל לזהות את חתיכת השעווה'
+            ],
+            correctIndex: 0,
+            explanation: 'דקארט אינו מאמין שהשד באמת קיים; "השד המתעתע" הוא ניסוי מחשבה שנועד לבדוק אם ישנה אמת שאפילו שד חזק ומרמה אינו יכול לשבש.'
+        },
+        {
+            id: 17,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'מדוע אפילו השד המתעתע אינו יכול לגרום לדקארט לטעות ביחס למשפט "אני קיים" ("הקוגיטו")?',
+            options: [
+                'משום שגם אם השד מרמה אותי בכל דבר, חייב להיות מישהו שמרומה – ולכן כל עוד אני חושב או מפקפק, אני בטוח שאני קיים',
+                'משום שהשד המתעתע מסוגל לרמות רק לגבי חפצים חומריים ולא לגבי חלומות',
+                'משום שהידיעה "אני קיים" מבוססת על עדות החושים של הגוף',
+                'משום שהשד המתעתע אינו קיים במציאות ולכן אינו יכול לפעול כלל'
+            ],
+            correctIndex: 0,
+            explanation: 'זוהי הוודאות הראשונה (הקוגיטו): גם אם השד מרמה אותי בכל דבר, חייב להיות מישהו שמרומה. עצם המחשבה או הפקפוק מוכיחים שאני קיים ("אני חושב, משמע אני קיים").'
+        },
+        {
+            id: 18,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'לאחר שדקארט מוודא שהוא קיים, כיצד הוא מגדיר את מהותו ("מה אני באמת?") בשלב זה?',
+            options: [
+                'כ"דבר חושב" – מישהו שמפקפק, מבין, מאמין, רוצה וחושב (קודם כל מחשבה, לא גוף)',
+                'כחיבור בלתי נפרד של גוף חומרי ונפש בלתי נראית',
+                'כחלק מעולם הצורות הנצחיות שהנפש פגשה לפני הלידה',
+                'כיצור שהוודאות הראשונה שלו היא קיום גופו החומרי'
+            ],
+            correctIndex: 0,
+            explanation: 'לאחר שידע שהוא קיים, דקארט שואל מה הוא באמת, ומסיק שהוא "דבר חושב": מישהו שמפקפק, מבין, מאמין, רוצה וחושב – קודם כל מחשבה, לא גוף.'
+        },
+        {
+            id: 19,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'מהי המסקנה המרכזית של דקארט מניתוח "חתיכת השעווה" המתחממת ליד האש?',
+            options: [
+                'השכל (ולא החושים) הוא שמזהה שזו אותה שעווה למרות שצבעה, ריחה וצורתה השתנו – ולכן אנו מכירים את המחשבה טוב יותר מהגוף',
+                'החושים הם שמזהים את זהותה הקבועה של השעווה למרות השינויים החיצוניים',
+                'השעווה מוכיחה שכל החפצים בעולם החומרי אינם משתנים באמת',
+                'השעווה מוכיחה שהשד המתעתע משנה את תכונות החומר מול עינינו'
+            ],
+            correctIndex: 0,
+            explanation: 'כשהשעווה מתחממת ומשנה צבע, ריח וצורה, החושים קולטים תכונות חדשות לגמרי, אך השכל מזהה שזו אותה שעווה. מכאן שדקארט מסיק שאנו מכירים את המחשבה שלנו טוב יותר מהגוף.'
+        },
+        {
+            id: 20,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'על פי הסיכום, כיצד ממשיך דקארט את מהלכו ביצירה לאחר ביסוס הקוגיטו וחתיכת השעווה?',
+            options: [
+                'הוא מנסה להוכיח שאלוהים קיים ואינו מרמה, ולכן אפשר לסמוך על מה שהשכל רואה בבהירות, ולבסוף מסביר שהנפש החושבת והגוף החומרי הם שני דברים שונים',
+                'הוא חוזר בו מהספק השיטתי ומודה שהחושים הם המקור האמין ביותר לידע',
+                'הוא מסיק שהגוף והנפש הם דבר אחד ואינם יכולים להתקיים בנפרד',
+                'הוא מוכיח שהשד המתעתע חזק יותר מן השכל האנושי'
+            ],
+            correctIndex: 0,
+            explanation: 'בהמשך היצירה דקארט מנסה להוכיח שאלוהים קיים ואינו מרמה (ולכן ניתן לסמוך על מה שהשכל רואה בברירות), ובסוף מסביר שהנפש החושבת והגוף החומרי הם שני דברים שונים.'
+        },
+        {
+            id: 21,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'מדוע נכון לומר שאצל דקארט "הספק הוא כלי לבדיקה, לא הסוף"?',
+            options: [
+                'משום שמטרת הספק אינה להישאר בחוסר ידיעה, אלא לסנן כל מה שמוטל בספק כדי לחשוף אמת ודאית שעליה ניתן לבנות ידע',
+                'משום שדקארט משתמש בספק רק בתחילת היום ובסופו חוזר להאמין בכל מה שלמד בילדותו',
+                'משום שהספק נועד להוכיח שרק החושים מספקים בדיקה אמינה של המציאות',
+                'משום שהספק מיועד לבדוק אם השד המתעתע קיים בעולם החיצוני'
+            ],
+            correctIndex: 0,
+            explanation: 'הספק השיטתי אינו ספקנות ייאוש הטוענת שאי אפשר לדעת דבר, אלא מתודה (כלי בדיקה) שמטרתה למצוא את הוודאות הראשונה שממנה ניתן לבנות ידע בטוח.'
+        },
+        {
+            id: 22,
+            category: 'descartes',
+            tag: 'ההגיונות (דקארט)',
+            question: 'איזה רצף מייצג נכונה את שלבי ההתקדמות ב"הגיונות" של דקארט?',
+            options: [
+                'ספק בחושים ← טיעון החלום ← ניסוי השד המתעתע ← ודאות הקוגיטו ("אני קיים") ← הגדרת העצמי כ"דבר חושב"',
+                'ודאות הקוגיטו ← ספק בחושים ← חתיכת השעווה ← טיעון החלום ← השד המתעתע',
+                'השד המתעתע ← ספק בחושים ← טיעון החלום ← חתיכת השעווה ← ודאות קיום הגוף',
+                'טיעון החלום ← חתיכת השעווה ← ספק בחושים ← ודאות קיום אלוהים ← הקוגיטו'
+            ],
+            correctIndex: 0,
+            explanation: 'דקארט מעמיק את הספק בהדרגה (חושים ← חלום ← שד מתעתע) עד שהוא מגיע לוודאות הראשונה שאינה נשברת ("אני קיים"), וממנה מגדיר את עצמו כ"דבר חושב".'
+        },
+
+        // --- חלק 3: אפלטון מול דקארט (6 שאלות) ---
+        {
+            id: 23,
+            category: 'compare',
+            tag: 'אפלטון מול דקארט',
+            question: 'מהי נקודת המפגש המשותפת לאפלטון (בפיידון) ולדקארט (בהגיונות)?',
+            options: [
+                'שניהם קובעים שאין לסמוך רק על החושים, ושהנפש והמחשבה הן הדרך לידיעה אמיתית',
+                'שניהם פותחים בספק גורף בקיומה של הנפש ובקיומו של העולם',
+                'שניהם מבקשים להוכיח שהנפש ממשיכה לחיות לאחר מות הגוף',
+                'שניהם מבססים את הידיעה האמיתית על היזכרות בצורות מלפני הלידה'
+            ],
+            correctIndex: 0,
+            explanation: 'הדמיון המרכזי בין אפלטון לדקארט הוא ששניהם אומרים שאין לסמוך רק על החושים ושהנפש והמחשבה הן דרך לידיעה – אך הם מגיעים לכך בדרכים שונות.'
+        },
+        {
+            id: 24,
+            category: 'compare',
+            tag: 'אפלטון מול דקארט',
+            question: 'מהו ההבדל בין נקודת המוצא של אפלטון לבין נקודת המוצא של דקארט?',
+            options: [
+                'אפלטון יוצא מן הנפש ועולם הצורות שאינם מוטלים בספק, ואילו דקארט יוצא מספק גורף וחיפוש אחר דבר אחד בטוח',
+                'אפלטון יוצא מספק גורף בחושים ובמחשבה, ואילו דקארט יוצא מאמונה ודאית בעולם הצורות',
+                'אפלטון יוצא מניסוי חתיכת השעווה, ואילו דקארט יוצא מטיעון ההפכים',
+                'שניהם יוצאים מאותה נקודת מוצא של ספק שיטתי אך מגיעים למסקנות הפוכות'
+            ],
+            correctIndex: 0,
+            explanation: 'בפיידון, אפלטון יוצא מהנפש ועולם הצורות בלי לפקפק בהם; בהגיונות, דקארט יוצא מספק גורף וחיפוש אחר דבר אחד בטוח.'
+        },
+        {
+            id: 25,
+            category: 'compare',
+            tag: 'אפלטון מול דקארט',
+            question: 'כיצד נבדלת הדרך להגיע לידיעה אמיתית אצל אפלטון לעומת דקארט?',
+            options: [
+                'אצל אפלטון: במחשבה ובהיזכרות בצורות; אצל דקארט: בספק שיטתי עד שמגיעים למשהו ודאי ("אני קיים")',
+                'אצל אפלטון: באמצעות ניסוי השד המתעתע; אצל דקארט: באמצעות התבוננות בשני עצים שווים',
+                'אצל אפלטון: על ידי מדידה מדויקת בחושים; אצל דקארט: על ידי היזכרות בחיים שלפני הלידה',
+                'אצל שניהם מגיעים לידיעה אמיתית באמצעות שלילת קיומה של המחשבה'
+            ],
+            correctIndex: 0,
+            explanation: 'אפלטון מגיע לידיעה אמיתית במחשבה ובהיזכרות בצורות שהנפש פגשה לפני הלידה, ואילו דקארט מגיע לידיעה בספק שיטתי עד לוודאות של "אני קיים".'
+        },
+        {
+            id: 26,
+            category: 'compare',
+            tag: 'אפלטון מול דקארט',
+            question: 'כיצד נבדלת המטרה המרכזית של "פיידון" מן המטרה המרכזית של "ההגיונות"?',
+            options: [
+                'אפלטון רוצה להראות שהנפש נשארת אחרי המוות, ואילו דקארט רוצה להראות שיש ידע בטוח שאפשר לבנות עליו',
+                'אפלטון רוצה לבנות יסוד בטוח למדע, ואילו דקארט רוצה להוכיח שאין לפחד מהמוות',
+                'אפלטון רוצה להוכיח שהגוף אינו קיים, ואילו דקארט רוצה להוכיח שהגוף קודם למחשבה',
+                'אפלטון רוצה להוכיח את קיומו של אלוהים, ואילו דקארט רוצה להוכיח את קיומן של הצורות'
+            ],
+            correctIndex: 0,
+            explanation: 'המטרה של אפלטון בפיידון היא להראות שהנפש נשארת אחרי המוות, ואילו המטרה של דקארט בהגיונות היא להראות שיש ידע בטוח שאפשר לבנות עליו.'
+        },
+        {
+            id: 27,
+            category: 'compare',
+            tag: 'אפלטון מול דקארט',
+            question: 'מהו ההבדל הדק באופן שבו כל אחד משני הפילוסופים מציג את בעיית החושים?',
+            options: [
+                'אפלטון מדגיש שהחושים מראים דברים משתנים ולא מושלמים, ואילו דקארט מדגיש שהחושים יכולים לרמות אותנו',
+                'אפלטון טוען שהחושים תמיד מרמים, ואילו דקארט טוען שהחושים מראים דברים מושלמים וקבועים',
+                'אפלטון סומך על החושים בזמן ערות, ואילו דקארט סומך עליהם רק כשהמגדל קרוב',
+                'אין שום הבדל בניסוח או בדגש שלהם ביחס לחושים'
+            ],
+            correctIndex: 0,
+            explanation: 'על פי טבלת ההשוואה: אפלטון אומר שהחושים מראים דברים משתנים ולא מושלמים, ואילו דקארט אומר שהחושים יכולים לרמות אותנו.'
+        },
+        {
+            id: 28,
+            category: 'compare',
+            tag: 'אפלטון מול דקארט',
+            question: 'כיצד מאופיין היחס לגוף אצל אפלטון לעומת אצל דקארט?',
+            options: [
+                'אצל אפלטון: הגוף מפריע והפילוסוף מתאמן להיפרד ממנו; אצל דקארט: הגוף לא בטוח בהתחלה, והנפש (המחשבה) ידועה טוב יותר',
+                'אצל אפלטון: הגוף נצחי כמו הנפש; אצל דקארט: הגוף הוא הוודאות הראשונה שאי אפשר להטיל בה ספק',
+                'אצל אפלטון: הגוף מסייע להגיע אל הצורות; אצל דקארט: הגוף מפריע לחשוב ולכן אסור להמית אותו',
+                'אצל שניהם הגוף והנפש זהים לחלוטין ואינם ניתנים להפרדה'
+            ],
+            correctIndex: 0,
+            explanation: 'אצל אפלטון, הגוף ותאוותיו מפריעים לנפש והפילוסוף מתאמן להיפרד ממנו; אצל דקארט, קיום הגוף מוטל בספק בהתחלה ואנו מכירים את המחשבה טוב יותר מהגוף.'
+        }
+    ];
+
+    // ==========================================
+    // 8 השאלות לבדיקה עצמית מסוף הסיכום
+    // ==========================================
+    const OPEN_QUESTIONS = [
+        {
+            q: 'מה ההבדל בין "הכנה למוות" לבין רצון להתאבד, לפי סוקרטס?',
+            a: '<strong>הכנה למוות ("השאיפה למוות"):</strong> הפילוסוף מתרכז כל חייו בנפש ובמחשבה ולא בתאוות הגוף. מאחר שהמוות הוא הפרדה של הנפש מהגוף, הפילוסוף מתרגל לכך ולכן אינו מפחד מן המוות.<br><strong>לעומת רצון להתאבד:</strong> אין פירוש הדבר שרוצים למות – סוקרטס אומר במפורש שאסור לאדם להמית את עצמו.'
+        },
+        {
+            q: 'איך "טיעון ההפכים" מסייע לסוקרטס להוכיח שהנפש חיה אחרי המוות?',
+            a: 'לפי טיעון ההפכים, דברים נוצרים מהפכיהם – כפי שהערות נוצרת מהשינה והשינה מהערות. לכן, אם החיים נהיים מתים, גם המתים חייבים לחזור לחיים, שאם לא כן הכל היה נגמר במוות. מכאן שהנפש ממשיכה להתקיים.'
+        },
+        {
+            q: 'הסבירו את הדוגמה של שני המקלות השווים: מה היא מראה על "היזכרות"?',
+            a: 'בחיים עצמם איננו פוגשים בחושים בדברים שווים לחלוטין (אף שני עצים או שני מקלות אינם שווים לחלוטין), ובכל זאת אנו יודעים מהו שוויון מושלם. הדבר מרמז שהנפש הייתה קיימת לפני הלידה (קודם להתחברות לגוף) ופגשה את "הצורות", ולכן למידה היא בעצם היזכרות.'
+        },
+        {
+            q: 'מה ההבדל בין הצורות לבין הדברים שאנחנו רואים בעיניים?',
+            a: '<strong>הצורות:</strong> רעיונות מושלמים, קבועים ונצחיים (כגון היופי עצמו והשוויון עצמו), בלתי נראים, ורק המחשבה תופסת אותם (היופי עצמו אינו נשבר כשחפץ יפה נשבר).<br><strong>הדברים שאנו רואים בעיניים:</strong> דברים חומריים, נראים, משתנים, לא מושלמים ומתכלים/נובלים.'
+        },
+        {
+            q: 'למה דקארט מפקפק בכל דבר, ומה הוא רוצה למצוא בסוף?',
+            a: 'דקארט מבין שיש בו אמונות רבות שלמד בילדות שחלקן טעויות. לכן הוא מפעיל "ספק שיטתי" ככלי לבדיקה – לא להאמין בשום דבר שיש עליו אפילו ספק קטן – כדי להתחיל מהיסוד ולמצוא דבר אחד בטוח וודאי שאפשר לבנות עליו ידע.'
+        },
+        {
+            q: 'הסבירו את שלושת השלבים של הספק ב״הגיונות״: חושים, חלום, שד מתעתע.',
+            a: '<strong>1. החושים:</strong> החושים יכולים לרמות ולטעות (מגדל רחוק נראה עגול ומקרוב הוא מרובע), ולכן אין לסמוך עליהם בעיניים סגורות.<br><strong>2. טיעון החלום:</strong> בחלום הכל נראה ומרגיש אמיתי ואין סימן ברור שמבדיל בין חלום לערות, ולכן ייתכן שגם עכשיו אני חולם.<br><strong>3. השד המתעתע:</strong> ניסוי מחשבה של שד חזק ומרמה שמשבש כל מה שאני חושב (דקארט אינו מאמין שהשד באמת קיים), כדי לבדוק אם יש דבר שאפילו הוא לא יכול לעשותו לשגוי.'
+        },
+        {
+            q: 'מה הקשר בין "אני מפקפק" לבין "אני קיים"? למה השד לא יכול לשבש את זה?',
+            a: 'גם אם השד המתעתע מרמה אותי בכל דבר, חייב להיות מישהו שמרומה. עצם העובדה שאני מפקפק או חושב מוכיחה שאני קיים ("אני חושב, משמע אני קיים" / "כל עוד אני חושב שאני קיים, אני קיים"). השד אינו יכול לשבש זאת, כי אי אפשר לרמות מי שאינו קיים.'
+        },
+        {
+            q: 'הסבירו במילים שלכם: באיזה דבר אפלטון ודקארט דומים, ובאיזה דבר הם שונים?',
+            a: '<strong>הדמיון:</strong> שניהם אומרים שאין לסמוך רק על החושים, ושניהם רואים בנפש ובמחשבה את הדרך לידיעה.<br><strong>השוני:</strong> אפלטון יוצא מהנפש ועולם הצורות בלי לפקפק בהם, מגיע לידיעה דרך מחשבה והיזכרות, ורוצה להראות שהנפש נשארת אחרי המוות. דקארט יוצא מספק גורף, מגיע לידיעה דרך ספק שיטתי עד לוודאות "אני קיים" (דבר חושב), ורוצה לבסס ידע בטוח.'
+        }
+    ];
+
+    // ==========================================
+    // תוכן חלונית "סיכום מושגים" (נאמן למקור)
+    // ==========================================
+    const GUIDE_DATA = {
+        plato: [
+            { title: 'סיפור המסגרת', desc: 'סוקרטס נמצא בכלא ביום האחרון לחייו מוקף בחבריו (ביניהם סימיאס וקבס), ומסביר מדוע אינו בוכה ואינו מפחד: הנפש תמשיך לחיות גם אחרי שישתה את הרעל וימות.', ex: 'החברים אינם משוכנעים ודורשים הוכחות.' },
+            { title: 'הכנה למוות ("השאיפה למוות")', desc: 'הפילוסוף מתרכז כל חייו בנפש ובמחשבה ולא בתאוות הגוף, כלומר מתאמן להיפרד מהגוף, ולכן המוות לא מפחיד אותו. אין זה רצון להתאבד: סוקרטס אומר שאסור לאדם להמית את עצמו.', ex: 'סוקרטס רגוע בכלא, אך אוסר על פגיעה עצמית.' },
+            { title: 'החושים', desc: 'החושים מראים לנו דברים משתנים ולא מושלמים, ולכן אינם דרך טובה לידיעה אמיתית.', ex: 'אף שני עצים אינם שווים לחלוטין.' },
+            { title: 'טיעון ההפכים', desc: 'דברים נוצרים מהפכיהם: אם החיים נהיים מתים, אז גם המתים חייבים לחזור לחיים, אחרת הכל היה נגמר במוות.', ex: 'ער נהיה ישן וישן נהיה ער.' },
+            { title: 'למידה כהיזכרות', desc: 'מה שאנחנו "לומדים" הוא בעצם דבר שהנפש כבר ידעה קודם להתחברות לגוף, כאשר פגשה את הצורות לפני הלידה.', ex: 'אנו יודעים מהו שוויון מושלם, גם אם איננו רואים אותו בחיים.' },
+            { title: 'הצורות', desc: 'רעיונות מושלמים וקבועים (היופי עצמו, השוויון עצמו), בלתי נראים, ורק המחשבה תופסת אותם.', ex: 'היופי עצמו לא הולך ונשבר כשיפה נשבר.' },
+            { title: 'טיעון הקרבה והסיום', desc: 'הנפש דומה לדברים הבלתי נראים, הקבועים והנצחיים (כמו הצורות), והגוף דומה לדברים הנראים והמתכלים. לכן הגוף יתפוגג והנפש לא. בסיום: הנפש מביאה חיים ולכן לא יכולה להיות מתה.', ex: 'הנפש קרובה לדברים הנצחיים.' }
+        ],
+        descartes: [
+            { title: 'המטרה והספק השיטתי (המתודה הספקנית)', desc: 'דקארט רוצה לבנות ידע בטוח מהיסוד לאחר שהבין שלמד בילדות אמונות שחלקן טעויות. הספק השיטתי הוא כלי לבדיקה: לא להאמין בשום דבר שיש עליו אפילו ספק קטן.', ex: 'הספק הוא כלי לבדיקה, לא טענה שאי אפשר לדעת דבר.' },
+            { title: 'שלב 1: החושים', desc: 'החושים יכולים לטעות ולרמות, ולכן אין לסמוך עליהם "בעיניים עצומות / סגורות".', ex: 'מגדל רחוק נראה עגול ומקרוב הוא מרובע.' },
+            { title: 'שלב 2: טיעון החלום', desc: 'בחלום הכל נראה ומרגיש אמיתי, ואין סימן ברור שמבדיל בין חלום לערות – לכן אולי גם עכשיו אני חולם.', ex: 'אין קריטריון ודאי המפריד בין חלום לערות.' },
+            { title: 'שלב 3: השד המתעתע', desc: 'ניסוי מחשבה של שד חזק ומרמה שמשבש כל מה שאני חושב, כדי לבדוק אם יש דבר שאפילו השד לא יכול לעשותו לשגוי.', ex: 'דקארט לא מאמין באמת שהשד קיים.' },
+            { title: 'הקוגיטו ("אני קיים")', desc: 'גם אם השד מרמה אותי בכל דבר, חייב להיות מישהו שמרומה. כל עוד אני חושב או מפקפק, אני בטוח שאני קיים. זו הוודאות הראשונה שלא נשברת.', ex: '"אני חושב, משמע אני קיים" / "כל עוד אני חושב שאני קיים, אני קיים".' },
+            { title: 'דבר חושב', desc: 'מה שאני באמת: מישהו שמפקפק, מבין, מאמין, רוצה וחושב – קודם כל מחשבה, לא גוף.', ex: 'הגדרת העצמי לאחר הוודאות הראשונה.' },
+            { title: 'חתיכת השעווה והמשך היצירה', desc: 'שעווה שמתחממת משנה צבע, ריח וצורה, ועדיין השכל (לא החושים) מזהה שזו אותה שעווה – לכן אנו מכירים את המחשבה טוב יותר מהגוף. בהמשך היצירה: הוכחת קיום אלוהים שאינו מרמה, והבחנה בין הנפש החושבת לגוף החומרי.', ex: 'השכל מזהה התמדה מעבר לשינויים בחושים.' }
+        ],
+        compare: [
+            { title: 'הדמיון בין אפלטון לדקארט', desc: 'שניהם אומרים שאין לסמוך רק על החושים, ושניהם קובעים שהנפש והמחשבה הן דרך לידיעה.', ex: 'ביקורת על הסתמכות בלעדית על החושים.' },
+            { title: 'מה אומרים על החושים', desc: 'אפלטון: מראים דברים משתנים ולא מושלמים. דקארט: יכולים לרמות אותנו.', ex: 'הבחנה בדגש של כל הוגה.' },
+            { title: 'נקודת המוצא', desc: 'אפלטון: הנפש ועולם הצורות, שאינם מפקפקים בהם. דקארט: ספק גורף וחיפוש דבר אחד בטוח.', ex: 'הנחת יסוד מול ספק מתודי.' },
+            { title: 'איך מגיעים לידיעה אמיתית', desc: 'אפלטון: במחשבה ובהיזכרות בצורות. דקארט: בספק שיטתי עד שמגיעים למשהו ודאי ("אני קיים").', ex: 'היזכרות מול הקוגיטו.' },
+            { title: 'מהי הנפש או המחשבה, והיחס לגוף', desc: 'אפלטון: הנפש בלתי נראית ונצחית ודומה לצורות; הגוף מפריע והפילוסוף מתאמן להיפרד ממנו. דקארט: דבר חושב שהוודאות על קיומו היא הבטוחה ביותר; הגוף לא בטוח בהתחלה והנפש יודעת טוב יותר.', ex: 'נצחיות הנפש מול ודאות המחשבה.' },
+            { title: 'מה רוצים להראות ודוגמאות בולטות', desc: 'אפלטון: רוצה להראות שהנפש נשארת אחרי המוות (דוגמה: שני עצים שווים ורעיון השוויון המושלם). דקארט: רוצה להראות שיש ידע בטוח שאפשר לבנות עליו (דוגמה: חתיכת השעווה והשד המתעתע).', ex: 'השוואת המטרות והדוגמאות המרכזיות.' }
+        ]
+    };
+
+    // ==========================================
+    // ניהול מצב האפליקציה (State)
+    // ==========================================
+    let currentCategory = 'all';
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let correctAnswersCount = 0;
+    let answeredCount = 0;
+    let wrongQuestions = [];
+    let answeredCurrent = false;
+
+    const LETTERS = ['א', 'ב', 'ג', 'ד'];
+
+    // אלמנטים מה-DOM
+    const navPills = document.querySelectorAll('.nav-pill');
+    const statsBar = document.getElementById('stats-bar');
+    const quizCard = document.getElementById('quiz-card');
+    const openSection = document.getElementById('open-questions-section');
+    const resultsCard = document.getElementById('results-card');
+
+    const scoreVal = document.getElementById('score-val');
+    const accuracyVal = document.getElementById('accuracy-val');
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+
+    const questionTag = document.getElementById('question-tag');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackHeader = document.getElementById('feedback-header');
+    const feedbackExplanation = document.getElementById('feedback-explanation');
+    const nextQuestionBtn = document.getElementById('next-question-btn');
+
+    // אתחול שאלות פתוחות
+    function renderOpenQuestions() {
+        const list = document.getElementById('open-questions-list');
+        list.innerHTML = '';
+        OPEN_QUESTIONS.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'open-card';
+            card.innerHTML = `
+                <div class="open-q-header">
+                    <div class="open-q-num">${idx + 1}</div>
+                    <div class="open-q-title">${item.q}</div>
+                </div>
+                <button class="btn btn-secondary toggle-answer-btn" style="padding: 8px 14px; font-size: 0.9rem;">
+                    הצג תשובה מהסיכום
+                </button>
+                <div class="open-answer">${item.a}</div>
+            `;
+            const btn = card.querySelector('.toggle-answer-btn');
+            const ans = card.querySelector('.open-answer');
+            btn.addEventListener('click', () => {
+                const isVisible = ans.classList.toggle('visible');
+                btn.textContent = isVisible ? 'הסתר תשובה' : 'הצג תשובה מהסיכום';
+            });
+            list.appendChild(card);
+        });
+    }
+
+    // התחלת חידון לפי קטגוריה או רשימת שאלות מותאמת
+    function startQuiz(category, customQuestions = null) {
+        currentCategory = category;
+        navPills.forEach(p => p.classList.toggle('active', p.dataset.category === category));
+
+        if (category === 'open') {
+            statsBar.style.display = 'none';
+            quizCard.style.display = 'none';
+            resultsCard.style.display = 'none';
+            openSection.style.display = 'flex';
+            return;
+        }
+
+        openSection.style.display = 'none';
+        resultsCard.style.display = 'none';
+        statsBar.style.display = 'flex';
+        quizCard.style.display = 'block';
+
+        if (customQuestions) {
+            activeQuestions = [...customQuestions];
+        } else if (category === 'all') {
+            activeQuestions = [...QUESTIONS_DB];
+        } else {
+            activeQuestions = QUESTIONS_DB.filter(q => q.category === category);
+        }
+
+        currentIndex = 0;
+        correctAnswersCount = 0;
+        answeredCount = 0;
+        wrongQuestions = [];
+        updateStats();
+        renderQuestion();
+    }
+
+    function updateStats() {
+        scoreVal.textContent = `${correctAnswersCount} מתוך ${answeredCount}`;
+        const acc = answeredCount === 0 ? 0 : Math.round((correctAnswersCount / answeredCount) * 100);
+        accuracyVal.textContent = `${acc}%`;
+
+        const total = activeQuestions.length;
+        const currentNum = Math.min(currentIndex + 1, total);
+        progressText.textContent = `שאלה ${currentNum} מתוך ${total}`;
+        const pct = (currentIndex / total) * 100;
+        progressFill.style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+        answeredCurrent = false;
+        feedbackBox.style.display = 'none';
+        feedbackBox.className = 'feedback-box';
+
+        const q = activeQuestions[currentIndex];
+        questionTag.textContent = q.tag;
+        questionTag.className = 'topic-tag ' + (
+            q.category === 'plato' ? 'tag-plato' :
+            q.category === 'descartes' ? 'tag-descartes' : 'tag-compare'
+        );
+        questionText.textContent = q.question;
+
+        optionsContainer.innerHTML = '';
+        q.options.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerHTML = `
+                <span class="option-letter">${LETTERS[idx]}</span>
+                <span>${optText}</span>
+            `;
+            btn.addEventListener('click', () => handleAnswer(idx, btn));
+            optionsContainer.appendChild(btn);
+        });
+
+        updateStats();
+    }
+
+    function handleAnswer(selectedIndex, selectedBtn) {
+        if (answeredCurrent) return;
+        answeredCurrent = true;
+        answeredCount++;
+
+        const q = activeQuestions[currentIndex];
+        const allBtns = optionsContainer.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.disabled = true);
+
+        const isCorrect = selectedIndex === q.correctIndex;
+
+        if (isCorrect) {
+            selectedBtn.classList.add('correct');
+            correctAnswersCount++;
+            feedbackBox.classList.add('correct');
+            feedbackHeader.textContent = 'תשובה נכונה';
+        } else {
+            selectedBtn.classList.add('wrong');
+            allBtns[q.correctIndex].classList.add('correct');
+            wrongQuestions.push(q);
+            feedbackBox.classList.add('wrong');
+            feedbackHeader.textContent = 'תשובה שגויה';
+        }
+
+        feedbackExplanation.textContent = q.explanation;
+        feedbackBox.style.display = 'block';
+
+        nextQuestionBtn.textContent = currentIndex === activeQuestions.length - 1
+            ? 'לסיכום התוצאות'
+            : 'לשאלה הבאה';
+
+        updateStats();
+    }
+
+    nextQuestionBtn.addEventListener('click', () => {
+        currentIndex++;
+        if (currentIndex < activeQuestions.length) {
+            renderQuestion();
+        } else {
+            showResults();
+        }
+    });
+
+    function showResults() {
+        progressFill.style.width = '100%';
+        quizCard.style.display = 'none';
+        resultsCard.style.display = 'block';
+
+        const total = activeQuestions.length;
+        const pct = Math.round((correctAnswersCount / total) * 100);
+
+        document.getElementById('final-correct').textContent = `${correctAnswersCount}/${total}`;
+        document.getElementById('final-pct').textContent = `${pct}%`;
+
+        const titleEl = document.getElementById('results-title');
+        const subEl = document.getElementById('results-subtitle');
+
+        if (pct >= 85) {
+            titleEl.textContent = 'שליטה גבוהה בחומר';
+            subEl.textContent = 'התשובות מעידות על הבנה מדויקת של הטיעונים וההבחנות המושגיות.';
+        } else if (pct >= 60) {
+            titleEl.textContent = 'הבנה טובה – מומלץ לחזור על השגיאות';
+            subEl.textContent = 'ניתן לתרגל כעת שוב רק את השאלות שבהן נפלה טעות.';
+        } else {
+            titleEl.textContent = 'נדרשת חזרה נוספת על הסיכום';
+            subEl.textContent = 'מומלץ לעבור על "סיכום מושגים" ולתרגל שוב את השאלות.';
+        }
+
+        const retryWrongBtn = document.getElementById('retry-wrong-btn');
+        if (wrongQuestions.length > 0) {
+            retryWrongBtn.style.display = 'inline-flex';
+            document.getElementById('wrong-count').textContent = wrongQuestions.length;
+        } else {
+            retryWrongBtn.style.display = 'none';
+        }
+    }
+
+    // אירועי ניווט וכפתורי סיום
+    navPills.forEach(pill => {
+        pill.addEventListener('click', () => startQuiz(pill.dataset.category));
+    });
+
+    document.getElementById('restart-btn').addEventListener('click', () => {
+        startQuiz(currentCategory);
+    });
+
+    document.getElementById('retry-wrong-btn').addEventListener('click', () => {
+        if (wrongQuestions.length > 0) {
+            startQuiz(currentCategory, wrongQuestions);
+        }
+    });
+
+    // ==========================================
+    // חלונית סיכום מושגים (Modal)
+    // ==========================================
+    const guideModal = document.getElementById('guide-modal');
+    const guideBody = document.getElementById('guide-body');
+    const modalTabs = document.querySelectorAll('.modal-tab');
+
+    function renderGuideTab(tabKey) {
+        modalTabs.forEach(t => t.classList.toggle('active', t.dataset.guideTab === tabKey));
+        const items = GUIDE_DATA[tabKey];
+        guideBody.innerHTML = items.map(item => `
+            <div class="concept-item">
+                <div class="concept-title">${item.title}</div>
+                <div class="concept-desc">${item.desc}</div>
+                <div class="concept-example">דוגמה / דגש מהסיכום: ${item.ex}</div>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('open-guide-btn').addEventListener('click', () => {
+        renderGuideTab('plato');
+        guideModal.classList.add('open');
+    });
+
+    document.getElementById('close-guide-btn').addEventListener('click', () => {
+        guideModal.classList.remove('open');
+    });
+
+    guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) guideModal.classList.remove('open');
+    });
+
+    modalTabs.forEach(tab => {
+        tab.addEventListener('click', () => renderGuideTab(tab.dataset.guideTab));
+    });
+
+    // אתחול ראשוני
+    renderOpenQuestions();
+    startQuiz('all');
+</script>
+</body>
+</html>
