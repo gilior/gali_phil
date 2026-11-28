@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>הכנה לבוחן בפילוסופיה: פיידון (אפלטון) וההגיונות (דקארט)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --correct-bg: #ecfdf5;
+      --correct-border: #059669;
+      --correct-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #dc2626;
+      --wrong-text: #991b1b;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .nav-btn {
+      min-height: 46px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    select {
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      border-color: var(--text-muted);
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 15px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      text-align: right;
+      font-size: 0.98rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .explanation-box {
+      display: none;
+      padding: 15px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-actions .btn {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .results-summary {
+      text-align: center;
+      padding: 12px 0 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-display {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0;
+    }
+
+    .review-item {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+
+    .review-item.is-wrong {
+      border-right: 4px solid var(--wrong-border);
+    }
+
+    .review-item.is-correct {
+      border-right: 4px solid var(--correct-border);
+    }
+
+    .open-q-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+
+    .open-q-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .open-q-answer {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--surface-alt);
+      border-right: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.94rem;
+    }
+
+    .open-q-answer.visible {
+      display: block;
+    }
+
+    .summary-section {
+      margin-bottom: 22px;
+    }
+
+    .summary-section h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .summary-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 10px;
+      }
+      header {
+        padding: 15px;
+      }
+      header h1 {
+        font-size: 1.22rem;
+      }
+      .nav-bar {
+        grid-template-columns: 1fr;
+      }
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 15px;
+      }
+      .question-text {
+        font-size: 1.04rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>הכנה לבוחן בפילוסופיה: פיידון (אפלטון) וההגיונות (דקארט)</h1>
+      <p>מאגר שאלות עיוני לתרגול המושגים, הטיעונים והדוגמאות מתוך סיכום הלימוד. בכל הפעלה נבחרות שאלות באקראי וסדר התשובות מעורבב.</p>
+    </header>
+
+    <nav class="nav-bar" aria-label="תפריט ראשי">
+      <button type="button" class="nav-btn active" id="tab-quiz" onclick="switchView('quiz')">מבחן אמריקאי</button>
+      <button type="button" class="nav-btn" id="tab-open" onclick="switchView('open')">שאלות לבדיקה עצמית (8)</button>
+      <button type="button" class="nav-btn" id="tab-summary" onclick="switchView('summary')">סיכום מושגים והשוואה</button>
+    </nav>
+
+    <!-- תצוגת מבחן אמריקאי -->
+    <section id="view-quiz">
+      <!-- מסך הגדרות מבחן -->
+      <div class="card" id="quiz-setup">
+        <div class="setup-grid">
+          <div class="form-group">
+            <label for="topic-select">נושא התרגול:</label>
+            <select id="topic-select">
+              <option value="all">כל הנושאים (פיידון, ההגיונות והשוואה)</option>
+              <option value="phaedo">פיידון של אפלטון בלבד</option>
+              <option value="meditations">ההגיונות של דקארט בלבד</option>
+              <option value="compare">השוואה: אפלטון מול דקארט</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="count-select">מספר שאלות במבחן:</label>
+            <select id="count-select">
+              <option value="15">15 שאלות (בוחן קצר)</option>
+              <option value="25" selected>25 שאלות (מתכונת מבחן)</option>
+              <option value="55">כל השאלות הזמינות בנושא (עד 55)</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="startQuiz(false)">התחל מבחן חדש</button>
+      </div>
+
+      <!-- מסך שאלה פעילה -->
+      <div class="card hidden" id="quiz-active">
+        <div class="quiz-meta">
+          <span class="badge" id="q-topic-badge">נושא</span>
+          <span id="q-counter">שאלה 1 מתוך 25</span>
+          <span id="q-score-live">ניקוד: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options-list" id="options-list"></div>
+        <div class="explanation-box" id="explanation-box">
+          <div class="explanation-title" id="explanation-title"></div>
+          <div id="explanation-text"></div>
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">לשאלה הבאה</button>
+          <button type="button" class="btn btn-secondary" onclick="resetToSetup()">הגדרות מבחן חדש</button>
+        </div>
+      </div>
+
+      <!-- מסך סיכום תוצאות -->
+      <div class="card hidden" id="quiz-results">
+        <div class="results-summary">
+          <div>ציון סופי במבחן</div>
+          <div class="score-display" id="final-score">0%</div>
+          <div id="final-stats"></div>
+        </div>
+        <div class="quiz-actions" style="margin-bottom: 20px;">
+          <button type="button" class="btn btn-primary" onclick="startQuiz(false)">צור מבחן חדש (שאלות אקראיות)</button>
+          <button type="button" class="btn btn-secondary hidden" id="retry-wrong-btn" onclick="startQuiz(true)">תרגל שוב רק את השאלות שבהן טעיתי</button>
+        </div>
+        <h3 style="margin-bottom: 12px; font-size: 1.05rem;">סקירת תשובות המבחן:</h3>
+        <div id="review-list"></div>
+      </div>
+    </section>
+
+    <!-- תצוגת שאלות פתוחות לבדיקה עצמית -->
+    <section id="view-open" class="hidden">
+      <div class="card">
+        <p style="color: var(--text-muted); margin-bottom: 16px;">
+          נסחו תשובה מלאה בעל פה או בכתב לפני הצגת התשובה המלאה מתוך הסיכום.
+        </p>
+        <div id="open-questions-container"></div>
+      </div>
+    </section>
+
+    <!-- תצוגת סיכום מושגים והשוואה -->
+    <section id="view-summary" class="hidden">
+      <div class="card">
+        <div class="summary-section">
+          <h2>מושגי המפתח בפיידון (אפלטון)</h2>
+          <div class="summary-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>מושג</th>
+                  <th>מה הוא אומר</th>
+                  <th>דוגמה או רמז לזיכרון</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>נפש וגוף</strong></td>
+                  <td>הנפש היא החלק החושב והבלתי נראה שלנו; הגוף הוא החלק הנראה והמשתנה.</td>
+                  <td>הגוף מת, והנפש אמורה להמשיך.</td>
+                </tr>
+                <tr>
+                  <td><strong>הכנה למוות ("השאיפה למוות")</strong></td>
+                  <td>הפילוסוף מתרכז בנפש ובמחשבה ולא בגוף, כלומר מתאמן להיפרד מהגוף, ולכן המוות לא מפחיד אותו. זה לא רצון להתאבד.</td>
+                  <td>סוקרטס רגוע בכלא, אבל אומר שאסור להמית את עצמו.</td>
+                </tr>
+                <tr>
+                  <td><strong>החושים</strong></td>
+                  <td>החושים מראים לנו דברים משתנים ולא מושלמים, ולכן אינם דרך טובה לידיעה אמיתית.</td>
+                  <td>אף שני עצים אינם שווים לחלוטין.</td>
+                </tr>
+                <tr>
+                  <td><strong>טיעון ההפכים</strong></td>
+                  <td>דברים נוצרים מהפכיהם, ולכן המתים חוזרים לחיים.</td>
+                  <td>ער נהיה ישן וישן נהיה ער.</td>
+                </tr>
+                <tr>
+                  <td><strong>למידה כהיזכרות</strong></td>
+                  <td>מה שאנחנו "לומדים" הוא בעצם דבר שהנפש כבר ידעה קודם להתחברות לגוף.</td>
+                  <td>אנחנו יודעים מהו שוויון מושלם, גם אם איננו רואים אותו בחיים.</td>
+                </tr>
+                <tr>
+                  <td><strong>הצורות</strong></td>
+                  <td>רעיונות מושלמים וקבועים (היופי עצמו, השוויון עצמו), בלתי נראים, ורק המחשבה תופסת אותם.</td>
+                  <td>היופי עצמו לא הולך ונשבר כשיפה נשבר.</td>
+                </tr>
+                <tr>
+                  <td><strong>טיעון הקרבה</strong></td>
+                  <td>הנפש דומה לצורות (קבועה, בלתי נראית), והגוף דומה לדברים הנראים והמתכלים. לכן הגוף מתפוגג והנפש לא.</td>
+                  <td>הנפש קרובה לדברים הנצחיים.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="summary-section">
+          <h2>מושגי המפתח בהגיונות (דקארט)</h2>
+          <div class="summary-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>מושג</th>
+                  <th>מה הוא אומר</th>
+                  <th>דוגמה או רמז לזיכרון</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>הספק השיטתי (המתודה הספקנית)</strong></td>
+                  <td>לפקפק בכל דבר כדי למצוא מה באמת בטוח. זה כלי לבדיקה ולא אמונה שאי אפשר לדעת.</td>
+                  <td>בודקים כל אמונה, רק מה שנשאר בטוח נשאר.</td>
+                </tr>
+                <tr>
+                  <td><strong>החושים</strong></td>
+                  <td>החושים יכולים לטעות, ולכן אין לסמוך עליהם "בעיניים עצומות".</td>
+                  <td>מגדל רחוק נראה עגול ומקרוב הוא מרובע.</td>
+                </tr>
+                <tr>
+                  <td><strong>טיעון החלום</strong></td>
+                  <td>אין סימן ברור שמבדיל בין חלום לערות.</td>
+                  <td>בחלום הכל יכול להיראות אמיתי.</td>
+                </tr>
+                <tr>
+                  <td><strong>השד המתעתע</strong></td>
+                  <td>ניסוי מחשבה של שד שמרמה אותנו בכל דבר, כדי לבדוק אם יש דבר שהוא לא יכול לשבש.</td>
+                  <td>דקארט לא מאמין באמת בשד.</td>
+                </tr>
+                <tr>
+                  <td><strong>הקוגיטו</strong></td>
+                  <td>גם אם מרמים אותי בכל דבר, אני חייב להיות כדי שירמו אותי. זו הוודאות שלא נשברת.</td>
+                  <td>"אני חושב, משמע אני קיים".</td>
+                </tr>
+                <tr>
+                  <td><strong>דבר חושב</strong></td>
+                  <td>מה שאני באמת: מישהו שמפקפק, מבין, מאמין וחושב.</td>
+                  <td>קודם כל הוא מחשבה, לא גוף.</td>
+                </tr>
+                <tr>
+                  <td><strong>חתיכת השעווה</strong></td>
+                  <td>השכל, לא החושים, מזהה את הדבר גם כשהמראה שלו מתחלף.</td>
+                  <td>שעווה שמשתנה לגמרי היא עדיין אותה שעווה.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="summary-section" style="margin-bottom: 0;">
+          <h2>השוואה: אפלטון מול דקארט</h2>
+          <div class="summary-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>נושא</th>
+                  <th>אפלטון (פיידון)</th>
+                  <th>דקארט (ההגיונות)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>מה אומרים על החושים</strong></td>
+                  <td>מראים דברים משתנים ולא מושלמים</td>
+                  <td>יכולים לרמות אותנו</td>
+                </tr>
+                <tr>
+                  <td><strong>נקודת המוצא</strong></td>
+                  <td>הנפש ועולם הצורות, שאינם מפקפקים בהם</td>
+                  <td>ספק גורף וחיפוש דבר אחד בטוח</td>
+                </tr>
+                <tr>
+                  <td><strong>איך מגיעים לידיעה אמיתית</strong></td>
+                  <td>במחשבה ובהיזכרות בצורות</td>
+                  <td>בספק שיטתי עד שמגיעים למשהו ודאי ("אני קיים")</td>
+                </tr>
+                <tr>
+                  <td><strong>מהי הנפש או המחשבה</strong></td>
+                  <td>בלתי נראית ונצחית, דומה לצורות</td>
+                  <td>דבר חושב שהוודאות על קיומו היא הבטוחה ביותר</td>
+                </tr>
+                <tr>
+                  <td><strong>היחס לגוף</strong></td>
+                  <td>הגוף מפריע, והפילוסוף מתאמן להיפרד ממנו</td>
+                  <td>הגוף לא בטוח בהתחלה, הנפש יודעת טוב יותר</td>
+                </tr>
+                <tr>
+                  <td><strong>מה רוצים להראות</strong></td>
+                  <td>שהנפש נשארת אחרי המוות</td>
+                  <td>שיש ידע בטוח שאפשר לבנות עליו</td>
+                </tr>
+                <tr>
+                  <td><strong>הדוגמה הבולטת</strong></td>
+                  <td>שני עצים שווים ורעיון השוויון המושלם</td>
+                  <td>חתיכת השעווה והשד המתעתע</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // מאגר 55 שאלות עומק המבוסס אך ורק על סיכום הלימוד
+    const QUESTION_BANK = [
+      // --- פיידון (אפלטון) ---
+      {
+        id: 1,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מהו סיפור המסגרת של הדיאלוג 'פיידון' ומי הם שניים מחבריו של סוקרטס המוזכרים בו?",
+        options: [
+          "סוקרטס נמצא בכלא ביום האחרון לחייו ומסביר לחבריו, וביניהם סימיאס וקבס, מדוע אינו מפחד מהמוות.",
+          "סוקרטס עומד למשפט בפני אזרחי אתונה ומגן על זכותו לעסוק בפילוסופיה מול סימיאס וקבס.",
+          "סוקרטס יושב במשתה בביתו של אגתון ודן עם סימיאס וקבס במהות האהבה והיופי.",
+          "סוקרטס נמלט מהכלא בעזרת סימיאס וקבס ומסביר להם מדוע הנפש זקוקה לגוף כדי לחשוב."
+        ],
+        correct: 0,
+        explanation: "ביום האחרון לחייו בכלא, סוקרטס משוחח עם חבריו (ביניהם סימיאס וקבס) ומסביר מדוע אינו בוכה ואינו מפחד."
+      },
+      {
+        id: 2,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "כיצד מגדיר סוקרטס את המוות ב'פיידון'?",
+        options: [
+          "הפרדה של הנפש מן הגוף.",
+          "התפוגגות מוחלטת של הנפש והגוף יחד.",
+          "מעבר של הגוף למצב בלתי נראה ונצחי.",
+          "הפסקת פעולת המחשבה והתחזקות החושים."
+        ],
+        correct: 0,
+        explanation: "לפי סוקרטס, המוות הוא הפרדה של הנפש מהגוף."
+      },
+      {
+        id: 3,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מדוע טוען סוקרטס שהפילוסוף 'מתאמן למות' במהלך חייו?",
+        options: [
+          "משום שהוא מתרכז כל חייו בנפש ובמחשבה ולא בתאוות הגוף, וכך מתרגל להיפרד מן הגוף.",
+          "משום שהפילוסוף שואף להמית את עצמו כדי להגיע מוקדם יותר אל עולם הצורות.",
+          "משום שהפילוסוף מתאמן בספק שיטתי המבטל את קיום הגוף בעולם החומרי.",
+          "משום שהפילוסוף משתמש בחושים כדי לחקור את תהליך ההזדקנות של הגוף."
+        ],
+        correct: 0,
+        explanation: "הפילוסוף מתרכז בנפש ובמחשבה ולא בתאוות הגוף, כלומר מתאמן להיפרד מהגוף, ולכן המוות אינו מפחיד אותו."
+      },
+      {
+        id: 4,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מהי עמדתו של סוקרטס לגבי התאבדות (המתה עצמית) בהקשר של 'השאיפה למוות'?",
+        options: [
+          "אסור לאדם להמית את עצמו; 'הכנה למוות' אינה רצון להתאבד.",
+          "מותר לפילוסוף להמית את עצמו ברגע שהבין את עולם הצורות.",
+          "המתה עצמית היא הדרך המהירה ביותר להוכיח את טיעון ההפכים.",
+          "המתה עצמית מותרת רק כאשר החושים אינם מצליחים לזהות דברים שווים."
+        ],
+        correct: 0,
+        explanation: "סוקרטס מדגיש ש'הכנה למוות' אינה רצון להתאבד, וקובע שאסור לאדם להמית את עצמו."
+      },
+      {
+        id: 5,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מדוע סוקרטס נדרש להציג שלושה טיעונים בפני חבריו?",
+        options: [
+          "משום שחבריו אינם משוכנעים ודורשים הוכחות לכך שהנפש אכן נשארת בחיים אחרי המוות.",
+          "משום שחבריו טוענים שהגוף נצחי והנפש מתפוגגת מיד לאחר שתיית הרעל.",
+          "משום שסוקרטס מבקש להוכיח שחבריו חולמים ואינם נמצאים באמת בכלא.",
+          "משום שחבריו סבורים שניתן לראות את הצורות המושלמות באמצעות העיניים."
+        ],
+        correct: 0,
+        explanation: "החברים אינם משוכנעים מטענת הפתיחה של סוקרטס ודורשים הוכחות שהנפש נשארת בחיים אחרי המוות."
+      },
+      {
+        id: 6,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מהו העיקרון הלוגי של 'טיעון ההפכים' ב'פיידון'?",
+        options: [
+          "דברים נוצרים מהפכיהם; לכן אם החיים נהיים מתים, גם המתים חייבים לחזור לחיים.",
+          "הנפש דומה לדברים הקבועים והגוף דומה לדברים המשתנים, ולכן הם הפכים שאינם נפגשים.",
+          "החושים והשכל הם הפכים מוחלטים, ולכן כל מה שהחושים קולטים הוא שקר.",
+          "היזכרות ושכחה מתקיימות בו-זמנית בנפש לפני הלידה ואחרי המוות."
+        ],
+        correct: 0,
+        explanation: "בטיעון ההפכים סוקרטס טוען שדברים נוצרים מהפכיהם: אם החיים נהיים מתים, גם המתים חייבים לחזור לחיים."
+      },
+      {
+        id: 7,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מה יקרה לפי 'טיעון ההפכים' אם התהליך יפעל רק בכיוון אחד (מהחיים אל המוות)?",
+        options: [
+          "הכל היה נגמר במוות ולא היו נותרים חיים בעולם.",
+          "הגוף היה הופך לצורה מושלמת ובלתי נראית.",
+          "האנשים היו נשארים ערים לנצח ללא שינה.",
+          "הנפש הייתה שוכחת את רעיון השוויון המושלם."
+        ],
+        correct: 0,
+        explanation: "סוקרטס מסביר שאם המתים לא היו חוזרים לחיים, הכל היה נגמר במוות."
+      },
+      {
+        id: 8,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "איזו דוגמה מובאת בסיכום להמחשת 'טיעון ההפכים'?",
+        options: [
+          "הערות נוצרת מהשינה והשינה נוצרת מהערות (ער נהיה ישן וישן נהיה ער).",
+          "חתיכת שעווה קרה ומוצקה הופכת לחמה ונוזלית.",
+          "מגדל רחוק הנראה עגול מתגלה מקרוב כמרובע.",
+          "שני עצים הנראים דומים מתגלים כלא שווים לחלוטין."
+        ],
+        correct: 0,
+        explanation: "הדוגמה הממחישה את טיעון ההפכים היא מעבר בין שינה לערות: ער נהיה ישן וישן נהיה ער."
+      },
+      {
+        id: 9,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מהי הטענה המרכזית של 'טיעון ההיזכרות'?",
+        options: [
+          "מה שאנחנו 'לומדים' הוא בעצם היזכרות בדבר שהנפש כבר ידעה לפני שהתחברה לגוף.",
+          "הנפש זוכרת את כל חוויות החושים של הגוף לאחר שהגוף מתפוגג.",
+          "למידה אמיתית מתרחשת כאשר משווים בין עצמים חומריים באמצעות העיניים.",
+          "האדם נולד כלוח חלק ורוכש את מושג השוויון מתוך התבוננות בטבע."
+        ],
+        correct: 0,
+        explanation: "לפי טיעון ההיזכרות, למידה היא היזכרות: הנפש כבר פגשה את הצורות לפני הלידה וההתחברות לגוף."
+      },
+      {
+        id: 10,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "כיצד מוכיחה דוגמת שני העצים (או שני המקלות) את קיומה של 'היזכרות' לפני הלידה?",
+        options: [
+          "אף שני עצים בחיים אינם שווים לחלוטין, אך אנו יודעים מהו שוויון מושלם – סימן שהנפש פגשה אותו לפני הלידה.",
+          "שני עצים זהים מוכיחים שהחושים מסוגלים לקלוט את עולם הצורות ללא עזרת המחשבה.",
+          "העובדה ששני עצים משתנים עם הזמן מוכיחה שהנפש משתנה יחד איתם.",
+          "העיניים מזהות שוויון מוחלט בין עצים, ורק לאחר מכן המחשבה מטילה בכך ספק."
+        ],
+        correct: 0,
+        explanation: "איננו פוגשים בחיים בדברים שווים לחלוטין (כמו שני עצים), ובכל זאת אנו מכירים את מושג השוויון המושלם."
+      },
+      {
+        id: 11,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מה מאפיין את 'הצורות' לפי אפלטון?",
+        options: [
+          "רעיונות מושלמים, קבועים ובלתי נראים (כגון היופי עצמו והשוויון עצמו), שרק המחשבה תופסת אותם.",
+          "עצמים חומריים הנמצאים בעולם, שאותם ניתן לראות מקרוב בצורתם המדויקת.",
+          "תעתועים שיוצרים החושים כאשר אנו מתבוננים בדברים ממרחק רב.",
+          "מחשבות משתנות של האדם התלויות במצב הגוף ובערות."
+        ],
+        correct: 0,
+        explanation: "הצורות הן רעיונות מושלמים וקבועים, בלתי נראים, שרק המחשבה תופסת אותם."
+      },
+      {
+        id: 12,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מה מבהירה הדוגמה 'היופי עצמו לא הולך ונשבר כשיפה נשבר'?",
+        options: [
+          "את ההבדל בין הצורה הקבועה והנצחית לבין הדברים המוחשיים המשתנים והמתכלים.",
+          "שדברים יפים בעולם אינם יכולים להישבר אם הנפש שומרת עליהם.",
+          "שהחושים מסוגלים לתפוס את היופי עצמו גם לאחר שהחפץ נשבר.",
+          "שהגוף דומה ליופי עצמו ולכן אינו מתפוגג במוות."
+        ],
+        correct: 0,
+        explanation: "חפץ יפה הוא דבר נראה ומשתנה שעלול להישבר, בעוד 'היופי עצמו' הוא צורה קבועה ונצחית."
+      },
+      {
+        id: 13,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "על מה מתבסס 'טיעון הקרבה' ב'פיידון'?",
+        options: [
+          "על הדמיון בין הנפש לצורות (בלתי נראית, קבועה ונצחית) לעומת הדמיון בין הגוף לדברים הנראים והנובלים.",
+          "על הקרבה הפיזית שבין המוח לבין איברי החושים בגוף האדם.",
+          "על הקרבה שבין חלום לערות, המקשה להבחין מתי הנפש נפרדת מהגוף.",
+          "על הקרבה שבין הספק השיטתי לבין הידיעה הוודאית של קיום האדם."
+        ],
+        correct: 0,
+        explanation: "בטיעון הקרבה הנפש דומה לצורות הקבועות והבלתי נראות, והגוף דומה לדברים הנראים והמתכלים; לכן הגוף יתפוגג והנפש לא."
+      },
+      {
+        id: 14,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "איזו מסקנה עולה מטיעון הקרבה באשר לגורל הגוף והנפש במוות?",
+        options: [
+          "הגוף יתפוגג ויתכלה, ואילו הנפש תישאר קיימת ולא תתפוגג.",
+          "הנפש והגוף יתפוגגו בהדרגה עד שישובו לחיים בטיעון ההפכים.",
+          "הגוף יישאר נצחי כמו הצורות, והנפש תעבור לגוף אחר.",
+          "לא ניתן לדעת מה יקרה לנפש משום שהחושים אינם רואים אותה."
+        ],
+        correct: 0,
+        explanation: "מכיוון שהגוף דומה לדברים הנראים והמתכלים והנפש דומה לצורות הנצחיות, הגוף יתפוגג והנפש לא."
+      },
+      {
+        id: 15,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "כיצד מסכם סוקרטס את מהות הנפש בסיום השיחה לפני שתיית הרעל?",
+        options: [
+          "הנפש מביאה חיים, ולכן היא אינה יכולה להיות מתה.",
+          "הנפש היא דבר חושב שמוכיח את קיומו מעצם הפקפוק.",
+          "הנפש זקוקה לגוף כדי להיזכר בצורות המושלמות.",
+          "הנפש נפרדת מהגוף רק בזמן שינה עמוקה."
+        ],
+        correct: 0,
+        explanation: "בסיום הדיאלוג סוקרטס מסכם שהנפש מביאה חיים, ולכן אינה יכולה לקבל עליה מוות (אינה יכולה להיות מתה)."
+      },
+      {
+        id: 16,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מדוע החושים אינם דרך טובה לידיעה אמיתית לפי אפלטון?",
+        options: [
+          "משום שהם מראים לנו דברים משתנים ולא מושלמים.",
+          "משום ששד מתעתע גורם להם להציג מגדלים עגולים כמרובעים.",
+          "משום שהחושים פועלים רק כאשר האדם ישן וחולם.",
+          "משום שהחושים תופסים רק רעיונות מופשטים כמו שוויון מושלם."
+        ],
+        correct: 0,
+        explanation: "לפי אפלטון, החושים מראים לנו דברים משתנים ולא מושלמים, ולכן אינם דרך טובה לידיעה אמיתית."
+      },
+      {
+        id: 17,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "איזה תפקיד ממלא הגוף ביחס לידיעה הפילוסופית ב'פיידון'?",
+        options: [
+          "הגוף ותאוותיו מפריעים לנפש להתרכז במחשבה, ולכן הפילוסוף מתאמן להיפרד ממנו.",
+          "הגוף הוא הכלי המרכזי שבאמצעותו הנפש תופסת את הצורות הנצחיות.",
+          "הגוף הוא הוודאות הראשונה שממנה מתחיל הפילוסוף לבנות את הידע.",
+          "הגוף קבוע ובלתי נראה, בדומה לרעיון היופי עצמו."
+        ],
+        correct: 0,
+        explanation: "ב'פיידון' הגוף מפריע לנפש, והפילוסוף מתרכז בנפש ובמחשבה ולא בתאוות הגוף."
+      },
+      {
+        id: 18,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מה ניתן להסיק מ'טיעון ההיזכרות' על מצב הנפש לפני הלידה?",
+        options: [
+          "הנפש הייתה קיימת לפני הלידה ופגשה את 'הצורות' קודם להתחברותה לגוף.",
+          "הנפש נוצרה יחד עם הגוף ברגע הלידה ולמדה ממנו על השוויון.",
+          "הנפש הטילה ספק בכל אמונות הילדות שלה לפני שנכנסה לגוף.",
+          "הנפש הייתה חלק מעולם החושים המשתנה והמתכלה."
+        ],
+        correct: 0,
+        explanation: "היכולת להכיר שוויון מושלם מעידה שהנפש הייתה קיימת לפני הלידה ופגשה את הצורות."
+      },
+      {
+        id: 19,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מה עושה סוקרטס בסיום השיחה ב'פיידון'?",
+        options: [
+          "הוא שותה את הרעל בשקט וברוגע.",
+          "הוא מבקש מחבריו להביא לו חתיכת שעווה להדגמה אחרונה.",
+          "הוא דוחה את שתיית הרעל עד שיסיים להוכיח את קיום האל.",
+          "הוא מודה לחבריו על ששכנעו אותו לפחד מהמוות."
+        ],
+        correct: 0,
+        explanation: "לאחר סיום השיחה וההוכחות, סוקרטס שותה את הרעל בשקט."
+      },
+      {
+        id: 20,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "כיצד נתפסת 'למידה' לפי טבלת המושגים של 'פיידון'?",
+        options: [
+          "היזכרות בדבר שהנפש כבר ידעה קודם להתחברות לגוף.",
+          "בניית ידע חדש מהיסוד לאחר סילוק אמונות הילדות.",
+          "זיהוי באמצעות השכל של עצם חומרי ששינה את צורתו.",
+          "קליטה מדויקת של עצמים שווים דרך איברי החושים."
+        ],
+        correct: 0,
+        explanation: "ב'פיידון' למידה מוגדרת כהיזכרות במשהו שהנפש ידעה קודם שהתחברה לגוף."
+      },
+
+      // --- ההגיונות (דקארט) ---
+      {
+        id: 21,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מהי מטרתו המרכזית של דקארט ב'הגיונות'?",
+        options: [
+          "לבנות ידע בטוח וודאי מהיסוד, לאחר שהבין שחלק מאמונות הילדות שלו הן טעויות.",
+          "להוכיח שנפש האדם הייתה קיימת בעולם הצורות לפני שנולדה.",
+          "להראות שאי אפשר לדעת שום דבר בוודאות ולכן יש להישאר בספק תמידי.",
+          "להוכיח שהגוף והחושים הם המקור האמין ביותר לידיעה מדעית."
+        ],
+        correct: 0,
+        explanation: "דקארט מבין שרכש בילדות אמונות שחלקן שגויות, ולכן מחליט להתחיל מהיסוד כדי למצוא ידע בטוח."
+      },
+      {
+        id: 22,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מה מאפיין את 'הספק השיטתי' (המתודה הספקנית) של דקארט?",
+        options: [
+          "החלטה לא להאמין בשום דבר שיש עליו אפילו ספק קטן, ככלי לבדיקה למציאת דבר בטוח.",
+          "אמונה פילוסופית שאין שום אמת בעולם ושאין טעם לחפש ודאות.",
+          "פקפוק רק בדברים בלתי נראים תוך קבלה מלאה של עדות החושים.",
+          "התמקדות במחשבה כדי להתאמן לקראת הפרדת הנפש מהגוף במוות."
+        ],
+        correct: 0,
+        explanation: "הספק השיטתי הוא כלי מתודי לבדיקה: פוסלים כל דבר שיש בו אפילו ספק קל, כדי למצוא מה נשאר בטוח לגמרי."
+      },
+      {
+        id: 23,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "איזו דוגמה מביא דקארט כדי להראות שהחושים יכולים לרמות אותנו?",
+        options: [
+          "מגדל רחוק שנראה עגול מתגלה מקרוב כמרובע.",
+          "שני עצים ביער שנראים שווים אינם שווים לחלוטין.",
+          "אדם ישן מתעורר ואדם ער נרדם.",
+          "חפץ יפה נשבר אך היופי עצמו נשאר קבוע."
+        ],
+        correct: 0,
+        explanation: "דקארט מדגים את הטעיית החושים באמצעות מגדל שנראה עגול מרחוק ומרובע מקרוב, ולכן אין לסמוך עליהם 'בעיניים עצומות'."
+      },
+      {
+        id: 24,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מהו תפקידו של 'טיעון החלום' במהלך הספק של דקארט?",
+        options: [
+          "להראות שאין סימן ברור המבדיל בין חלום לערות, ולכן ייתכן שגם כעת אנו חולמים.",
+          "להוכיח שבזמן שינה הנפש עוזבת את הגוף ופוגשת את הצורות.",
+          "להראות שהערות נוצרת מן השינה כחלק מטיעון ההפכים.",
+          "להוכיח שבחלום השד המתעתע אינו יכול להשפיע על המחשבות שלנו."
+        ],
+        correct: 0,
+        explanation: "בחלום הכל נראה ומרגיש אמיתי ואין סימן ברור שמבדיל בין חלום לערות, ולכן אי אפשר לסמוך על תחושת הערות."
+      },
+      {
+        id: 25,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מהו 'השד המתעתע' אצל דקארט ומה יחסו של דקארט לקיומו?",
+        options: [
+          "ניסוי מחשבה של שד חזק ומרמה המשבש את מחשבותינו; דקארט אינו מאמין באמת שהשד קיים.",
+          "יישות אמיתית שדקארט מאמין ששולטת בעולם החומרי ומונעת מאיתנו לראות את האמת.",
+          "כינוי לתאוות הגוף המפריעות לפילוסוף להתכונן למוות.",
+          "כוח טבעי שגורם לחתיכת השעווה לשנות את צבעה וריחה."
+        ],
+        correct: 0,
+        explanation: "השד המתעתע הוא ניסוי מחשבה שנועד לבדוק אם יש דבר שאפילו מרמה כל-יכול לא יכול להפוך לשגוי; דקארט לא מאמין שהשד קיים באמת."
+      },
+      {
+        id: 26,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מהם שלושת השלבים של הספק השיטתי ב'הגיונות' לפי סדר הופעתם?",
+        options: [
+          "הטעיית החושים, טיעון החלום, והשד המתעתע.",
+          "טיעון ההפכים, טיעון ההיזכרות, וטיעון הקרבה.",
+          "חתיכת השעווה, הקוגיטו, והוכחת קיום האל.",
+          "השד המתעתע, הטעיית החושים, וטיעון החלום."
+        ],
+        correct: 0,
+        explanation: "שלושת שלבי הספק ב'הגיונות' הם: 1. החושים יכולים לרמות; 2. טיעון החלום; 3. השד המתעתע."
+      },
+      {
+        id: 27,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מדוע אפילו 'השד המתעתע' אינו יכול לשבש את הוודאות 'אני קיים'?",
+        options: [
+          "משום שגם אם השד מרמה אותי בכל דבר, חייב להיות 'אני' שיהיה מרומה – עצם המחשבה או הפקפוק מוכיחים שאני קיים.",
+          "משום שהשד המתעתע מוגבל רק לעולם החושים ואינו מסוגל לפעול בזמן חלום.",
+          "משום שהגוף החומרי שלי חסין מפני פעולתו של השד המתעתע.",
+          "משום שהנפש זוכרת את הצורות המושלמות מלפני הלידה."
+        ],
+        correct: 0,
+        explanation: "גם אם מרמים אותי בכל דבר, אני חייב להתקיים כדי שירמו אותי. כל עוד אני חושב או מפקפק, אני בטוח שאני קיים."
+      },
+      {
+        id: 28,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מה מבטא מושג 'הקוגיטו' אצל דקארט?",
+        options: [
+          "הוודאות הראשונה שאינה נשברת: 'אני חושב, משמע אני קיים' (כל עוד אני חושב, אני קיים).",
+          "ההבחנה בין שתי צורות מושלמות בעולם שמעבר לחושים.",
+          "היכולת של העיניים לזהות מגדל מרובע ממרחק קצר.",
+          "האימון הפילוסופי לקראת הפרדת הנפש מהגוף."
+        ],
+        correct: 0,
+        explanation: "הקוגיטו ('אני חושב, משמע אני קיים') הוא הוודאות הראשונה שנותרת יציבה גם מול הספק הקיצוני ביותר."
+      },
+      {
+        id: 29,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "לאחר שדקארט מוודא שהוא קיים, מהי תשובתו לשאלה 'מה אני באמת?'",
+        options: [
+          "אני 'דבר חושב' – מישהו שמפקפק, מבין, מאמין, רוצה וחושב.",
+          "אני גוף חומרי בעל צורה, צבע וריח המשתנים עם הזמן.",
+          "אני שילוב של נפש נצחית ושד מתעתע הפועלים יחד.",
+          "אני יצור שמהותו נקבעת אך ורק על ידי מה שהחושים קולטים."
+        ],
+        correct: 0,
+        explanation: "דקארט מסיק שלאחר הוודאות על עצם קיומו, מהותו היא 'דבר חושב' (מפקפק, מבין, מאמין, רוצה וחושב) – קודם כל מחשבה, לא גוף."
+      },
+      {
+        id: 30,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מה קורה לחתיכת השעווה בניסוי של דקארט כאשר מקרבים אותה לאש?",
+        options: [
+          "היא משנה את צבעה, ריחה וצורתה, אך אנו יודעים שזו עדיין אותה שעווה.",
+          "היא הופכת לצורה מושלמת ובלתי נראית כמו רעיון היופי עצמו.",
+          "היא מוכיחה שהחושים מזהים טוב יותר מהשכל את מהות החומר.",
+          "היא נעלמת לחלוטין ומוכיחה שכל העולם החומרי הוא חלום."
+        ],
+        correct: 0,
+        explanation: "כאשר השעווה מתחממת היא משנה צבע, ריח וצורה, ועדיין אנו יודעים שזו אותה שעווה."
+      },
+      {
+        id: 31,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מה מוכיח ניסוי 'חתיכת השעווה' של דקארט?",
+        options: [
+          "שהשכל (המחשבה), ולא החושים, הוא שמזהה את הדבר – ולכן אנו מכירים את המחשבה שלנו טוב יותר מהגוף.",
+          "שהחושים מסוגלים לזהות את זהות השעווה גם ללא עזרת השכל.",
+          "שאי אפשר לדעת אם חתיכת השעווה קיימת באמת בגלל השד המתעתע.",
+          "שהגוף האנושי קבוע ונצחי בניגוד לשעווה המשתנה."
+        ],
+        correct: 0,
+        explanation: "כל תכונות החושים של השעווה השתנו, ולכן רק השכל מזהה שזו אותה שעווה; מכאן שאנו מכירים את המחשבה טוב יותר מהגוף."
+      },
+      {
+        id: 32,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מה מנסה דקארט להוכיח בהמשך 'ההגיונות' לאחר ביסוס הקוגיטו וחתיכת השעווה?",
+        options: [
+          "שאלוהים קיים ואינו מרמה, ולכן אפשר לסמוך על מה שהשכל רואה בבהירות, ושהנפש החושבת והגוף החומרי שונים.",
+          "שהשד המתעתע ניצח את הספק השיטתי ולכן אין ידע בטוח.",
+          "שהנפש חוזרת לחיים מתוך המוות בדומה למעבר משינה לערות.",
+          "שיש לסמוך על אמונות הילדות ועל החושים ללא צורך בבדיקה."
+        ],
+        correct: 0,
+        explanation: "בהמשך היצירה דקארט מנסה להוכיח שאלוהים קיים ואינו מרמה (כך שאפשר לסמוך על השכל), ומסביר שהנפש החושבת והגוף החומרי הם שני דברים שונים."
+      },
+      {
+        id: 33,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מדוע דקארט אינו מסתפק בהטלת ספק בחושים ועובר ל'טיעון החלום'?",
+        options: [
+          "כי גם אם החושים טועים רק בדברים רחוקים או קטנים, בחלום גם דברים קרובים וברורים נראים אמיתיים ללא סימן מבדיל.",
+          "כי טיעון החלום מוכיח שאלוהים אינו מרמה אותנו בזמן שאנו ישנים.",
+          "כי בחלום הנפש נפרדת מהגוף ופוגשת את עולם הצורות.",
+          "כי מגדל רחוק נראה מרובע רק בזמן חלום."
+        ],
+        correct: 0,
+        explanation: "טיעון החלום מעמיק את הספק מעבר לטעויות חושים נקודתיות: בחלום הכל נראה אמיתי ואין סימן ברור המבדיל בין חלום לערות."
+      },
+      {
+        id: 34,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מה פירוש האמירה ש'הספק הוא כלי לבדיקה, לא הסוף' אצל דקארט?",
+        options: [
+          "הספק נועד לסנן אמונות לא בטוחות כדי להגיע לידיעה ודאית, ולא לטעון שאי אפשר לדעת דבר.",
+          "הספק מסתיים ברגע שאנו מבינים שהחושים תמיד צודקים.",
+          "הספק משמש רק לבדיקת חפצים חומריים כמו שעווה ומגדלים.",
+          "הספק הוא מטרתו הסופית של הפילוסוף ואינו מוביל לשום מסקנה."
+        ],
+        correct: 0,
+        explanation: "דקארט משתמש בספק כמתודה (כלי בדיקה) כדי לבודד את מה שוודאי לחלוטין, ולא מתוך ספקנות הטוענת שאין ידע כלל."
+      },
+      {
+        id: 35,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "איזו פעולה מהבאות אינה נכללת בהגדרת 'דבר חושב' של דקארט לפי הסיכום?",
+        options: [
+          "קליטה חושית ודאית של עצמים חומריים.",
+          "פקפוק והבנה.",
+          "אמונה ורצייה.",
+          "חשיבה."
+        ],
+        correct: 0,
+        explanation: "לפי הסיכום, 'דבר חושב' הוא מישהו שמפקפק, מבין, מאמין, רוצה וחושב – ללא תלות בקליטה חושית חומרית."
+      },
+      {
+        id: 36,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מה ההבדל בין אופן תפיסת השעווה לבין תפיסת 'האני' אצל דקארט?",
+        options: [
+          "את השעווה אנו מזהים באמצעות השכל למרות שינויי החושים, ומכאן מתברר שאנו מכירים את המחשבה שלנו טוב עוד יותר מהגוף.",
+          "את השעווה אנו מכירים רק דרך החושים, ואת הגוף רק דרך החלום.",
+          "השעווה נצחית וקבועה, בעוד המחשבה משתנה ומתפוגגת.",
+          "אין הבדל: השעווה והמחשבה הן אותו דבר חומרי."
+        ],
+        correct: 0,
+        explanation: "ניסוי השעווה מראה שאפילו עצם חומרי נתפס בשכל ולא בחושים, ולכן הכרתנו את המחשבה שלנו ברורה ובטוחה יותר מהכרת הגוף."
+      },
+      {
+        id: 37,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מדוע נזקק דקארט להשערת 'השד המתעתע' אחרי שכבר הציג את טיעון החלום?",
+        options: [
+          "כדי להחיל את הספק על כל מה שאנו חושבים (גם אמיתות שנראות ברורות בחלום או בערות) ולבדוק מה עמיד בפני הטעיה מוחלטת.",
+          "כדי להוכיח שהחלומות נוצרים על ידי שד חיצוני ולא על ידי המוח.",
+          "כדי להסביר מדוע מגדל מרובע נראה עגול ממרחק.",
+          "כדי להוכיח שהנפש חיה אחרי המוות."
+        ],
+        correct: 0,
+        explanation: "השד המתעתע הוא ניסוי המחשבה הקיצוני ביותר המשבש את כל המחשבות, כדי לבדוק אם יש ודאות שאינה יכולה להשתבש."
+      },
+      {
+        id: 38,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מה קובע דקארט לגבי הקשר שבין הנפש החושבת לגוף החומרי בסוף הדיון?",
+        options: [
+          "שהנפש החושבת והגוף החומרי הם שני דברים שונים.",
+          "שהנפש החושבת היא חלק מתוך הגוף החומרי.",
+          "שהגוף החומרי ודאי יותר מהנפש החושבת.",
+          "שהנפש החושבת קיימת רק כל עוד הגוף ער."
+        ],
+        correct: 0,
+        explanation: "בסוף היצירה דקארט מסביר שהנפש החושבת והגוף החומרי הם שני דברים שונים."
+      },
+
+      // --- השוואה: אפלטון מול דקארט ---
+      {
+        id: 39,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "במה דומים אפלטון ודקארט ביחסם למקורות הידיעה?",
+        options: [
+          "שניהם טוענים שאין לסמוך רק על החושים, ושהנפש והמחשבה הן הדרך לידיעה.",
+          "שניהם פותחים בספק שיטתי גורף המטיל ספק בקיום הנפש.",
+          "שניהם משתמשים בניסוי השד המתעתע כדי להוכיח שהנפש נצחית.",
+          "שניהם טוענים שהלמידה היא היזכרות בצורות מלפני הלידה."
+        ],
+        correct: 0,
+        explanation: "המשותף לשניהם: אין לסמוך רק על החושים, והנפש והמחשבה הן הדרך לידיעה אמיתית."
+      },
+      {
+        id: 40,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "מהו ההבדל בנימוק שמביאים אפלטון ודקארט נגד הסתמכות על החושים?",
+        options: [
+          "אפלטון טוען שהחושים מראים דברים משתנים ולא מושלמים; דקארט טוען שהחושים יכולים לרמות אותנו.",
+          "אפלטון טוען שהחושים מרמים בגלל שד מתעתע; דקארט טוען שהחושים אינם רואים צורות.",
+          "אפלטון סומך על החושים ביום ודוחה אותם בלילה; דקארט סומך עליהם רק מקרוב.",
+          "אפלטון טוען שהחושים שייכים לנפש; דקארט טוען שהחושים שייכים לעולם הצורות."
+        ],
+        correct: 0,
+        explanation: "אצל אפלטון החושים מראים דברים משתנים ולא מושלמים; אצל דקארט החושים יכולים לרמות אותנו."
+      },
+      {
+        id: 41,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "מהו ההבדל ב'נקודת המוצא' של אפלטון לעומת דקארט?",
+        options: [
+          "אפלטון יוצא מהנפש ועולם הצורות שאינם מוטלים בספק; דקארט יוצא מספק גורף וחיפוש דבר אחד בטוח.",
+          "אפלטון יוצא מספק גורף; דקארט יוצא מאמונה ודאית בעולם הצורות.",
+          "אפלטון יוצא מניסוי חתיכת השעווה; דקארט יוצא מדוגמת שני העצים.",
+          "שניהם יוצאים מהטלת ספק מוחלטת בקיומו של האני החושב."
+        ],
+        correct: 0,
+        explanation: "נקודת המוצא של אפלטון היא הנפש ועולם הצורות שאינם מפקפקים בהם, ואילו של דקארט היא ספק גורף וחיפוש דבר אחד בטוח."
+      },
+      {
+        id: 42,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "כיצד מגיעים לידיעה אמיתית אצל אפלטון לעומת דקארט?",
+        options: [
+          "אצל אפלטון במחשבה ובהיזכרות בצורות; אצל דקארט בספק שיטתי עד שמגיעים למשהו ודאי ('אני קיים').",
+          "אצל אפלטון בספק שיטתי; אצל דקארט בהיזכרות בצורות מושלמות.",
+          "אצל אפלטון בהתבוננות במגדל מרובע; אצל דקארט בהשוואה בין שני עצים.",
+          "אצל שניהם באמצעות ניסוי מחשבה של שד מתעתע."
+        ],
+        correct: 0,
+        explanation: "אפלטון מגיע לידיעה במחשבה ובהיזכרות בצורות, ודקארט בספק שיטתי עד להגעה לוודאות 'אני קיים'."
+      },
+      {
+        id: 43,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "כיצד מוגדרת הנפש או המחשבה אצל אפלטון לעומת דקארט?",
+        options: [
+          "אצל אפלטון היא בלתי נראית ונצחית ודומה לצורות; אצל דקארט היא דבר חושב שהוודאות על קיומו היא הבטוחה ביותר.",
+          "אצל אפלטון היא דבר חושב המוטל בספק; אצל דקארט היא צורה נצחית מלפני הלידה.",
+          "אצל אפלטון היא תלויה בגוף; אצל דקארט היא זהה לחתיכת השעווה.",
+          "אצל שניהם היא חלק חומרי הנראה לעין."
+        ],
+        correct: 0,
+        explanation: "אצל אפלטון הנפש בלתי נראית ונצחית (דומה לצורות), ואצל דקארט היא דבר חושב שהוודאות על קיומו היא הבטוחה ביותר."
+      },
+      {
+        id: 44,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "מהו ההבדל ביחס לגוף בין אפלטון לבין דקארט?",
+        options: [
+          "אצל אפלטון הגוף מפריע והפילוסוף מתאמן להיפרד ממנו; אצל דקארט קיום הגוף לא בטוח בהתחלה והנפש יודעת טוב יותר.",
+          "אצל אפלטון הגוף ודאי יותר מהנפש; אצל דקארט הגוף הוא צורה נצחית.",
+          "אצל אפלטון הגוף נצחי; אצל דקארט הגוף מתפוגג בזמן חלום.",
+          "שניהם סבורים שהגוף הוא המקור היחיד לידיעה ודאית."
+        ],
+        correct: 0,
+        explanation: "אפלטון רואה בגוף גורם מפריע שיש להתאמן להיפרד ממנו, ודקארט קובע שקיום הגוף אינו בטוח בהתחלה ושהנפש יודעת טוב יותר."
+      },
+      {
+        id: 45,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "מהי המטרה הסופית שכל אחד מהפילוסופים מבקש להראות בחיבורו?",
+        options: [
+          "אפלטון רוצה להראות שהנפש נשארת אחרי המוות; דקארט רוצה להראות שיש ידע בטוח שאפשר לבנות עליו.",
+          "אפלטון רוצה לבסס מדע חדש מהיסוד; דקארט רוצה להוכיח שהמתים חוזרים לחיים.",
+          "אפלטון רוצה להוכיח שאין ספק בעולם; דקארט רוצה להוכיח שהשד המתעתע קיים.",
+          "שניהם מבקשים להוכיח שהחושים אינם טועים לעולם."
+        ],
+        correct: 0,
+        explanation: "אפלטון מבקש להראות שהנפש נשארת אחרי המוות, ודקארט מבקש להראות שיש ידע בטוח שאפשר לבנות עליו."
+      },
+      {
+        id: 46,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "אילו דוגמאות מפורסמות מזוהות עם אפלטון לעומת דקארט לפי טבלת ההשוואה?",
+        options: [
+          "אפלטון: שני עצים שווים ורעיון השוויון המושלם; דקארט: חתיכת השעווה והשד המתעתע.",
+          "אפלטון: חתיכת השעווה ומגדל מרובע; דקארט: ער וישן והיופי עצמו.",
+          "אפלטון: השד המתעתע; דקארט: שני עצים שווים.",
+          "אפלטון: טיעון החלום; דקארט: טיעון הקרבה."
+        ],
+        correct: 0,
+        explanation: "הדוגמאות הבולטות: אצל אפלטון – שני עצים שווים ורעיון השוויון המושלם; אצל דקארט – חתיכת השעווה והשד המתעתע."
+      },
+      {
+        id: 47,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "תלמיד טוען: 'גם אפלטון וגם דקארט מוכיחים את קיום הנפש באמצעות הקוגיטו'. מהי השגיאה בטענה זו?",
+        options: [
+          "הקוגיטו ('אני חושב, משמע אני קיים') שייך לדקארט בלבד; אפלטון אינו מפקפק בנפש ומוכיח את הישארותה דרך ההפכים, ההיזכרות והקרבה.",
+          "הקוגיטו שייך לאפלטון בלבד, ואילו דקארט משתמש בטיעון ההפכים.",
+          "אפלטון ודקארט כלל אינם עוסקים בנפש או במחשבה.",
+          "דקארט דוחה את הקוגיטו באמצעות ניסוי חתיכת השעווה."
+        ],
+        correct: 0,
+        explanation: "הקוגיטו הוא הוודאות הראשונה של דקארט מתוך הספק השיטתי, בעוד אפלטון אינו מפקפק בנפש ומציג שלושה טיעונים להישארותה אחרי המוות."
+      },
+      {
+        id: 48,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "כיצד מתייחסים אפלטון ודקארט לשינוי שחל בעצמים בעולם החומרי?",
+        options: [
+          "אצל אפלטון השינוי מראה שהדברים החומריים נחותים מהצורות הקבועות; אצל דקארט שינוי השעווה מראה שהשכל הוא שמזהה את הדבר ולא החושים.",
+          "אצל אפלטון השינוי מוכיח שהצורות נשברות; אצל דקארט השינוי מוכיח שהשכל טועה.",
+          "שניהם טוענים שעצמים חומריים אינם משתנים לעולם.",
+          "אצל דקארט שינוי השעווה מוכיח שטיעון ההפכים נכון."
+        ],
+        correct: 0,
+        explanation: "אצל אפלטון הדברים בעולם משתנים ונובלים לעומת הצורות הקבועות; אצל דקארט השתנות השעווה מדגימה שהשכל מזהה את הזהות מעבר לשינויי החושים."
+      },
+      {
+        id: 49,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מדוע 'היופי עצמו' נחשב לצורה לפי אפלטון, בניגוד לחפץ יפה?",
+        options: [
+          "משום שהיופי עצמו הוא רעיון מושלם, קבוע ובלתי נראה הנתפס במחשבה בלבד, ואילו חפץ יפה נראה לעין ועלול להישבר.",
+          "משום שהיופי עצמו נראה לעין מקרוב כפי שמגדל נראה מרובע.",
+          "משום שהיופי עצמו נוצר מתוך הכיעור לפי טיעון ההפכים.",
+          "משום שהיופי עצמו קיים רק בזמן שהאדם ישן."
+        ],
+        correct: 0,
+        explanation: "הצורות הן רעיונות מושלמים וקבועים הנתפסים רק במחשבה, בעוד הדברים הנראים לעין משתנים ומתכלים."
+      },
+      {
+        id: 50,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "איזו מסקנה מסיק דקארט מהעובדה שחלק מאמונותיו מן הילדות התגלו כשגויות?",
+        options: [
+          "שעליו להתחיל מהתחלה, לפקפק בכל מה שאפשר לפקפק בו, ולבדוק היכן אפשר להיות בטוח באמת.",
+          "שעליו לסמוך רק על אמונות הילדות שלא הופרכו עדיין על ידי החושים.",
+          "שהנפש זוכרת את האמיתות מלפני הילדות ולפני הלידה.",
+          "שעליו לקבל את קיומו של השד המתעתע כאמת מוחלטת."
+        ],
+        correct: 0,
+        explanation: "ההבנה שחלק מאמונות הילדות שגויות מניעה את דקארט להתחיל מהיסוד ולחפש ודאות מוחלטת באמצעות הספק השיטתי."
+      },
+      {
+        id: 51,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מהו היחס בין 'נפש' ל'חיים' בסיום הדיאלוג 'פיידון'?",
+        options: [
+          "הנפש מביאה חיים, ולכן היא אינה יכולה להיות מתה.",
+          "החיים נוצרים מהגוף, והנפש מצטרפת אליהם רק בזמן המחשבה.",
+          "הנפש מתה יחד עם הגוף וחוזרת לחיים רק לאחר אלף שנים.",
+          "הנפש מביאה חיים רק כל עוד החושים פועלים כשורה."
+        ],
+        correct: 0,
+        explanation: "סוקרטס מסכם שהנפש מביאה חיים, ולכן מעצם מהותה היא אינה יכולה להיות מתה."
+      },
+      {
+        id: 52,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מהו הקשר הלוגי בין 'אני מפקפק' לבין 'אני קיים' אצל דקארט?",
+        options: [
+          "הפקפוק הוא סוג של מחשבה, וכדי שאוכל לפקפק או להיות מרומה, אני חייב להתקיים.",
+          "הפקפוק מבטל את קיום המחשבה ומשאיר רק את קיום הגוף.",
+          "אם אני מפקפק, סימן שהשד המתעתע אינו קיים.",
+          "הפקפוק מוכיח שאין הבדל בין חלום לערות."
+        ],
+        correct: 0,
+        explanation: "כל עוד אני חושב או מפקפק, חייב להיות 'אני' שמבצע זאת – ולכן 'אני קיים' היא ודאות בלתי ניתנת לערעור."
+      },
+      {
+        id: 53,
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "איזה מהמשפטים הבאים מתאר נכונה את ההבדל בין הגישות של אפלטון ודקארט לגוף?",
+        options: [
+          "אצל אפלטון הגוף מפריע לנפש ויש להתאמן להיפרד ממנו; אצל דקארט קיום הגוף מוטל בספק בהתחלה והמחשבה מוכרת טוב יותר ממנו.",
+          "אצל אפלטון הגוף הוא מקור הוודאות; אצל דקארט הגוף הוא כלא לנפש.",
+          "שניהם טוענים שהגוף והנפש הם דבר אחד שאינו ניתן להפרדה.",
+          "אצל דקארט הגוף קבוע ונצחי; אצל אפלטון הגוף דומה לצורות."
+        ],
+        correct: 0,
+        explanation: "אפלטון מתייחס לגוף כמכשול שיש להתאמן להיפרד ממנו, ודקארט מראה שקיום הגוף מוטל בספק בשלב הספק ושהנפש ידועה טוב יותר מהגוף."
+      },
+      {
+        id: 54,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מדוע אנו מסוגלים לזהות ששני מקלות אינם שווים לחלוטין לפי 'פיידון'?",
+        options: [
+          "משום שבנפשנו כבר קיים מושג השוויון המושלם שנזכרנו בו מעולם הצורות.",
+          "משום שהעיניים שלנו רואות את השוויון המושלם בטבע ומשוות אותו למקלות.",
+          "משום שטיעון ההפכים מלמד שכל שוויון נוצר מחוסר שוויון.",
+          "משום שהשכל מזהה שהמקלות הם כמו חתיכת שעווה."
+        ],
+        correct: 0,
+        explanation: "היכולת לשפוט ששני מקלות או עצים אינם שווים לחלוטין מניחה שכבר יש לנו ידיעה קודמת (היזכרות) של השוויון המושלם."
+      },
+      {
+        id: 55,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מדוע דקארט אומר שאין לסמוך על החושים 'בעיניים עצומות'?",
+        options: [
+          "משום שלפעמים החושים מטעים אותנו (כמו מגדל רחוק הנראה עגול ומקרוב מרובע), ומי שרימה אותנו פעם אחת אינו ראוי לאמון מוחלט.",
+          "משום שהחושים פועלים רק כאשר העיניים עצומות בזמן חלום.",
+          "משום שהחושים מראים לנו את עולם הצורות המושלם.",
+          "משום שהחושים מוכיחים שהנפש נשארת אחרי המוות."
+        ],
+        correct: 0,
+        explanation: "החושים עלולים לטעות (כגון בדוגמת המגדל), ולכן במסגרת חיפוש הוודאות המוחלטת אין לסמוך עליהם ללא בדיקה."
+      }
+    ];
+
+    // 8 השאלות לבדיקה עצמית מתוך סוף הסיכום
+    const OPEN_QUESTIONS = [
+      {
+        q: "1. מה ההבדל בין 'הכנה למוות' לבין רצון להתאבד, לפי סוקרטס?",
+        a: "'הכנה למוות' ('השאיפה למוות') פירושה שהפילוסוף מתרכז כל חייו בנפש ובמחשבה ולא בתאוות הגוף, וכך מתרגל להיפרד מהגוף ואינו מפחד מהמוות. לעומת זאת, אין זה רצון למות או להתאבד – סוקרטס קובע במפורש שאסור לאדם להמית את עצמו."
+      },
+      {
+        q: "2. איך 'טיעון ההפכים' מסייע לסוקרטס להוכיח שהנפש חיה אחרי המוות?",
+        a: "לפי טיעון ההפכים, דברים נוצרים מהפכיהם (כמו ער שנהיה ישן וישן שנהיה ער). מכיוון שהחיים נהיים מתים, גם המתים חייבים לחזור לחיים – אחרת התהליך היה חד-כיווני והכל היה נגמר במוות."
+      },
+      {
+        q: "3. הסבירו את הדוגמה של שני המקלות (או העצים) השווים: מה היא מראה על 'היזכרות'?",
+        a: "בחיים איננו פוגשים בדברים שווים לחלוטין (אף שני עצים או מקלות אינם שווים לגמרי), ובכל זאת אנו יודעים מהו שוויון מושלם ויכולים להשוות לפיו. מכאן שלמידה היא היזכרות: הנפש הייתה קיימת לפני הלידה ופגשה את 'הצורות' (השוויון עצמו) לפני שהתחברה לגוף."
+      },
+      {
+        q: "4. מה ההבדל בין הצורות לבין הדברים שאנחנו רואים בעיניים?",
+        a: "הצורות הן רעיונות מושלמים, קבועים, נצחיים ובלתי נראים (כגון היופי עצמו והשוויון עצמו), ורק המחשבה תופסת אותם. לעומת זאת, הדברים שאנו רואים בעיניים הם חומריים, משתנים, לא מושלמים ומתכלים (למשל: חפץ יפה יכול להישבר, אך היופי עצמו אינו נשבר)."
+      },
+      {
+        q: "5. למה דקארט מפקפק בכל דבר, ומה הוא רוצה למצוא בסוף?",
+        a: "דקארט מבין שבילדותו רכש אמונות רבות שחלקן שגויות. לכן הוא משתמש בספק ככלי לבדיקה ואינו מאמין בשום דבר שיש עליו אפילו ספק קטן, כדי למצוא בסוף דבר אחד בטוח וודאי לחלוטין שעליו יוכל לבנות ידע מוצק מהיסוד."
+      },
+      {
+        q: "6. הסבירו את שלושת השלבים של הספק ב'הגיונות': חושים, חלום, שד מתעתע.",
+        a: "1) החושים: החושים עלולים לרמות אותנו (מגדל רחוק נראה עגול ומקרוב מרובע), ולכן אין לסמוך עליהם. 2) טיעון החלום: בחלום הכל נראה ומרגיש אמיתי ואין סימן ברור שמבדיל בין חלום לערות, כך שאולי אנו חולמים כעת. 3) השד המתעתע: ניסוי מחשבה של שד חזק ומרמה המשבש את כל מחשבותינו, כדי לבדוק אם יש דבר שאפילו הוא לא יכול להפוך לשגוי."
+      },
+      {
+        q: "7. מה הקשר בין 'אני מפקפק' לבין 'אני קיים'? למה השד לא יכול לשבש את זה?",
+        a: "הפקפוק הוא פעולה של מחשבה. גם אם השד המתעתע מרמה אותי בכל דבר, חייב להיות 'אני' שיהיה מרומה או שיפקפק. לכן, כל עוד אני חושב או מפקפק, אני בטוח שאני קיים ('אני חושב, משמע אני קיים') – וזו ודאות שהשד אינו יכול לשבש."
+      },
+      {
+        q: "8. הסבירו במילים שלכם: באיזה דבר אפלטון ודקארט דומים, ובאיזה דבר הם שונים?",
+        a: "דמיון: שניהם טוענים שאין לסמוך רק על החושים, ושהנפש והמחשבה הן הדרך לידיעה אמיתית. שוני: אפלטון יוצא מהנפש ועולם הצורות שאינם מוטלים בספק ומגיע לידיעה דרך היזכרות במטרה להראות שהנפש נשארת אחרי המוות; דקארט יוצא מספק גורף עד לוודאות 'אני קיים' במטרה לבנות ידע בטוח מהיסוד."
+      }
+    ];
+
+    const LETTERS = ["א", "ב", "ג", "ד"];
+
+    // מצב המבחן הנוכחי
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+    let userHistory = [];
+    let lastWrongPool = [];
+
+    // אלגוריתם Fisher-Yates לערבוב אקראי מלא
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function switchView(viewName) {
+      document.getElementById("view-quiz").classList.toggle("hidden", viewName !== "quiz");
+      document.getElementById("view-open").classList.toggle("hidden", viewName !== "open");
+      document.getElementById("view-summary").classList.toggle("hidden", viewName !== "summary");
+
+      document.getElementById("tab-quiz").classList.toggle("active", viewName === "quiz");
+      document.getElementById("tab-open").classList.toggle("active", viewName === "open");
+      document.getElementById("tab-summary").classList.toggle("active", viewName === "summary");
+    }
+
+    function resetToSetup() {
+      document.getElementById("quiz-setup").classList.remove("hidden");
+      document.getElementById("quiz-active").classList.add("hidden");
+      document.getElementById("quiz-results").classList.add("hidden");
+    }
+
+    function startQuiz(onlyWrong) {
+      let pool = [];
+
+      if (onlyWrong && lastWrongPool.length > 0) {
+        pool = [...lastWrongPool];
+      } else {
+        const topic = document.getElementById("topic-select").value;
+        const requestedCount = parseInt(document.getElementById("count-select").value, 10);
+
+        const filtered = topic === "all"
+          ? QUESTION_BANK
+          : QUESTION_BANK.filter(item => item.topic === topic);
+
+        const shuffledQuestions = shuffleArray(filtered);
+        pool = shuffledQuestions.slice(0, Math.min(requestedCount, shuffledQuestions.length));
+      }
+
+      // ערבוב סדר התשובות בכל שאלה בנפרד כך שהתשובה הנכונה תופיע במיקום אקראי
+      currentQuestions = pool.map(qItem => {
+        const indexedOptions = qItem.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === qItem.correct
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        return {
+          ...qItem,
+          shuffledOptions
+        };
+      });
+
+      currentIndex = 0;
+      score = 0;
+      userHistory = [];
+
+      document.getElementById("quiz-setup").classList.add("hidden");
+      document.getElementById("quiz-results").classList.add("hidden");
+      document.getElementById("quiz-active").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = currentQuestions[currentIndex];
+      const total = currentQuestions.length;
+
+      document.getElementById("q-topic-badge").textContent = q.topicLabel;
+      document.getElementById("q-counter").textContent = `שאלה ${currentIndex + 1} מתוך ${total}`;
+      document.getElementById("q-score-live").textContent = `תשובות נכונות: ${score}`;
+      document.getElementById("progress-fill").style.width = `${(currentIndex / total) * 100}%`;
+      document.getElementById("question-text").textContent = q.q;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = () => selectOption(idx);
+        optionsList.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanation-box");
+      expBox.classList.remove("visible");
+      document.getElementById("next-btn").classList.add("hidden");
+    }
+
+    function selectOption(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = currentQuestions[currentIndex];
+      const optionButtons = document.querySelectorAll("#options-list .option-btn");
+      const chosenOption = q.shuffledOptions[selectedIdx];
+      const correctOption = q.shuffledOptions.find(o => o.isCorrect);
+      const isRight = chosenOption.isCorrect;
+
+      if (isRight) {
+        score++;
+      }
+
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (q.shuffledOptions[idx].isCorrect) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIdx && !isRight) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      document.getElementById("q-score-live").textContent = `תשובות נכונות: ${score}`;
+
+      const expTitle = document.getElementById("explanation-title");
+      const expText = document.getElementById("explanation-text");
+      const expBox = document.getElementById("explanation-box");
+
+      expTitle.textContent = isRight ? "תשובה נכונה." : "תשובה שגויה.";
+      expTitle.style.color = isRight ? "var(--correct-text)" : "var(--wrong-text)";
+      expText.textContent = q.explanation;
+      expBox.classList.add("visible");
+
+      userHistory.push({
+        questionObj: q,
+        chosenText: chosenOption.text,
+        correctText: correctOption.text,
+        isRight
+      });
+
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent = currentIndex < currentQuestions.length - 1 ? "לשאלה הבאה" : "הצג תוצאות מבחן";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById("quiz-active").classList.add("hidden");
+      document.getElementById("quiz-results").classList.remove("hidden");
+      document.getElementById("progress-fill").style.width = "100%";
+
+      const total = currentQuestions.length;
+      const pct = Math.round((score / total) * 100);
+
+      document.getElementById("final-score").textContent = `${pct}%`;
+      document.getElementById("final-stats").textContent = `ענית נכון על ${score} מתוך ${total} שאלות.`;
+
+      lastWrongPool = userHistory
+        .filter(item => !item.isRight)
+        .map(item => {
+          const { shuffledOptions, ...baseQuestion } = item.questionObj;
+          return baseQuestion;
+        });
+
+      const retryBtn = document.getElementById("retry-wrong-btn");
+      if (lastWrongPool.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `תרגל שוב רק את השאלות שבהן טעיתי (${lastWrongPool.length})`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+
+      userHistory.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = `review-item ${item.isRight ? "is-correct" : "is-wrong"}`;
+        div.innerHTML = `
+          <div style="font-weight: 700; margin-bottom: 6px;">${idx + 1}. ${item.questionObj.q}</div>
+          <div style="font-size: 0.92rem; margin-bottom: 4px; color: ${item.isRight ? "var(--correct-text)" : "var(--wrong-text)"};">
+            <strong>התשובה שלך:</strong> ${item.chosenText}
+          </div>
+          ${!item.isRight ? `<div style="font-size: 0.92rem; margin-bottom: 4px; color: var(--correct-text);"><strong>התשובה הנכונה:</strong> ${item.correctText}</div>` : ""}
+          <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;"><strong>הסבר:</strong> ${item.questionObj.explanation}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    function renderOpenQuestions() {
+      const container = document.getElementById("open-questions-container");
+      container.innerHTML = "";
+
+      OPEN_QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "open-q-item";
+        card.innerHTML = `
+          <div class="open-q-title">${item.q}</div>
+          <button type="button" class="btn btn-secondary" style="min-height: 42px; padding: 8px 14px; font-size: 0.9rem;" onclick="toggleOpenAnswer(${idx}, this)">הצג תשובה מלאה</button>
+          <div class="open-q-answer" id="open-ans-${idx}">${item.a}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleOpenAnswer(idx, btn) {
+      const ans = document.getElementById(`open-ans-${idx}`);
+      const isVisible = ans.classList.toggle("visible");
+      btn.textContent = isVisible ? "הסתר תשובה" : "הצג תשובה מלאה";
+    }
+
+    // אתחול שאלות הבדיקה העצמית בטעינה
+    renderOpenQuestions();
+  </script>
+</body>
+</html>
