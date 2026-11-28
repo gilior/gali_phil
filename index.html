@@ -622,6 +622,23 @@
       min-width: 160px;
     }
 
+    .ai-error-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      border-right: 4px solid var(--wrong-border);
+      border-radius: 8px;
+      color: var(--wrong-text);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .ai-error-box.visible {
+      display: block;
+    }
+
     .ai-feedback-box {
       display: none;
       margin-top: 14px;
@@ -930,6 +947,8 @@
             <button type="button" class="btn btn-accent" id="open-ai-grade-btn" onclick="gradeCurrentOpenWithGemini()">בדוק תשובה ותן ציון (Gemini AI)</button>
             <button type="button" class="btn btn-secondary" id="open-reveal-btn" onclick="revealOpenCard()">הצג תשובה מלאה מהסיכום</button>
           </div>
+
+          <div class="ai-error-box" id="ai-error-box"></div>
 
           <div class="ai-feedback-box" id="ai-feedback-box">
             <div class="ai-grade-header">
@@ -2478,6 +2497,17 @@
       });
     }
 
+    function showAiError(msg) {
+      const errBox = document.getElementById("ai-error-box");
+      if (!msg) {
+        errBox.textContent = "";
+        errBox.classList.remove("visible");
+        return;
+      }
+      errBox.textContent = msg;
+      errBox.classList.add("visible");
+    }
+
     function renderAiResultBox(result) {
       const box = document.getElementById("ai-feedback-box");
       if (!result) {
@@ -2528,6 +2558,7 @@
       filterBtn.textContent = openState.onlyReview ? "הצג את כל 8 השאלות" : "הצג רק לחזרה";
 
       renderOpenDots();
+      showAiError("");
 
       const rating = openState.ratings[idx];
       const statusSuffix = rating === "mastered" ? " [סומנה כנשלטת]" : (rating === "review" ? " [מסומנת לחזרה]" : "");
@@ -2559,19 +2590,46 @@
       document.getElementById("open-save-indicator").textContent = val.trim() ? "נשמר" : "";
     }
 
+    async function callGeminiModel(modelId, apiKey, systemPrompt, userPrompt) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+        const errData = response.ok ? null : await response.json().catch(() => ({}));
+        return { response, errData };
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
     async function gradeCurrentOpenWithGemini() {
       const idx = openState.currentIdx;
       const userAnswer = (document.getElementById("open-user-textarea").value || "").trim();
+      showAiError("");
 
       if (!userAnswer) {
-        alert("אנא כתוב תשובה בתיבת הטקסט לפני שליחה לבדיקה.");
+        showAiError("אנא כתוב תשובה בתיבת הטקסט לפני שליחה לבדיקה.");
         return;
       }
 
       const inputEl = document.getElementById("gemini-key-input");
       const apiKey = ((inputEl && inputEl.value) || getStoredApiKey() || "").trim();
       if (!apiKey) {
-        alert("אנא הדבק מפתח Gemini API בשדה המפתח שבראש הכרטיסייה לפני שליחה לבדיקה.");
+        showAiError("אנא הדבק מפתח Gemini API בשדה המפתח שבראש הכרטיסייה לפני שליחה לבדיקה.");
         if (inputEl) inputEl.focus();
         return;
       }
@@ -2600,36 +2658,52 @@ ${qObj.a}
 תשובת התלמיד לבדיקה:
 ${userAnswer}`;
 
-      const fallbackModels = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite"];
+      const fallbackModels = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-4-hydrogen",
+        "gemini-3.8-flash"
+      ];
       let lastErrorMsg = "";
       let data = null;
 
       try {
         for (const modelId of fallbackModels) {
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-              generationConfig: {
-                temperature: 0.1,
-                responseMimeType: "application/json"
-              }
-            })
-          });
+          let attempt;
+          try {
+            attempt = await callGeminiModel(modelId, apiKey, systemPrompt, userPrompt);
+          } catch (netErr) {
+            lastErrorMsg = netErr?.name === "AbortError" ? "חריגת זמן בפנייה למודל" : (netErr?.message || "שגיאת רשת");
+            continue;
+          }
 
-          if (response.ok) {
-            data = await response.json();
+          if (attempt.response.ok) {
+            data = await attempt.response.json();
             break;
           }
 
-          const errData = await response.json().catch(() => ({}));
-          lastErrorMsg = errData?.error?.message || `שגיאת תקשורת (${response.status})`;
-          const isTransient = response.status === 429 || response.status === 500 || response.status === 503 ||
-            /high demand|overloaded|unavailable|quota|rate limit/i.test(lastErrorMsg);
-          if (!isTransient) {
+          lastErrorMsg = attempt.errData?.error?.message || `שגיאת תקשורת (${attempt.response.status})`;
+
+          if (attempt.response.status === 503) {
+            await new Promise(r => setTimeout(r, 400));
+            try {
+              const retryAttempt = await callGeminiModel(modelId, apiKey, systemPrompt, userPrompt);
+              if (retryAttempt.response.ok) {
+                data = await retryAttempt.response.json();
+                break;
+              }
+              lastErrorMsg = retryAttempt.errData?.error?.message || lastErrorMsg;
+            } catch (_) {}
+          }
+
+          const shouldTryNextModel =
+            attempt.response.status === 404 ||
+            attempt.response.status === 429 ||
+            attempt.response.status === 500 ||
+            attempt.response.status === 503 ||
+            /high demand|overloaded|unavailable|quota|rate limit|not found|not supported/i.test(lastErrorMsg);
+
+          if (!shouldTryNextModel) {
             throw new Error(lastErrorMsg);
           }
         }
@@ -2663,7 +2737,7 @@ ${userAnswer}`;
         document.getElementById("open-stats").textContent =
           `כרטיסייה ${pos + 1} מתוך ${indices.length} | נשלטות: ${masteredCount}/${OPEN_QUESTIONS.length}`;
       } catch (err) {
-        alert("לא ניתן היה להשלים את בדיקת ה-AI: " + err.message);
+        showAiError("לא ניתן היה להשלים את בדיקת ה-AI: " + err.message);
       } finally {
         gradeBtn.disabled = false;
         gradeBtn.textContent = "בדוק תשובה ותן ציון (Gemini AI)";
