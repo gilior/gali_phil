@@ -460,7 +460,6 @@
       margin-bottom: 4px;
     }
 
-    /* סרגל פעולות תחתון קבוע למניעת גלילה מיותרת במובייל */
     .sticky-quiz-bar {
       position: fixed;
       bottom: 0;
@@ -528,7 +527,6 @@
       border-right: 4px solid var(--warn-border);
     }
 
-    /* כרטיסיות אינטראקטיביות לשאלות פתוחות + בדיקת Gemini AI */
     .api-key-bar {
       display: flex;
       flex-wrap: wrap;
@@ -827,9 +825,7 @@
       <button type="button" class="nav-btn" id="tab-summary" onclick="switchView('summary')">סיכום והשוואה</button>
     </nav>
 
-    <!-- תצוגת מבחן אמריקאי -->
     <section id="view-quiz">
-      <!-- מסך הגדרות מבחן -->
       <div class="card" id="quiz-setup">
         <div class="resume-banner hidden" id="resume-banner">
           <div class="resume-banner-text" id="resume-banner-text">קיים מבחן שמור באמצע עבודה.</div>
@@ -859,7 +855,6 @@
         <button type="button" class="btn btn-secondary btn-full hidden" id="setup-retry-wrong-btn" style="margin-top: 10px;" onclick="startQuiz(true)">תרגל שוב את השאלות שבהן טעיתי לאחרונה</button>
       </div>
 
-      <!-- מסך שאלה פעילה -->
       <div class="card hidden" id="quiz-active">
         <div class="quiz-meta">
           <span class="badge" id="q-topic-badge">נושא</span>
@@ -886,7 +881,6 @@
         </div>
       </div>
 
-      <!-- מסך סיכום תוצאות -->
       <div class="card hidden" id="quiz-results">
         <div class="results-summary">
           <div>ציון סופי במבחן</div>
@@ -903,7 +897,6 @@
       </div>
     </section>
 
-    <!-- תצוגת שאלות פתוחות עם בדיקת Gemini AI -->
     <section id="view-open" class="hidden">
       <div class="card">
         <div class="api-key-bar">
@@ -938,7 +931,6 @@
             <button type="button" class="btn btn-secondary" id="open-reveal-btn" onclick="revealOpenCard()">הצג תשובה מלאה מהסיכום</button>
           </div>
 
-          <!-- תוצאת בדיקת ה-AI -->
           <div class="ai-feedback-box" id="ai-feedback-box">
             <div class="ai-grade-header">
               <span style="font-weight: 700; color: var(--primary);">משוב בדיקה מבוסס סיכום (Gemini):</span>
@@ -949,7 +941,6 @@
             <div class="ai-section-block" id="ai-feedback-missing"></div>
           </div>
 
-          <!-- תשובת ייחוס מלאה מהסיכום -->
           <div class="open-q-answer" id="open-card-answer"></div>
 
           <div class="open-rating-row" id="open-rating-row">
@@ -965,7 +956,6 @@
       </div>
     </section>
 
-    <!-- תצוגת סיכום מושגים והשוואה -->
     <section id="view-summary" class="hidden">
       <div class="card">
         <div class="summary-section">
@@ -1127,7 +1117,6 @@
     </section>
   </div>
 
-  <!-- סרגל ניווט תחתון קבוע למבחן פעיל -->
   <div class="sticky-quiz-bar hidden" id="sticky-quiz-bar">
     <div class="sticky-quiz-inner">
       <button type="button" class="btn btn-secondary btn-sm" id="prev-btn" onclick="prevQuestion()">הקודמת</button>
@@ -1193,7 +1182,6 @@
       } catch (e) {}
     }
 
-    // טקסט הסיכום המלא המשמש כמקור הייחוס הבלעדי עבור בדיקת התשובות הפתוחות
     const STUDY_CONTEXT = `
 סיכום הכנה לבוחן: פיידון והגיונות
 
@@ -1233,7 +1221,6 @@
 `;
 
     const QUESTION_BANK = [
-      // --- פיידון (אפלטון) - 22 שאלות ---
       {
         id: 1,
         topic: "phaedo",
@@ -1542,8 +1529,6 @@
         correct: 0,
         explanation: "היכולת לשפוט ששני מקלות או עצים אינם שווים לחלוטין מניחה שכבר יש לנו ידיעה קודמת (היזכרות) של השוויון המושלם."
       },
-
-      // --- ההגיונות (דקארט) - 21 שאלות ---
       {
         id: 21,
         topic: "meditations",
@@ -1838,8 +1823,6 @@
         correct: 0,
         explanation: "החושים עלולים לטעות (כגון בדוגמת המגדל), ולכן במסגרת חיפוש הוודאות המוחלטת אין לסמוך עליהם ללא בדיקה."
       },
-
-      // --- השוואה: אפלטון מול דקארט - 12 שאלות ---
       {
         id: 39,
         topic: "compare",
@@ -2052,13 +2035,12 @@
 
     let quizState = null;
 
-    // מצב שאלות פתוחות: כולל טיוטות טקסט, דירוג עצמי ומשוב AI שמור לכל שאלה
     let openState = {
       currentIdx: 0,
       onlyReview: false,
-      ratings: {},   // { [idx]: 'mastered' | 'review' }
-      drafts: {},    // { [idx]: string }
-      aiResults: {}  // { [idx]: { score, verdict, strengths, missing } }
+      ratings: {},
+      drafts: {},
+      aiResults: {}
     };
 
     function shuffleArray(arr) {
@@ -2130,7 +2112,6 @@
       } catch (e) {}
     }
 
-    // --- מבחן אמריקאי ---
     function updateCountOptions() {
       const topic = document.getElementById("topic-select").value;
       const countSelect = document.getElementById("count-select");
@@ -2470,7 +2451,6 @@
       }
     }
 
-    // --- ניהול שאלות פתוחות + בדיקת Gemini AI ---
     function getFilteredOpenIndices() {
       const all = OPEN_QUESTIONS.map((_, i) => i);
       if (!openState.onlyReview) return all;
@@ -2557,7 +2537,6 @@
       textarea.value = openState.drafts[idx] || "";
       document.getElementById("open-save-indicator").textContent = textarea.value.trim() ? "טיוטה שמורה" : "";
 
-      // הצגת משוב AI שמור לשאלה זו אם קיים
       renderAiResultBox(openState.aiResults[idx] || null);
 
       const ansEl = document.getElementById("open-card-answer");
@@ -2621,28 +2600,44 @@ ${qObj.a}
 תשובת התלמיד לבדיקה:
 ${userAnswer}`;
 
-      try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-            generationConfig: {
-              temperature: 0.1,
-              responseMimeType: "application/json"
-            }
-          })
-        });
+      const fallbackModels = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.5-flash-lite"];
+      let lastErrorMsg = "";
+      let data = null;
 
-        if (!response.ok) {
+      try {
+        for (const modelId of fallbackModels) {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+              generationConfig: {
+                temperature: 0.1,
+                responseMimeType: "application/json"
+              }
+            })
+          });
+
+          if (response.ok) {
+            data = await response.json();
+            break;
+          }
+
           const errData = await response.json().catch(() => ({}));
-          const msg = errData?.error?.message || `שגיאת תקשורת (${response.status})`;
-          throw new Error(msg);
+          lastErrorMsg = errData?.error?.message || `שגיאת תקשורת (${response.status})`;
+          const isTransient = response.status === 429 || response.status === 500 || response.status === 503 ||
+            /high demand|overloaded|unavailable|quota|rate limit/i.test(lastErrorMsg);
+          if (!isTransient) {
+            throw new Error(lastErrorMsg);
+          }
         }
 
-        const data = await response.json();
+        if (!data) {
+          throw new Error(lastErrorMsg || "כל המודלים עמוסים כרגע. נסה שוב בעוד מספר שניות.");
+        }
+
         const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
         const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
         const parsed = JSON.parse(cleaned);
@@ -2655,7 +2650,6 @@ ${userAnswer}`;
         };
 
         openState.aiResults[idx] = resultObj;
-        // סימון אוטומטי ראשוני לפי הציון (ניתן לשינוי ידני)
         openState.ratings[idx] = resultObj.score >= 80 ? "mastered" : "review";
         saveOpenState();
 
@@ -2723,7 +2717,6 @@ ${userAnswer}`;
       renderOpenCard();
     }
 
-    // אתחול ראשוני בטעינת העמוד
     initApiKeyInput();
     loadOpenState();
     updateCountOptions();
