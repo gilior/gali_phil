@@ -22,6 +22,9 @@
       --wrong-bg: #fef2f2;
       --wrong-border: #dc2626;
       --wrong-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
       --radius: 10px;
       --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
     }
@@ -46,7 +49,7 @@
       width: 100%;
       max-width: 860px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 16px 16px 88px;
     }
 
     header {
@@ -54,20 +57,20 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--primary);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
       box-shadow: var(--shadow);
     }
 
     header h1 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--primary);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       line-height: 1.35;
     }
 
     header p {
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       color: var(--text-muted);
     }
 
@@ -75,16 +78,16 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .nav-btn {
       min-height: 46px;
-      padding: 10px 12px;
+      padding: 10px 10px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 600;
       color: var(--text);
       cursor: pointer;
@@ -112,11 +115,36 @@
       box-shadow: var(--shadow);
     }
 
+    .resume-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--primary-soft);
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .resume-banner-text {
+      font-size: 0.94rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .resume-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .setup-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .form-group {
@@ -146,24 +174,28 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 12px 20px;
+      min-height: 46px;
+      padding: 10px 18px;
       border-radius: 8px;
       border: 1px solid transparent;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
       text-align: center;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #ffffff;
-      width: 100%;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
     }
 
@@ -173,9 +205,19 @@
       border-color: var(--border);
     }
 
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
       background: var(--surface-alt);
       border-color: var(--text-muted);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+    }
+
+    .btn-full {
+      width: 100%;
     }
 
     .quiz-meta {
@@ -183,9 +225,9 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
       font-size: 0.9rem;
       color: var(--text-muted);
@@ -202,13 +244,58 @@
       border: 1px solid #bfdbfe;
     }
 
+    .q-nav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 92px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .q-dot {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-dot.current {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .q-dot.answered-right {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .q-dot.answered-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .q-dot.flagged {
+      box-shadow: inset 0 -3px 0 var(--warn-border);
+    }
+
     .progress-track {
       width: 100%;
-      height: 8px;
+      height: 7px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .progress-fill {
@@ -218,33 +305,59 @@
       transition: width 0.25s ease;
     }
 
+    .question-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .question-text {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 18px;
       line-height: 1.5;
+    }
+
+    .flag-btn {
+      flex-shrink: 0;
+      min-height: 36px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .flag-btn.active {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
     }
 
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-bottom: 16px;
     }
 
     .option-btn {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       width: 100%;
-      min-height: 52px;
-      padding: 13px 15px;
+      min-height: 48px;
+      padding: 11px 14px;
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 8px;
       text-align: right;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text);
       cursor: pointer;
       transition: all 0.15s ease;
@@ -262,8 +375,8 @@
 
     .option-letter {
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 6px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -271,7 +384,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
       margin-top: 1px;
     }
@@ -302,13 +415,13 @@
 
     .explanation-box {
       display: none;
-      padding: 15px;
+      padding: 14px;
       border-radius: 8px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-right: 4px solid var(--primary);
-      margin-bottom: 18px;
-      font-size: 0.95rem;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
     }
 
     .explanation-box.visible {
@@ -320,29 +433,52 @@
       margin-bottom: 4px;
     }
 
-    .quiz-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    /* סרגל פעולות תחתון קבוע למניעת גלילה מיותרת במובייל */
+    .sticky-quiz-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+      padding: 10px 14px;
+      z-index: 50;
     }
 
-    .quiz-actions .btn {
-      flex: 1;
-      min-width: 140px;
+    .sticky-quiz-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+      align-items: center;
     }
 
     .results-summary {
       text-align: center;
-      padding: 12px 0 20px;
+      padding: 10px 0 18px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .score-display {
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       font-weight: 800;
       color: var(--primary);
-      margin: 8px 0;
+      margin: 6px 0;
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .results-actions .btn {
+      flex: 1;
+      min-width: 180px;
     }
 
     .review-item {
@@ -361,32 +497,78 @@
       border-right: 4px solid var(--correct-border);
     }
 
-    .open-q-item {
+    .review-item.is-unanswered {
+      border-right: 4px solid var(--warn-border);
+    }
+
+    /* כרטיסיות אינטראקטיביות לשאלות פתוחות */
+    .open-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .open-stats {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .open-card-box {
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 16px;
-      margin-bottom: 12px;
-      background: var(--surface);
+      padding: 18px;
+      background: var(--surface-alt);
+      margin-bottom: 14px;
     }
 
     .open-q-title {
       font-weight: 700;
-      font-size: 1rem;
-      margin-bottom: 10px;
+      font-size: 1.06rem;
+      margin-bottom: 14px;
+      line-height: 1.5;
     }
 
     .open-q-answer {
       display: none;
-      margin-top: 12px;
-      padding: 12px;
-      background: var(--surface-alt);
-      border-right: 3px solid var(--accent);
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
       border-radius: 6px;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
     }
 
     .open-q-answer.visible {
       display: block;
+    }
+
+    .open-rating-row {
+      display: none;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .open-rating-row.visible {
+      display: flex;
+    }
+
+    .open-nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .open-nav-row .btn {
+      flex: 1;
     }
 
     .summary-section {
@@ -394,7 +576,7 @@
     }
 
     .summary-section h2 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--primary);
       border-bottom: 2px solid #e2e8f0;
       padding-bottom: 6px;
@@ -409,7 +591,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       margin-bottom: 12px;
     }
 
@@ -432,25 +614,35 @@
 
     @media (max-width: 640px) {
       .container {
-        padding: 10px;
+        padding: 10px 10px 84px;
       }
       header {
-        padding: 15px;
+        padding: 14px;
       }
       header h1 {
-        font-size: 1.22rem;
+        font-size: 1.18rem;
       }
       .nav-bar {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .nav-btn {
+        font-size: 0.84rem;
+        padding: 8px 6px;
+        min-height: 44px;
       }
       .setup-grid {
         grid-template-columns: 1fr;
       }
       .card {
-        padding: 15px;
+        padding: 14px;
       }
       .question-text {
-        font-size: 1.04rem;
+        font-size: 1.02rem;
+      }
+      .option-btn {
+        font-size: 0.93rem;
+        padding: 10px 12px;
       }
     }
   </style>
@@ -459,39 +651,45 @@
   <div class="container">
     <header>
       <h1>הכנה לבוחן בפילוסופיה: פיידון (אפלטון) וההגיונות (דקארט)</h1>
-      <p>מאגר שאלות עיוני לתרגול המושגים, הטיעונים והדוגמאות מתוך סיכום הלימוד. בכל הפעלה נבחרות שאלות באקראי וסדר התשובות מעורבב.</p>
+      <p>מאגר עיוני של 55 שאלות מתוך סיכום הלימוד. ההתקדמות נשמרת אוטומטית בדפדפן, ובכל מבחן השאלות וסדר התשובות מעורבבים.</p>
     </header>
 
     <nav class="nav-bar" aria-label="תפריט ראשי">
       <button type="button" class="nav-btn active" id="tab-quiz" onclick="switchView('quiz')">מבחן אמריקאי</button>
-      <button type="button" class="nav-btn" id="tab-open" onclick="switchView('open')">שאלות לבדיקה עצמית (8)</button>
-      <button type="button" class="nav-btn" id="tab-summary" onclick="switchView('summary')">סיכום מושגים והשוואה</button>
+      <button type="button" class="nav-btn" id="tab-open" onclick="switchView('open')">שאלות פתוחות (8)</button>
+      <button type="button" class="nav-btn" id="tab-summary" onclick="switchView('summary')">סיכום והשוואה</button>
     </nav>
 
     <!-- תצוגת מבחן אמריקאי -->
     <section id="view-quiz">
       <!-- מסך הגדרות מבחן -->
       <div class="card" id="quiz-setup">
+        <div class="resume-banner hidden" id="resume-banner">
+          <div class="resume-banner-text" id="resume-banner-text">קיים מבחן שמור באמצע עבודה.</div>
+          <div class="resume-banner-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="resumeSavedQuiz()">המשך מבחן שמור</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearSavedQuiz()">מחק שמירה</button>
+          </div>
+        </div>
+
         <div class="setup-grid">
           <div class="form-group">
             <label for="topic-select">נושא התרגול:</label>
-            <select id="topic-select">
-              <option value="all">כל הנושאים (פיידון, ההגיונות והשוואה)</option>
-              <option value="phaedo">פיידון של אפלטון בלבד</option>
-              <option value="meditations">ההגיונות של דקארט בלבד</option>
-              <option value="compare">השוואה: אפלטון מול דקארט</option>
+            <select id="topic-select" onchange="updateCountOptions()">
+              <option value="all">כל הנושאים (55 שאלות במאגר)</option>
+              <option value="phaedo">פיידון של אפלטון בלבד (22 שאלות)</option>
+              <option value="meditations">ההגיונות של דקארט בלבד (21 שאלות)</option>
+              <option value="compare">השוואה: אפלטון מול דקארט (12 שאלות)</option>
             </select>
           </div>
           <div class="form-group">
             <label for="count-select">מספר שאלות במבחן:</label>
-            <select id="count-select">
-              <option value="15">15 שאלות (בוחן קצר)</option>
-              <option value="25" selected>25 שאלות (מתכונת מבחן)</option>
-              <option value="55">כל השאלות הזמינות בנושא (עד 55)</option>
-            </select>
+            <select id="count-select"></select>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="startQuiz(false)">התחל מבחן חדש</button>
+
+        <button type="button" class="btn btn-primary btn-full" onclick="startQuiz(false)">התחל מבחן חדש</button>
+        <button type="button" class="btn btn-secondary btn-full hidden" id="setup-retry-wrong-btn" style="margin-top: 10px;" onclick="startQuiz(true)">תרגל שוב את השאלות שבהן טעיתי לאחרונה</button>
       </div>
 
       <!-- מסך שאלה פעילה -->
@@ -499,20 +697,25 @@
         <div class="quiz-meta">
           <span class="badge" id="q-topic-badge">נושא</span>
           <span id="q-counter">שאלה 1 מתוך 25</span>
-          <span id="q-score-live">ניקוד: 0</span>
+          <span id="q-score-live">נענו נכון: 0</span>
         </div>
+
+        <div class="q-nav-strip" id="q-nav-strip" aria-label="ניווט מהיר בין שאלות"></div>
+
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
         </div>
-        <div class="question-text" id="question-text"></div>
+
+        <div class="question-header-row">
+          <div class="question-text" id="question-text"></div>
+          <button type="button" class="flag-btn" id="flag-btn" onclick="toggleFlagCurrent()">סמן לחזרה</button>
+        </div>
+
         <div class="options-list" id="options-list"></div>
+
         <div class="explanation-box" id="explanation-box">
           <div class="explanation-title" id="explanation-title"></div>
           <div id="explanation-text"></div>
-        </div>
-        <div class="quiz-actions">
-          <button type="button" class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">לשאלה הבאה</button>
-          <button type="button" class="btn btn-secondary" onclick="resetToSetup()">הגדרות מבחן חדש</button>
         </div>
       </div>
 
@@ -523,22 +726,41 @@
           <div class="score-display" id="final-score">0%</div>
           <div id="final-stats"></div>
         </div>
-        <div class="quiz-actions" style="margin-bottom: 20px;">
+        <div class="results-actions">
           <button type="button" class="btn btn-primary" onclick="startQuiz(false)">צור מבחן חדש (שאלות אקראיות)</button>
           <button type="button" class="btn btn-secondary hidden" id="retry-wrong-btn" onclick="startQuiz(true)">תרגל שוב רק את השאלות שבהן טעיתי</button>
+          <button type="button" class="btn btn-secondary" onclick="resetToSetup()">חזרה להגדרות מבחן</button>
         </div>
         <h3 style="margin-bottom: 12px; font-size: 1.05rem;">סקירת תשובות המבחן:</h3>
         <div id="review-list"></div>
       </div>
     </section>
 
-    <!-- תצוגת שאלות פתוחות לבדיקה עצמית -->
+    <!-- תצוגת שאלות פתוחות אינטראקטיביות -->
     <section id="view-open" class="hidden">
       <div class="card">
-        <p style="color: var(--text-muted); margin-bottom: 16px;">
-          נסחו תשובה מלאה בעל פה או בכתב לפני הצגת התשובה המלאה מתוך הסיכום.
-        </p>
-        <div id="open-questions-container"></div>
+        <div class="open-toolbar">
+          <div class="open-stats" id="open-stats">שאלה 1 מתוך 8 | נשלטות: 0/8</div>
+          <div style="display: flex; gap: 6px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="open-filter-btn" onclick="toggleOpenFilter()">הצג רק לחזרה</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetOpenProgress()">אפס סימונים</button>
+          </div>
+        </div>
+
+        <div class="open-card-box">
+          <div class="open-q-title" id="open-card-question"></div>
+          <button type="button" class="btn btn-primary btn-sm" id="open-reveal-btn" onclick="revealOpenCard()">הצג תשובה מלאה מהסיכום</button>
+          <div class="open-q-answer" id="open-card-answer"></div>
+          <div class="open-rating-row" id="open-rating-row">
+            <button type="button" class="btn btn-secondary btn-sm" style="border-color: var(--correct-border); color: var(--correct-text);" onclick="rateOpenCard('mastered')">עניתי נכון – סמן כנשלטת</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="border-color: var(--warn-border); color: var(--warn-text);" onclick="rateOpenCard('review')">צריך לחזור על שאלה זו</button>
+          </div>
+        </div>
+
+        <div class="open-nav-row">
+          <button type="button" class="btn btn-secondary" id="open-prev-btn" onclick="moveOpenCard(-1)">לשאלה הקודמת</button>
+          <button type="button" class="btn btn-primary" id="open-next-btn" onclick="moveOpenCard(1)">לשאלה הבאה</button>
+        </div>
       </div>
     </section>
 
@@ -564,7 +786,7 @@
                 </tr>
                 <tr>
                   <td><strong>הכנה למוות ("השאיפה למוות")</strong></td>
-                  <td>הפילוסוף מתרכז בנפש ובמחשבה ולא בגוף, כלומר מתאמן להיפרד מהגוף, ולכן המוות לא מפחיד אותו. זה לא רצון להתאבד.</td>
+                  <td>הפילוסוף מתרכז בנפש ובמחשבה ולא בתאוות הגוף, כלומר מתאמן להיפרד מהגוף, ולכן המוות לא מפחיד אותו. זה לא רצון להתאבד.</td>
                   <td>סוקרטס רגוע בכלא, אבל אומר שאסור להמית את עצמו.</td>
                 </tr>
                 <tr>
@@ -704,10 +926,18 @@
     </section>
   </div>
 
+  <!-- סרגל ניווט תחתון קבוע למבחן פעיל -->
+  <div class="sticky-quiz-bar hidden" id="sticky-quiz-bar">
+    <div class="sticky-quiz-inner">
+      <button type="button" class="btn btn-secondary btn-sm" id="prev-btn" onclick="prevQuestion()">הקודמת</button>
+      <button type="button" class="btn btn-primary btn-sm" id="next-btn" onclick="nextQuestion()">לשאלה הבאה</button>
+      <button type="button" class="btn btn-secondary btn-sm" onclick="finishQuizEarly()">סיום מבחן</button>
+    </div>
+  </div>
+
   <script>
-    // מאגר 55 שאלות עומק המבוסס אך ורק על סיכום הלימוד
     const QUESTION_BANK = [
-      // --- פיידון (אפלטון) ---
+      // --- פיידון (אפלטון) - 22 שאלות ---
       {
         id: 1,
         topic: "phaedo",
@@ -916,7 +1146,7 @@
           "הנפש נפרדת מהגוף רק בזמן שינה עמוקה."
         ],
         correct: 0,
-        explanation: "בסיום הדיאלוג סוקרטס מסכם שהנפש מביאה חיים, ולכן אינה יכולה לקבל עליה מוות (אינה יכולה להיות מתה)."
+        explanation: "בסיום הדיאלוג סוקרטס מסכם שהנפש מביאה חיים, ולכן אינה יכולה להיות מתה."
       },
       {
         id: 16,
@@ -988,8 +1218,36 @@
         correct: 0,
         explanation: "ב'פיידון' למידה מוגדרת כהיזכרות במשהו שהנפש ידעה קודם שהתחברה לגוף."
       },
+      {
+        id: 49,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מדוע 'היופי עצמו' נחשב לצורה לפי אפלטון, בניגוד לחפץ יפה?",
+        options: [
+          "משום שהיופי עצמו הוא רעיון מושלם, קבוע ובלתי נראה הנתפס במחשבה בלבד, ואילו חפץ יפה נראה לעין ועלול להישבר.",
+          "משום שהיופי עצמו נראה לעין מקרוב כפי שמגדל נראה מרובע.",
+          "משום שהיופי עצמו נוצר מתוך הכיעור לפי טיעון ההפכים.",
+          "משום שהיופי עצמו קיים רק בזמן שהאדם ישן."
+        ],
+        correct: 0,
+        explanation: "הצורות הן רעיונות מושלמים וקבועים הנתפסים רק במחשבה, בעוד הדברים הנראים לעין משתנים ומתכלים."
+      },
+      {
+        id: 54,
+        topic: "phaedo",
+        topicLabel: "פיידון (אפלטון)",
+        q: "מדוע אנו מסוגלים לזהות ששני מקלות אינם שווים לחלוטין לפי 'פיידון'?",
+        options: [
+          "משום שבנפשנו כבר קיים מושג השוויון המושלם שנזכרנו בו מעולם הצורות.",
+          "משום שהעיניים שלנו רואות את השוויון המושלם בטבע ומשוות אותו למקלות.",
+          "משום שטיעון ההפכים מלמד שכל שוויון נוצר מחוסר שוויון.",
+          "משום שהשכל מזהה שהמקלות הם כמו חתיכת שעווה."
+        ],
+        correct: 0,
+        explanation: "היכולת לשפוט ששני מקלות או עצים אינם שווים לחלוטין מניחה שכבר יש לנו ידיעה קודמת (היזכרות) של השוויון המושלם."
+      },
 
-      // --- ההגיונות (דקארט) ---
+      // --- ההגיונות (דקארט) - 21 שאלות ---
       {
         id: 21,
         topic: "meditations",
@@ -1242,8 +1500,50 @@
         correct: 0,
         explanation: "בסוף היצירה דקארט מסביר שהנפש החושבת והגוף החומרי הם שני דברים שונים."
       },
+      {
+        id: 50,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "איזו מסקנה מסיק דקארט מהעובדה שחלק מאמונותיו מן הילדות התגלו כשגויות?",
+        options: [
+          "שעליו להתחיל מהתחלה, לפקפק בכל מה שאפשר לפקפק בו, ולבדוק היכן אפשר להיות בטוח באמת.",
+          "שעליו לסמוך רק על אמונות הילדות שלא הופרכו עדיין על ידי החושים.",
+          "שהנפש זוכרת את האמיתות מלפני הילדות ולפני הלידה.",
+          "שעליו לקבל את קיומו של השד המתעתע כאמת מוחלטת."
+        ],
+        correct: 0,
+        explanation: "ההבנה שחלק מאמונות הילדות שגויות מניעה את דקארט להתחיל מהיסוד ולחפש ודאות מוחלטת באמצעות הספק השיטתי."
+      },
+      {
+        id: 52,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מהו הקשר הלוגי בין 'אני מפקפק' לבין 'אני קיים' אצל דקארט?",
+        options: [
+          "הפקפוק הוא סוג של מחשבה, וכדי שאוכל לפקפק או להיות מרומה, אני חייב להתקיים.",
+          "הפקפוק מבטל את קיום המחשבה ומשאיר רק את קיום הגוף.",
+          "אם אני מפקפק, סימן שהשד המתעתע אינו קיים.",
+          "הפקפוק מוכיח שאין הבדל בין חלום לערות."
+        ],
+        correct: 0,
+        explanation: "כל עוד אני חושב או מפקפק, חייב להיות 'אני' שמבצע זאת – ולכן 'אני קיים' היא ודאות בלתי ניתנת לערעור."
+      },
+      {
+        id: 55,
+        topic: "meditations",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "מדוע דקארט אומר שאין לסמוך על החושים 'בעיניים עצומות'?",
+        options: [
+          "משום שלפעמים החושים מטעים אותנו (כמו מגדל רחוק הנראה עגול ומקרוב מרובע), ומי שרימה אותנו פעם אחת אינו ראוי לאמון מוחלט.",
+          "משום שהחושים פועלים רק כאשר העיניים עצומות בזמן חלום.",
+          "משום שהחושים מראים לנו את עולם הצורות המושלם.",
+          "משום שהחושים מוכיחים שהנפש נשארת אחרי המוות."
+        ],
+        correct: 0,
+        explanation: "החושים עלולים לטעות (כגון בדוגמת המגדל), ולכן במסגרת חיפוש הוודאות המוחלטת אין לסמוך עליהם ללא בדיקה."
+      },
 
-      // --- השוואה: אפלטון מול דקארט ---
+      // --- השוואה: אפלטון מול דקארט - 12 שאלות ---
       {
         id: 39,
         topic: "compare",
@@ -1385,60 +1685,18 @@
         explanation: "אצל אפלטון הדברים בעולם משתנים ונובלים לעומת הצורות הקבועות; אצל דקארט השתנות השעווה מדגימה שהשכל מזהה את הזהות מעבר לשינויי החושים."
       },
       {
-        id: 49,
-        topic: "phaedo",
-        topicLabel: "פיידון (אפלטון)",
-        q: "מדוע 'היופי עצמו' נחשב לצורה לפי אפלטון, בניגוד לחפץ יפה?",
-        options: [
-          "משום שהיופי עצמו הוא רעיון מושלם, קבוע ובלתי נראה הנתפס במחשבה בלבד, ואילו חפץ יפה נראה לעין ועלול להישבר.",
-          "משום שהיופי עצמו נראה לעין מקרוב כפי שמגדל נראה מרובע.",
-          "משום שהיופי עצמו נוצר מתוך הכיעור לפי טיעון ההפכים.",
-          "משום שהיופי עצמו קיים רק בזמן שהאדם ישן."
-        ],
-        correct: 0,
-        explanation: "הצורות הן רעיונות מושלמים וקבועים הנתפסים רק במחשבה, בעוד הדברים הנראים לעין משתנים ומתכלים."
-      },
-      {
-        id: 50,
-        topic: "meditations",
-        topicLabel: "ההגיונות (דקארט)",
-        q: "איזו מסקנה מסיק דקארט מהעובדה שחלק מאמונותיו מן הילדות התגלו כשגויות?",
-        options: [
-          "שעליו להתחיל מהתחלה, לפקפק בכל מה שאפשר לפקפק בו, ולבדוק היכן אפשר להיות בטוח באמת.",
-          "שעליו לסמוך רק על אמונות הילדות שלא הופרכו עדיין על ידי החושים.",
-          "שהנפש זוכרת את האמיתות מלפני הילדות ולפני הלידה.",
-          "שעליו לקבל את קיומו של השד המתעתע כאמת מוחלטת."
-        ],
-        correct: 0,
-        explanation: "ההבנה שחלק מאמונות הילדות שגויות מניעה את דקארט להתחיל מהיסוד ולחפש ודאות מוחלטת באמצעות הספק השיטתי."
-      },
-      {
         id: 51,
-        topic: "phaedo",
-        topicLabel: "פיידון (אפלטון)",
-        q: "מהו היחס בין 'נפש' ל'חיים' בסיום הדיאלוג 'פיידון'?",
+        topic: "compare",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "מהו ההבדל בין הדוגמה של אפלטון עם שני העצים לבין הדוגמה של דקארט עם חתיכת השעווה?",
         options: [
-          "הנפש מביאה חיים, ולכן היא אינה יכולה להיות מתה.",
-          "החיים נוצרים מהגוף, והנפש מצטרפת אליהם רק בזמן המחשבה.",
-          "הנפש מתה יחד עם הגוף וחוזרת לחיים רק לאחר אלף שנים.",
-          "הנפש מביאה חיים רק כל עוד החושים פועלים כשורה."
+          "אצל אפלטון שני העצים מדגימים היזכרות בצורה מושלמת (שוויון); אצל דקארט השעווה מדגימה שהשכל מזהה את אותה עצם למרות שינויי החושים.",
+          "אצל אפלטון שני העצים מוכיחים שהחושים צודקים; אצל דקארט השעווה מוכיחה שהשכל טועה.",
+          "אצל אפלטון העצים מדגימים את טיעון ההפכים; אצל דקארט השעווה מדגימה את טיעון החלום.",
+          "אין הבדל בין הדוגמאות – שתיהן מוכיחות שהשד המתעתע אינו קיים."
         ],
         correct: 0,
-        explanation: "סוקרטס מסכם שהנפש מביאה חיים, ולכן מעצם מהותה היא אינה יכולה להיות מתה."
-      },
-      {
-        id: 52,
-        topic: "meditations",
-        topicLabel: "ההגיונות (דקארט)",
-        q: "מהו הקשר הלוגי בין 'אני מפקפק' לבין 'אני קיים' אצל דקארט?",
-        options: [
-          "הפקפוק הוא סוג של מחשבה, וכדי שאוכל לפקפק או להיות מרומה, אני חייב להתקיים.",
-          "הפקפוק מבטל את קיום המחשבה ומשאיר רק את קיום הגוף.",
-          "אם אני מפקפק, סימן שהשד המתעתע אינו קיים.",
-          "הפקפוק מוכיח שאין הבדל בין חלום לערות."
-        ],
-        correct: 0,
-        explanation: "כל עוד אני חושב או מפקפק, חייב להיות 'אני' שמבצע זאת – ולכן 'אני קיים' היא ודאות בלתי ניתנת לערעור."
+        explanation: "שני העצים של אפלטון מובילים לרעיון השוויון המושלם ולהיזכרות, ואילו השעווה של דקארט מראה שהשכל ולא החושים תופס את זהות הדבר."
       },
       {
         id: 53,
@@ -1453,38 +1711,9 @@
         ],
         correct: 0,
         explanation: "אפלטון מתייחס לגוף כמכשול שיש להתאמן להיפרד ממנו, ודקארט מראה שקיום הגוף מוטל בספק בשלב הספק ושהנפש ידועה טוב יותר מהגוף."
-      },
-      {
-        id: 54,
-        topic: "phaedo",
-        topicLabel: "פיידון (אפלטון)",
-        q: "מדוע אנו מסוגלים לזהות ששני מקלות אינם שווים לחלוטין לפי 'פיידון'?",
-        options: [
-          "משום שבנפשנו כבר קיים מושג השוויון המושלם שנזכרנו בו מעולם הצורות.",
-          "משום שהעיניים שלנו רואות את השוויון המושלם בטבע ומשוות אותו למקלות.",
-          "משום שטיעון ההפכים מלמד שכל שוויון נוצר מחוסר שוויון.",
-          "משום שהשכל מזהה שהמקלות הם כמו חתיכת שעווה."
-        ],
-        correct: 0,
-        explanation: "היכולת לשפוט ששני מקלות או עצים אינם שווים לחלוטין מניחה שכבר יש לנו ידיעה קודמת (היזכרות) של השוויון המושלם."
-      },
-      {
-        id: 55,
-        topic: "meditations",
-        topicLabel: "ההגיונות (דקארט)",
-        q: "מדוע דקארט אומר שאין לסמוך על החושים 'בעיניים עצומות'?",
-        options: [
-          "משום שלפעמים החושים מטעים אותנו (כמו מגדל רחוק הנראה עגול ומקרוב מרובע), ומי שרימה אותנו פעם אחת אינו ראוי לאמון מוחלט.",
-          "משום שהחושים פועלים רק כאשר העיניים עצומות בזמן חלום.",
-          "משום שהחושים מראים לנו את עולם הצורות המושלם.",
-          "משום שהחושים מוכיחים שהנפש נשארת אחרי המוות."
-        ],
-        correct: 0,
-        explanation: "החושים עלולים לטעות (כגון בדוגמת המגדל), ולכן במסגרת חיפוש הוודאות המוחלטת אין לסמוך עליהם ללא בדיקה."
       }
     ];
 
-    // 8 השאלות לבדיקה עצמית מתוך סוף הסיכום
     const OPEN_QUESTIONS = [
       {
         q: "1. מה ההבדל בין 'הכנה למוות' לבין רצון להתאבד, לפי סוקרטס?",
@@ -1521,16 +1750,22 @@
     ];
 
     const LETTERS = ["א", "ב", "ג", "ד"];
+    const STORAGE_KEY_QUIZ = "phil_quiz_state_v2";
+    const STORAGE_KEY_WRONG = "phil_quiz_wrong_ids_v2";
+    const STORAGE_KEY_OPEN = "phil_open_state_v2";
 
-    // מצב המבחן הנוכחי
-    let currentQuestions = [];
-    let currentIndex = 0;
-    let score = 0;
-    let answeredCurrent = false;
-    let userHistory = [];
-    let lastWrongPool = [];
+    // מצב המבחן האמריקאי
+    // כל פריט ב-quizItems: { qId, optionOrder: [0..3], selectedIdx: null|number, flagged: boolean }
+    let quizState = null;
+    let activeView = "quiz";
 
-    // אלגוריתם Fisher-Yates לערבוב אקראי מלא
+    // מצב שאלות פתוחות
+    let openState = {
+      currentIdx: 0,
+      onlyReview: false,
+      ratings: {} // { [idx]: 'mastered' | 'review' }
+    };
+
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1540,7 +1775,120 @@
       return copy;
     }
 
+    function getQuestionById(id) {
+      return QUESTION_BANK.find(q => q.id === id);
+    }
+
+    function saveQuizState() {
+      try {
+        if (quizState) {
+          localStorage.setItem(STORAGE_KEY_QUIZ, JSON.stringify(quizState));
+        } else {
+          localStorage.removeItem(STORAGE_KEY_QUIZ);
+        }
+      } catch (e) {}
+    }
+
+    function loadQuizState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_QUIZ);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveWrongIds(ids) {
+      try {
+        localStorage.setItem(STORAGE_KEY_WRONG, JSON.stringify(ids));
+      } catch (e) {}
+    }
+
+    function loadWrongIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_WRONG);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOpenState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_OPEN, JSON.stringify(openState));
+      } catch (e) {}
+    }
+
+    function loadOpenState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_OPEN);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          openState = {
+            currentIdx: parsed.currentIdx || 0,
+            onlyReview: Boolean(parsed.onlyReview),
+            ratings: parsed.ratings || {}
+          };
+        }
+      } catch (e) {}
+    }
+
+    function updateCountOptions() {
+      const topic = document.getElementById("topic-select").value;
+      const countSelect = document.getElementById("count-select");
+      const filteredCount = topic === "all"
+        ? QUESTION_BANK.length
+        : QUESTION_BANK.filter(q => q.topic === topic).length;
+
+      const prevValue = countSelect.value;
+      countSelect.innerHTML = "";
+
+      const presets = [10, 15, 25].filter(n => n < filteredCount);
+      presets.forEach(n => {
+        const opt = document.createElement("option");
+        opt.value = String(n);
+        opt.textContent = `${n} שאלות אקראיות`;
+        countSelect.appendChild(opt);
+      });
+
+      const allOpt = document.createElement("option");
+      allOpt.value = String(filteredCount);
+      allOpt.textContent = `כל השאלות בנושא (${filteredCount} שאלות)`;
+      countSelect.appendChild(allOpt);
+
+      if ([...countSelect.options].some(o => o.value === prevValue)) {
+        countSelect.value = prevValue;
+      } else if (presets.includes(25)) {
+        countSelect.value = "25";
+      } else {
+        countSelect.value = String(filteredCount);
+      }
+    }
+
+    function refreshSetupUI() {
+      const saved = loadQuizState();
+      const banner = document.getElementById("resume-banner");
+      if (saved && !saved.completed && Array.isArray(saved.items) && saved.items.length > 0) {
+        const answeredCount = saved.items.filter(it => it.selectedIdx !== null).length;
+        document.getElementById("resume-banner-text").textContent =
+          `קיים מבחן שמור (${answeredCount} מתוך ${saved.items.length} שאלות נענו).`;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      const wrongIds = loadWrongIds().filter(id => getQuestionById(id));
+      const setupRetryBtn = document.getElementById("setup-retry-wrong-btn");
+      if (wrongIds.length > 0) {
+        setupRetryBtn.classList.remove("hidden");
+        setupRetryBtn.textContent = `תרגל שוב את השאלות שבהן טעיתי לאחרונה (${wrongIds.length})`;
+      } else {
+        setupRetryBtn.classList.add("hidden");
+      }
+    }
+
     function switchView(viewName) {
+      activeView = viewName;
       document.getElementById("view-quiz").classList.toggle("hidden", viewName !== "quiz");
       document.getElementById("view-open").classList.toggle("hidden", viewName !== "open");
       document.getElementById("view-summary").classList.toggle("hidden", viewName !== "summary");
@@ -1548,209 +1896,373 @@
       document.getElementById("tab-quiz").classList.toggle("active", viewName === "quiz");
       document.getElementById("tab-open").classList.toggle("active", viewName === "open");
       document.getElementById("tab-summary").classList.toggle("active", viewName === "summary");
+
+      const isQuizActiveVisible = viewName === "quiz" && !document.getElementById("quiz-active").classList.contains("hidden");
+      document.getElementById("sticky-quiz-bar").classList.toggle("hidden", !isQuizActiveVisible);
+
+      if (viewName === "open") {
+        renderOpenCard();
+      }
     }
 
     function resetToSetup() {
       document.getElementById("quiz-setup").classList.remove("hidden");
       document.getElementById("quiz-active").classList.add("hidden");
       document.getElementById("quiz-results").classList.add("hidden");
+      document.getElementById("sticky-quiz-bar").classList.add("hidden");
+      refreshSetupUI();
+    }
+
+    function clearSavedQuiz() {
+      quizState = null;
+      saveQuizState();
+      refreshSetupUI();
+    }
+
+    function resumeSavedQuiz() {
+      const saved = loadQuizState();
+      if (!saved || !saved.items || saved.items.length === 0) return;
+      quizState = saved;
+      document.getElementById("quiz-setup").classList.add("hidden");
+      document.getElementById("quiz-results").classList.add("hidden");
+      document.getElementById("quiz-active").classList.remove("hidden");
+      document.getElementById("sticky-quiz-bar").classList.remove("hidden");
+      renderCurrentQuestion();
     }
 
     function startQuiz(onlyWrong) {
-      let pool = [];
+      let selectedQuestions = [];
 
-      if (onlyWrong && lastWrongPool.length > 0) {
-        pool = [...lastWrongPool];
+      if (onlyWrong) {
+        const wrongIds = loadWrongIds();
+        selectedQuestions = wrongIds.map(id => getQuestionById(id)).filter(Boolean);
+        selectedQuestions = shuffleArray(selectedQuestions);
       } else {
         const topic = document.getElementById("topic-select").value;
         const requestedCount = parseInt(document.getElementById("count-select").value, 10);
-
         const filtered = topic === "all"
           ? QUESTION_BANK
           : QUESTION_BANK.filter(item => item.topic === topic);
-
-        const shuffledQuestions = shuffleArray(filtered);
-        pool = shuffledQuestions.slice(0, Math.min(requestedCount, shuffledQuestions.length));
+        selectedQuestions = shuffleArray(filtered).slice(0, Math.min(requestedCount, filtered.length));
       }
 
-      // ערבוב סדר התשובות בכל שאלה בנפרד כך שהתשובה הנכונה תופיע במיקום אקראי
-      currentQuestions = pool.map(qItem => {
-        const indexedOptions = qItem.options.map((text, idx) => ({
-          text,
-          isCorrect: idx === qItem.correct
-        }));
-        const shuffledOptions = shuffleArray(indexedOptions);
-        return {
-          ...qItem,
-          shuffledOptions
-        };
-      });
+      if (selectedQuestions.length === 0) return;
 
-      currentIndex = 0;
-      score = 0;
-      userHistory = [];
+      quizState = {
+        currentIndex: 0,
+        completed: false,
+        items: selectedQuestions.map(q => ({
+          qId: q.id,
+          optionOrder: shuffleArray([0, 1, 2, 3]),
+          selectedIdx: null,
+          flagged: false
+        }))
+      };
+
+      saveQuizState();
 
       document.getElementById("quiz-setup").classList.add("hidden");
       document.getElementById("quiz-results").classList.add("hidden");
       document.getElementById("quiz-active").classList.remove("hidden");
+      document.getElementById("sticky-quiz-bar").classList.remove("hidden");
 
-      renderQuestion();
+      renderCurrentQuestion();
     }
 
-    function renderQuestion() {
-      answeredCurrent = false;
-      const q = currentQuestions[currentIndex];
-      const total = currentQuestions.length;
+    function computeScore() {
+      if (!quizState) return 0;
+      let count = 0;
+      quizState.items.forEach(item => {
+        if (item.selectedIdx !== null) {
+          const q = getQuestionById(item.qId);
+          const originalIdx = item.optionOrder[item.selectedIdx];
+          if (originalIdx === q.correct) count++;
+        }
+      });
+      return count;
+    }
+
+    function renderNavStrip() {
+      const strip = document.getElementById("q-nav-strip");
+      strip.innerHTML = "";
+
+      quizState.items.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-dot";
+        btn.textContent = idx + 1;
+
+        if (idx === quizState.currentIndex) btn.classList.add("current");
+        if (item.flagged) btn.classList.add("flagged");
+
+        if (item.selectedIdx !== null) {
+          const q = getQuestionById(item.qId);
+          const isRight = item.optionOrder[item.selectedIdx] === q.correct;
+          btn.classList.add(isRight ? "answered-right" : "answered-wrong");
+        }
+
+        btn.onclick = () => {
+          quizState.currentIndex = idx;
+          saveQuizState();
+          renderCurrentQuestion();
+        };
+        strip.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const idx = quizState.currentIndex;
+      const item = quizState.items[idx];
+      const q = getQuestionById(item.qId);
+      const total = quizState.items.length;
+      const liveScore = computeScore();
 
       document.getElementById("q-topic-badge").textContent = q.topicLabel;
-      document.getElementById("q-counter").textContent = `שאלה ${currentIndex + 1} מתוך ${total}`;
-      document.getElementById("q-score-live").textContent = `תשובות נכונות: ${score}`;
-      document.getElementById("progress-fill").style.width = `${(currentIndex / total) * 100}%`;
+      document.getElementById("q-counter").textContent = `שאלה ${idx + 1} מתוך ${total}`;
+      document.getElementById("q-score-live").textContent = `נענו נכון: ${liveScore}`;
+
+      const answeredCount = quizState.items.filter(it => it.selectedIdx !== null).length;
+      document.getElementById("progress-fill").style.width = `${(answeredCount / total) * 100}%`;
+
       document.getElementById("question-text").textContent = q.q;
+
+      const flagBtn = document.getElementById("flag-btn");
+      flagBtn.classList.toggle("active", item.flagged);
+      flagBtn.textContent = item.flagged ? "מסומנת לחזרה" : "סמן לחזרה";
+
+      renderNavStrip();
 
       const optionsList = document.getElementById("options-list");
       optionsList.innerHTML = "";
+      const isAnswered = item.selectedIdx !== null;
 
-      q.shuffledOptions.forEach((opt, idx) => {
+      item.optionOrder.forEach((origOptIdx, displayIdx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn";
         btn.innerHTML = `
-          <span class="option-letter">${LETTERS[idx]}</span>
-          <span>${opt.text}</span>
+          <span class="option-letter">${LETTERS[displayIdx]}</span>
+          <span>${q.options[origOptIdx]}</span>
         `;
-        btn.onclick = () => selectOption(idx);
+
+        if (isAnswered) {
+          btn.disabled = true;
+          if (origOptIdx === q.correct) {
+            btn.classList.add("correct");
+          } else if (displayIdx === item.selectedIdx) {
+            btn.classList.add("wrong");
+          }
+        } else {
+          btn.onclick = () => selectOption(displayIdx);
+        }
+
         optionsList.appendChild(btn);
       });
 
       const expBox = document.getElementById("explanation-box");
-      expBox.classList.remove("visible");
-      document.getElementById("next-btn").classList.add("hidden");
-    }
-
-    function selectOption(selectedIdx) {
-      if (answeredCurrent) return;
-      answeredCurrent = true;
-
-      const q = currentQuestions[currentIndex];
-      const optionButtons = document.querySelectorAll("#options-list .option-btn");
-      const chosenOption = q.shuffledOptions[selectedIdx];
-      const correctOption = q.shuffledOptions.find(o => o.isCorrect);
-      const isRight = chosenOption.isCorrect;
-
-      if (isRight) {
-        score++;
+      if (isAnswered) {
+        const chosenOrigIdx = item.optionOrder[item.selectedIdx];
+        const isRight = chosenOrigIdx === q.correct;
+        const expTitle = document.getElementById("explanation-title");
+        expTitle.textContent = isRight ? "תשובה נכונה." : "תשובה שגויה.";
+        expTitle.style.color = isRight ? "var(--correct-text)" : "var(--wrong-text)";
+        document.getElementById("explanation-text").textContent = q.explanation;
+        expBox.classList.add("visible");
+      } else {
+        expBox.classList.remove("visible");
       }
 
-      optionButtons.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (q.shuffledOptions[idx].isCorrect) {
-          btn.classList.add("correct");
-        } else if (idx === selectedIdx && !isRight) {
-          btn.classList.add("wrong");
-        }
-      });
-
-      document.getElementById("q-score-live").textContent = `תשובות נכונות: ${score}`;
-
-      const expTitle = document.getElementById("explanation-title");
-      const expText = document.getElementById("explanation-text");
-      const expBox = document.getElementById("explanation-box");
-
-      expTitle.textContent = isRight ? "תשובה נכונה." : "תשובה שגויה.";
-      expTitle.style.color = isRight ? "var(--correct-text)" : "var(--wrong-text)";
-      expText.textContent = q.explanation;
-      expBox.classList.add("visible");
-
-      userHistory.push({
-        questionObj: q,
-        chosenText: chosenOption.text,
-        correctText: correctOption.text,
-        isRight
-      });
-
+      document.getElementById("prev-btn").disabled = idx === 0;
       const nextBtn = document.getElementById("next-btn");
-      nextBtn.textContent = currentIndex < currentQuestions.length - 1 ? "לשאלה הבאה" : "הצג תוצאות מבחן";
-      nextBtn.classList.remove("hidden");
+      nextBtn.textContent = idx < total - 1 ? "לשאלה הבאה" : "הצג תוצאות מבחן";
+    }
+
+    function selectOption(displayIdx) {
+      const item = quizState.items[quizState.currentIndex];
+      if (item.selectedIdx !== null) return;
+      item.selectedIdx = displayIdx;
+      saveQuizState();
+      renderCurrentQuestion();
+    }
+
+    function toggleFlagCurrent() {
+      const item = quizState.items[quizState.currentIndex];
+      item.flagged = !item.flagged;
+      saveQuizState();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (quizState.currentIndex > 0) {
+        quizState.currentIndex--;
+        saveQuizState();
+        renderCurrentQuestion();
+      }
     }
 
     function nextQuestion() {
-      if (currentIndex < currentQuestions.length - 1) {
-        currentIndex++;
-        renderQuestion();
+      if (quizState.currentIndex < quizState.items.length - 1) {
+        quizState.currentIndex++;
+        saveQuizState();
+        renderCurrentQuestion();
       } else {
         showResults();
       }
     }
 
-    function showResults() {
-      document.getElementById("quiz-active").classList.add("hidden");
-      document.getElementById("quiz-results").classList.remove("hidden");
-      document.getElementById("progress-fill").style.width = "100%";
+    function finishQuizEarly() {
+      showResults();
+    }
 
-      const total = currentQuestions.length;
+    function showResults() {
+      quizState.completed = true;
+      saveQuizState();
+
+      document.getElementById("quiz-active").classList.add("hidden");
+      document.getElementById("sticky-quiz-bar").classList.add("hidden");
+      document.getElementById("quiz-results").classList.remove("hidden");
+
+      const total = quizState.items.length;
+      const score = computeScore();
+      const answeredCount = quizState.items.filter(it => it.selectedIdx !== null).length;
       const pct = Math.round((score / total) * 100);
 
       document.getElementById("final-score").textContent = `${pct}%`;
-      document.getElementById("final-stats").textContent = `ענית נכון על ${score} מתוך ${total} שאלות.`;
+      document.getElementById("final-stats").textContent =
+        `ענית נכון על ${score} מתוך ${total} שאלות (נענו ${answeredCount} שאלות).`;
 
-      lastWrongPool = userHistory
-        .filter(item => !item.isRight)
-        .map(item => {
-          const { shuffledOptions, ...baseQuestion } = item.questionObj;
-          return baseQuestion;
-        });
-
-      const retryBtn = document.getElementById("retry-wrong-btn");
-      if (lastWrongPool.length > 0) {
-        retryBtn.classList.remove("hidden");
-        retryBtn.textContent = `תרגל שוב רק את השאלות שבהן טעיתי (${lastWrongPool.length})`;
-      } else {
-        retryBtn.classList.add("hidden");
-      }
-
+      const wrongIds = [];
       const reviewList = document.getElementById("review-list");
       reviewList.innerHTML = "";
 
-      userHistory.forEach((item, idx) => {
+      quizState.items.forEach((item, idx) => {
+        const q = getQuestionById(item.qId);
+        const isAnswered = item.selectedIdx !== null;
+        const chosenOrigIdx = isAnswered ? item.optionOrder[item.selectedIdx] : null;
+        const isRight = isAnswered && chosenOrigIdx === q.correct;
+
+        if (!isRight) {
+          wrongIds.push(q.id);
+        }
+
         const div = document.createElement("div");
-        div.className = `review-item ${item.isRight ? "is-correct" : "is-wrong"}`;
+        const statusClass = !isAnswered ? "is-unanswered" : (isRight ? "is-correct" : "is-wrong");
+        div.className = `review-item ${statusClass}`;
+
+        const userAnswerHtml = !isAnswered
+          ? `<div style="font-size: 0.92rem; margin-bottom: 4px; color: var(--warn-text);"><strong>סטטוס:</strong> לא נענתה</div>`
+          : `<div style="font-size: 0.92rem; margin-bottom: 4px; color: ${isRight ? "var(--correct-text)" : "var(--wrong-text)"};"><strong>התשובה שלך:</strong> ${q.options[chosenOrigIdx]}</div>`;
+
         div.innerHTML = `
-          <div style="font-weight: 700; margin-bottom: 6px;">${idx + 1}. ${item.questionObj.q}</div>
-          <div style="font-size: 0.92rem; margin-bottom: 4px; color: ${item.isRight ? "var(--correct-text)" : "var(--wrong-text)"};">
-            <strong>התשובה שלך:</strong> ${item.chosenText}
-          </div>
-          ${!item.isRight ? `<div style="font-size: 0.92rem; margin-bottom: 4px; color: var(--correct-text);"><strong>התשובה הנכונה:</strong> ${item.correctText}</div>` : ""}
-          <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;"><strong>הסבר:</strong> ${item.questionObj.explanation}</div>
+          <div style="font-weight: 700; margin-bottom: 6px;">${idx + 1}. ${q.q}</div>
+          ${userAnswerHtml}
+          ${!isRight ? `<div style="font-size: 0.92rem; margin-bottom: 4px; color: var(--correct-text);"><strong>התשובה הנכונה:</strong> ${q.options[q.correct]}</div>` : ""}
+          <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 6px;"><strong>הסבר:</strong> ${q.explanation}</div>
         `;
         reviewList.appendChild(div);
       });
+
+      saveWrongIds(wrongIds);
+
+      const retryBtn = document.getElementById("retry-wrong-btn");
+      if (wrongIds.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `תרגל שוב את השאלות שלא נענו נכון (${wrongIds.length})`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
     }
 
-    function renderOpenQuestions() {
-      const container = document.getElementById("open-questions-container");
-      container.innerHTML = "";
-
-      OPEN_QUESTIONS.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "open-q-item";
-        card.innerHTML = `
-          <div class="open-q-title">${item.q}</div>
-          <button type="button" class="btn btn-secondary" style="min-height: 42px; padding: 8px 14px; font-size: 0.9rem;" onclick="toggleOpenAnswer(${idx}, this)">הצג תשובה מלאה</button>
-          <div class="open-q-answer" id="open-ans-${idx}">${item.a}</div>
-        `;
-        container.appendChild(card);
-      });
+    // --- ניהול כרטיסיות לשאלות פתוחות ---
+    function getFilteredOpenIndices() {
+      const all = OPEN_QUESTIONS.map((_, i) => i);
+      if (!openState.onlyReview) return all;
+      const filtered = all.filter(i => openState.ratings[i] !== "mastered");
+      return filtered.length > 0 ? filtered : all;
     }
 
-    function toggleOpenAnswer(idx, btn) {
-      const ans = document.getElementById(`open-ans-${idx}`);
-      const isVisible = ans.classList.toggle("visible");
-      btn.textContent = isVisible ? "הסתר תשובה" : "הצג תשובה מלאה";
+    function renderOpenCard() {
+      const indices = getFilteredOpenIndices();
+      if (!indices.includes(openState.currentIdx)) {
+        openState.currentIdx = indices[0];
+      }
+
+      const pos = indices.indexOf(openState.currentIdx);
+      const qObj = OPEN_QUESTIONS[openState.currentIdx];
+      const masteredCount = Object.values(openState.ratings).filter(v => v === "mastered").length;
+
+      document.getElementById("open-stats").textContent =
+        `כרטיסייה ${pos + 1} מתוך ${indices.length} | נשלטות: ${masteredCount}/${OPEN_QUESTIONS.length}`;
+
+      const filterBtn = document.getElementById("open-filter-btn");
+      filterBtn.textContent = openState.onlyReview ? "הצג את כל 8 השאלות" : "הצג רק לחזרה";
+
+      const rating = openState.ratings[openState.currentIdx];
+      const statusSuffix = rating === "mastered" ? " [סומנה כנשלטת]" : (rating === "review" ? " [מסומנת לחזרה]" : "");
+      document.getElementById("open-card-question").textContent = qObj.q + statusSuffix;
+
+      const ansEl = document.getElementById("open-card-answer");
+      ansEl.textContent = qObj.a;
+      ansEl.classList.remove("visible");
+
+      document.getElementById("open-rating-row").classList.remove("visible");
+      document.getElementById("open-reveal-btn").textContent = "הצג תשובה מלאה מהסיכום";
+
+      document.getElementById("open-prev-btn").disabled = pos <= 0;
+      document.getElementById("open-next-btn").disabled = pos >= indices.length - 1;
     }
 
-    // אתחול שאלות הבדיקה העצמית בטעינה
-    renderOpenQuestions();
+    function revealOpenCard() {
+      const ansEl = document.getElementById("open-card-answer");
+      const ratingRow = document.getElementById("open-rating-row");
+      const btn = document.getElementById("open-reveal-btn");
+      const isVisible = ansEl.classList.toggle("visible");
+      ratingRow.classList.toggle("visible", isVisible);
+      btn.textContent = isVisible ? "הסתר תשובה" : "הצג תשובה מלאה מהסיכום";
+    }
+
+    function rateOpenCard(status) {
+      openState.ratings[openState.currentIdx] = status;
+      saveOpenState();
+      const indices = getFilteredOpenIndices();
+      const pos = indices.indexOf(openState.currentIdx);
+      if (pos >= 0 && pos < indices.length - 1) {
+        openState.currentIdx = indices[pos + 1];
+      }
+      saveOpenState();
+      renderOpenCard();
+    }
+
+    function moveOpenCard(delta) {
+      const indices = getFilteredOpenIndices();
+      const pos = indices.indexOf(openState.currentIdx);
+      const nextPos = pos + delta;
+      if (nextPos >= 0 && nextPos < indices.length) {
+        openState.currentIdx = indices[nextPos];
+        saveOpenState();
+        renderOpenCard();
+      }
+    }
+
+    function toggleOpenFilter() {
+      openState.onlyReview = !openState.onlyReview;
+      saveOpenState();
+      renderOpenCard();
+    }
+
+    function resetOpenProgress() {
+      openState.ratings = {};
+      openState.onlyReview = false;
+      openState.currentIdx = 0;
+      saveOpenState();
+      renderOpenCard();
+    }
+
+    // אתחול ראשוני בטעינת העמוד
+    loadOpenState();
+    updateCountOptions();
+    refreshSetupUI();
+    renderOpenCard();
   </script>
 </body>
 </html>
