@@ -1096,7 +1096,7 @@
 
   <script>
     // הדביקו כאן את מפתח ה-Gemini API שלכם (לשימוש פרטי / POC)
-    const GEMINI_API_KEY = "AIzaSyDsvkIyH6eOWv-BXIrpvv-xrJpiK0Drmsw";
+    const GEMINI_API_KEY = "YOUR_GEMINI_API_KEY_HERE";
 
     // טקסט הסיכום המלא המשמש כמקור הייחוס הבלעדי עבור בדיקת התשובות הפתוחות
     const STUDY_CONTEXT = `
@@ -2525,7 +2525,7 @@ ${qObj.a}
 ${userAnswer}`;
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
