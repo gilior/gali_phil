@@ -529,6 +529,40 @@
     }
 
     /* כרטיסיות אינטראקטיביות לשאלות פתוחות + בדיקת Gemini AI */
+    .api-key-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+    }
+
+    .api-key-bar label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .api-key-bar input {
+      flex: 1;
+      min-width: 180px;
+      min-height: 36px;
+      padding: 6px 10px;
+      font-size: 0.86rem;
+      direction: ltr;
+    }
+
+    .api-key-status {
+      font-size: 0.8rem;
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
     .open-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -872,6 +906,14 @@
     <!-- תצוגת שאלות פתוחות עם בדיקת Gemini AI -->
     <section id="view-open" class="hidden">
       <div class="card">
+        <div class="api-key-bar">
+          <label for="gemini-key-input">מפתח Gemini API (נשמר בדפדפן שלך בלבד):</label>
+          <input type="password" id="gemini-key-input" placeholder="הדבק כאן מפתח API (AIza...)" oninput="saveApiKeyInput()" />
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleApiKeyVisibility()" id="toggle-key-btn">הצג</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearApiKeyInput()">נקה</button>
+          <span class="api-key-status" id="api-key-status"></span>
+        </div>
+
         <div class="open-toolbar">
           <div class="open-stats" id="open-stats">שאלה 1 מתוך 8 | נשלטות: 0/8</div>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
@@ -1095,8 +1137,61 @@
   </div>
 
   <script>
-    // הדביקו כאן את מפתח ה-Gemini API שלכם (לשימוש פרטי / POC)
-    const GEMINI_API_KEY = "AIzaSyDsvkIyH6eOWv-BXIrpvv-xrJpiK0Drmsw";
+    const STORAGE_KEY_API = "phil_gemini_api_key_v1";
+
+    function getStoredApiKey() {
+      try {
+        return (localStorage.getItem(STORAGE_KEY_API) || "").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function initApiKeyInput() {
+      const input = document.getElementById("gemini-key-input");
+      const status = document.getElementById("api-key-status");
+      if (!input) return;
+      const saved = getStoredApiKey();
+      input.value = saved;
+      status.textContent = saved ? "שמור בדפדפן" : "";
+    }
+
+    function saveApiKeyInput() {
+      const input = document.getElementById("gemini-key-input");
+      const status = document.getElementById("api-key-status");
+      const val = (input.value || "").trim();
+      try {
+        if (val) {
+          localStorage.setItem(STORAGE_KEY_API, val);
+          status.textContent = "נשמר בדפדפן";
+        } else {
+          localStorage.removeItem(STORAGE_KEY_API);
+          status.textContent = "";
+        }
+      } catch (e) {}
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById("gemini-key-input");
+      const btn = document.getElementById("toggle-key-btn");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "הסתר";
+      } else {
+        input.type = "password";
+        btn.textContent = "הצג";
+      }
+    }
+
+    function clearApiKeyInput() {
+      const input = document.getElementById("gemini-key-input");
+      const status = document.getElementById("api-key-status");
+      input.value = "";
+      status.textContent = "";
+      try {
+        localStorage.removeItem(STORAGE_KEY_API);
+      } catch (e) {}
+    }
 
     // טקסט הסיכום המלא המשמש כמקור הייחוס הבלעדי עבור בדיקת התשובות הפתוחות
     const STUDY_CONTEXT = `
@@ -2494,9 +2589,11 @@
         return;
       }
 
-      const apiKey = (GEMINI_API_KEY || "").trim();
-      if (!apiKey || apiKey === "YOUR_GEMINI_API_KEY_HERE") {
-        alert("יש להציב מפתח Gemini API בקבוע GEMINI_API_KEY בקוד ה-HTML.");
+      const inputEl = document.getElementById("gemini-key-input");
+      const apiKey = ((inputEl && inputEl.value) || getStoredApiKey() || "").trim();
+      if (!apiKey) {
+        alert("אנא הדבק מפתח Gemini API בשדה המפתח שבראש הכרטיסייה לפני שליחה לבדיקה.");
+        if (inputEl) inputEl.focus();
         return;
       }
 
@@ -2627,6 +2724,7 @@ ${userAnswer}`;
     }
 
     // אתחול ראשוני בטעינת העמוד
+    initApiKeyInput();
     loadOpenState();
     updateCountOptions();
     refreshSetupUI();
