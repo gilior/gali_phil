@@ -593,6 +593,30 @@
       margin-bottom: 14px;
     }
 
+    .open-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .diff-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .diff-badge.hard {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
     .open-q-title {
       font-weight: 700;
       font-size: 1.06rem;
@@ -619,7 +643,7 @@
 
     .open-action-row .btn {
       flex: 1;
-      min-width: 160px;
+      min-width: 170px;
     }
 
     .ai-error-box {
@@ -838,7 +862,7 @@
 
     <nav class="nav-bar" aria-label="תפריט ראשי">
       <button type="button" class="nav-btn active" id="tab-quiz" onclick="switchView('quiz')">מבחן אמריקאי</button>
-      <button type="button" class="nav-btn" id="tab-open" onclick="switchView('open')">שאלות פתוחות (8)</button>
+      <button type="button" class="nav-btn" id="tab-open" onclick="switchView('open')">שאלות פתוחות (11)</button>
       <button type="button" class="nav-btn" id="tab-summary" onclick="switchView('summary')">סיכום והשוואה</button>
     </nav>
 
@@ -925,7 +949,7 @@
         </div>
 
         <div class="open-toolbar">
-          <div class="open-stats" id="open-stats">שאלה 1 מתוך 8 | נשלטות: 0/8</div>
+          <div class="open-stats" id="open-stats">כרטיסייה 1 מתוך 11 | נשלטות: 0/11</div>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <button type="button" class="btn btn-secondary btn-sm" id="open-filter-btn" onclick="toggleOpenFilter()">הצג רק לחזרה</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="resetOpenProgress()">אפס סימונים</button>
@@ -935,17 +959,21 @@
         <div class="open-dots-row" id="open-dots-row" aria-label="מעבר בין שאלות פתוחות"></div>
 
         <div class="open-card-box">
+          <div class="open-q-header">
+            <span class="diff-badge" id="open-diff-badge">רמה</span>
+            <span class="badge" id="open-topic-badge">נושא</span>
+          </div>
           <div class="open-q-title" id="open-card-question"></div>
 
           <div class="open-input-label">
-            <span>התשובה שלך (נשמרת אוטומטית):</span>
+            <span>התשובה שלך (נשמרת אוטומטית; התשובה מהסיכום תוצג רק לאחר שליחה):</span>
             <span id="open-save-indicator" style="font-weight: 400; font-size: 0.82rem;"></span>
           </div>
           <textarea id="open-user-textarea" placeholder="כתוב כאן את תשובתך המלאה לפי הסיכום..." oninput="onOpenTextareaInput()"></textarea>
 
           <div class="open-action-row">
             <button type="button" class="btn btn-accent" id="open-ai-grade-btn" onclick="gradeCurrentOpenWithGemini()">בדוק תשובה ותן ציון (Gemini AI)</button>
-            <button type="button" class="btn btn-secondary" id="open-reveal-btn" onclick="revealOpenCard()">הצג תשובה מלאה מהסיכום</button>
+            <button type="button" class="btn btn-secondary" id="open-submit-only-btn" onclick="submitOpenAnswerWithoutAi()">שלח תשובה והצג תשובת סיכום</button>
           </div>
 
           <div class="ai-error-box" id="ai-error-box"></div>
@@ -2014,43 +2042,88 @@
 
     const OPEN_QUESTIONS = [
       {
+        difficulty: "normal",
+        difficultyLabel: "רמה בסיסית–בינונית",
+        topicLabel: "פיידון (אפלטון)",
         q: "1. מה ההבדל בין 'הכנה למוות' לבין רצון להתאבד, לפי סוקרטס?",
         a: "'הכנה למוות' ('השאיפה למוות') פירושה שהפילוסוף מתרכז כל חייו בנפש ובמחשבה ולא בתאוות הגוף, וכך מתרגל להיפרד מהגוף ואינו מפחד מהמוות. לעומת זאת, אין זה רצון למות או להתאבד – סוקרטס קובע במפורש שאסור לאדם להמית את עצמו."
       },
       {
+        difficulty: "normal",
+        difficultyLabel: "רמה בסיסית–בינונית",
+        topicLabel: "פיידון (אפלטון)",
         q: "2. איך 'טיעון ההפכים' מסייע לסוקרטס להוכיח שהנפש חיה אחרי המוות?",
-        a: "לפי טיעון ההפכים, דברים נוצרים מהפכיהם (כמו ער שנהיה ישן וישן שנהיה ער). מכיוון שהחיים נהיים מתים, גם המתים חייבים לחזור לחיים – אחרת התהליך היה חד-כיווני והכל היה נגמר במוות."
+        a: "לפי טיעון ההפכים, דברים נוצרים מהפכיהם (כמו ער שנהיה ישן וישן נהיה ער). מכיוון שהחיים נהיים מתים, גם המתים חייבים לחזור לחיים – אחרת התהליך היה חד-כיווני והכל היה נגמר במוות."
       },
       {
+        difficulty: "normal",
+        difficultyLabel: "רמה בסיסית–בינונית",
+        topicLabel: "פיידון (אפלטון)",
         q: "3. הסבירו את הדוגמה של שני המקלות (או העצים) השווים: מה היא מראה על 'היזכרות'?",
         a: "בחיים איננו פוגשים בדברים שווים לחלוטין (אף שני עצים או מקלות אינם שווים לגמרי), ובכל זאת אנו יודעים מהו שוויון מושלם ויכולים להשוות לפיו. מכאן שלמידה היא היזכרות: הנפש הייתה קיימת לפני הלידה ופגשה את 'הצורות' (השוויון עצמו) לפני שהתחברה לגוף."
       },
       {
+        difficulty: "normal",
+        difficultyLabel: "רמה בסיסית–בינונית",
+        topicLabel: "פיידון (אפלטון)",
         q: "4. מה ההבדל בין הצורות לבין הדברים שאנחנו רואים בעיניים?",
         a: "הצורות הן רעיונות מושלמים, קבועים, נצחיים ובלתי נראים (כגון היופי עצמו והשוויון עצמו), ורק המחשבה תופסת אותם. לעומת זאת, הדברים שאנו רואים בעיניים הם חומריים, משתנים, לא מושלמים ומתכלים (למשל: חפץ יפה יכול להישבר, אך היופי עצמו אינו נשבר)."
       },
       {
+        difficulty: "normal",
+        difficultyLabel: "רמה בסיסית–בינונית",
+        topicLabel: "ההגיונות (דקארט)",
         q: "5. למה דקארט מפקפק בכל דבר, ומה הוא רוצה למצוא בסוף?",
         a: "דקארט מבין שבילדותו רכש אמונות רבות שחלקן שגויות. לכן הוא משתמש בספק ככלי לבדיקה ואינו מאמין בשום דבר שיש עליו אפילו ספק קטן, כדי למצוא בסוף דבר אחד בטוח וודאי לחלוטין שעליו יוכל לבנות ידע מוצק מהיסוד."
       },
       {
+        difficulty: "normal",
+        difficultyLabel: "רמה בסיסית–בינונית",
+        topicLabel: "ההגיונות (דקארט)",
         q: "6. הסבירו את שלושת השלבים של הספק ב'הגיונות': חושים, חלום, שד מתעתע.",
         a: "1) החושים: החושים עלולים לרמות אותנו (מגדל רחוק נראה עגול ומקרוב מרובע), ולכן אין לסמוך עליהם. 2) טיעון החלום: בחלום הכל נראה ומרגיש אמיתי ואין סימן ברור שמבדיל בין חלום לערות, כך שאולי אנו חולמים כעת. 3) השד המתעתע: ניסוי מחשבה של שד חזק ומרמה המשבש את כל מחשבותינו, כדי לבדוק אם יש דבר שאפילו הוא לא יכול להפוך לשגוי."
       },
       {
+        difficulty: "normal",
+        difficultyLabel: "רמה בסיסית–בינונית",
+        topicLabel: "ההגיונות (דקארט)",
         q: "7. מה הקשר בין 'אני מפקפק' לבין 'אני קיים'? למה השד לא יכול לשבש את זה?",
         a: "הפקפוק הוא פעולה של מחשבה. גם אם השד המתעתע מרמה אותי בכל דבר, חייב להיות 'אני' שיהיה מרומה או שיפקפק. לכן, כל עוד אני חושב או מפקפק, אני בטוח שאני קיים ('אני חושב, משמע אני קיים') – וזו ודאות שהשד אינו יכול לשבש."
       },
       {
+        difficulty: "normal",
+        difficultyLabel: "רמה בסיסית–בינונית",
+        topicLabel: "השוואה: אפלטון מול דקארט",
         q: "8. הסבירו במילים שלכם: באיזה דבר אפלטון ודקארט דומים, ובאיזה דבר הם שונים?",
         a: "דמיון: שניהם טוענים שאין לסמוך רק על החושים, ושהנפש והמחשבה הן הדרך לידיעה אמיתית. שוני: אפלטון יוצא מהנפש ועולם הצורות שאינם מוטלים בספק ומגיע לידיעה דרך היזכרות במטרה להראות שהנפש נשארת אחרי המוות; דקארט יוצא מספק גורף עד לוודאות 'אני קיים' במטרה לבנות ידע בטוח מהיסוד."
+      },
+      {
+        difficulty: "hard",
+        difficultyLabel: "רמה מתקדמת (קשה)",
+        topicLabel: "ההגיונות (דקארט)",
+        q: "9. מדוע דקארט עובר מ'טיעון החלום' לניסוי 'השד המתעתע', וכיצד ניסוי 'חתיכת השעווה' מחזק את מסקנתו על מהות 'האני'?",
+        a: "טיעון החלום מעלה את האפשרות שאין סימן ברור בין חלום לערות, אך 'השד המתעתע' מרחיק לכת כניסוי מחשבה של כוח מרמה שמנסה לשבש את כל המחשבות (ולא מתוך אמונה שהשד קיים באמת), כדי לבדוק אם נותרת ודאות שאינה ניתנת לערעור – והיא 'אני קיים' כ'דבר חושב'. בהמשך, חתיכת השעווה משנה צבע, ריח וצורה כשמתחממת, אך השכל מזהה שזו אותה שעווה ולא החושים; מכאן עולה שאנו מכירים את המחשבה שלנו טוב יותר מהגוף (קודם כל מחשבה, לא גוף)."
+      },
+      {
+        difficulty: "hard",
+        difficultyLabel: "רמה מתקדמת (קשה)",
+        topicLabel: "פיידון (אפלטון)",
+        q: "10. כיצד משתלבים יחד ב'פיידון' טיעון הקרבה, הצורות והטענה שהנפש מביאה חיים כדי לבסס את עמידות הנפש מול המוות?",
+        a: "ב'פיידון', הצורות הן רעיונות מושלמים, קבועים, נצחיים ובלתי נראים שהמחשבה תופסת (כמו היופי עצמו והשוויון עצמו). בטיעון הקרבה, הנפש דומה לצורות הקבועות והבלתי נראות והגוף דומה לדברים הנראים, המשתנים והמתכלים – ולכן הגוף יתפוגג והנפש לא. בסיום השיחה סוקרטס מסכם שהנפש מביאה חיים, ולכן אינה יכולה להיות מתה."
+      },
+      {
+        difficulty: "hard",
+        difficultyLabel: "רמה מתקדמת (קשה)",
+        topicLabel: "השוואה: אפלטון מול דקארט",
+        q: "11. השוו בין אופן השימוש של אפלטון ושל דקארט במחשבה/נפש ובגוף: מדוע שגוי לטעון שנקודת המוצא או הוודאות הראשונה שלהן זהה?",
+        a: "אפלטון יוצא מהנפש ועולם הצורות שאינם מוטלים בספק ומגיע לידיעה במחשבה ובהיזכרות כדי להראות שהנפש נשארת אחרי המוות, תוך שהגוף מפריע והפילוסוף מתאמן להיפרד ממנו. לעומת זאת, דקארט יוצא מספק שיטתי גורף (ככלי בדיקה ולא אמונה שאי אפשר לדעת) עד לוודאות הראשונה 'אני חושב, משמע אני קיים' ('דבר חושב') כדי לבנות ידע בטוח מהיסוד, ורק בהמשך עוסק בביסוס האמון בשכל ובהבחנה בין הנפש החושבת לגוף החומרי."
       }
     ];
 
     const LETTERS = ["א", "ב", "ג", "ד"];
     const STORAGE_KEY_QUIZ = "phil_quiz_state_v2";
     const STORAGE_KEY_WRONG = "phil_quiz_wrong_ids_v2";
-    const STORAGE_KEY_OPEN = "phil_open_state_v3";
+    const STORAGE_KEY_OPEN = "phil_open_state_v4";
 
     let quizState = null;
 
@@ -2059,7 +2132,8 @@
       onlyReview: false,
       ratings: {},
       drafts: {},
-      aiResults: {}
+      aiResults: {},
+      submittedOnly: {}
     };
 
     function shuffleArray(arr) {
@@ -2125,7 +2199,8 @@
             onlyReview: Boolean(parsed.onlyReview),
             ratings: parsed.ratings || {},
             drafts: parsed.drafts || {},
-            aiResults: parsed.aiResults || {}
+            aiResults: parsed.aiResults || {},
+            submittedOnly: parsed.submittedOnly || {}
           };
         }
       } catch (e) {}
@@ -2540,6 +2615,10 @@
         .replace(/"/g, "&quot;");
     }
 
+    function hasSubmittedOpenCard(idx) {
+      return Boolean(openState.aiResults[idx] || openState.submittedOnly[idx]);
+    }
+
     function renderOpenCard() {
       const indices = getFilteredOpenIndices();
       if (!indices.includes(openState.currentIdx)) {
@@ -2555,7 +2634,12 @@
         `כרטיסייה ${pos + 1} מתוך ${indices.length} | נשלטות: ${masteredCount}/${OPEN_QUESTIONS.length}`;
 
       const filterBtn = document.getElementById("open-filter-btn");
-      filterBtn.textContent = openState.onlyReview ? "הצג את כל 8 השאלות" : "הצג רק לחזרה";
+      filterBtn.textContent = openState.onlyReview ? "הצג את כל 11 השאלות" : "הצג רק לחזרה";
+
+      const diffBadge = document.getElementById("open-diff-badge");
+      diffBadge.textContent = qObj.difficultyLabel;
+      diffBadge.classList.toggle("hard", qObj.difficulty === "hard");
+      document.getElementById("open-topic-badge").textContent = qObj.topicLabel;
 
       renderOpenDots();
       showAiError("");
@@ -2570,13 +2654,18 @@
 
       renderAiResultBox(openState.aiResults[idx] || null);
 
+      const isSubmitted = hasSubmittedOpenCard(idx);
       const ansEl = document.getElementById("open-card-answer");
-      ansEl.textContent = "תשובה מלאה מהסיכום: " + qObj.a;
-      ansEl.classList.remove("visible");
+      if (isSubmitted) {
+        ansEl.textContent = "תשובה מלאה מהסיכום: " + qObj.a;
+        ansEl.classList.add("visible");
+      } else {
+        ansEl.textContent = "";
+        ansEl.classList.remove("visible");
+      }
 
       const ratingRow = document.getElementById("open-rating-row");
-      ratingRow.classList.toggle("visible", Boolean(openState.aiResults[idx]));
-      document.getElementById("open-reveal-btn").textContent = "הצג תשובה מלאה מהסיכום";
+      ratingRow.classList.toggle("visible", isSubmitted);
 
       document.getElementById("open-prev-btn").disabled = pos <= 0;
       document.getElementById("open-next-btn").disabled = pos >= indices.length - 1;
@@ -2588,6 +2677,25 @@
       openState.drafts[idx] = val;
       saveOpenState();
       document.getElementById("open-save-indicator").textContent = val.trim() ? "נשמר" : "";
+    }
+
+    function submitOpenAnswerWithoutAi() {
+      const idx = openState.currentIdx;
+      const userAnswer = (document.getElementById("open-user-textarea").value || "").trim();
+      showAiError("");
+
+      if (!userAnswer) {
+        showAiError("יש לכתוב תשובה לפני השליחה כדי לחשוף את תשובת הסיכום.");
+        return;
+      }
+
+      openState.submittedOnly[idx] = true;
+      if (!openState.ratings[idx]) {
+        openState.ratings[idx] = "review";
+      }
+      saveOpenState();
+      renderOpenDots();
+      renderOpenCard();
     }
 
     async function callGeminiModel(modelId, apiKey, systemPrompt, userPrompt) {
@@ -2629,14 +2737,16 @@
       const inputEl = document.getElementById("gemini-key-input");
       const apiKey = ((inputEl && inputEl.value) || getStoredApiKey() || "").trim();
       if (!apiKey) {
-        showAiError("אנא הדבק מפתח Gemini API בשדה המפתח שבראש הכרטיסייה לפני שליחה לבדיקה.");
+        showAiError("אנא הדבק מפתח Gemini API בשדה המפתח שבראש הכרטיסייה לבדיקת AI, או לחץ על 'שלח תשובה והצג תשובת סיכום'.");
         if (inputEl) inputEl.focus();
         return;
       }
 
       const qObj = OPEN_QUESTIONS[idx];
       const gradeBtn = document.getElementById("open-ai-grade-btn");
+      const submitOnlyBtn = document.getElementById("open-submit-only-btn");
       gradeBtn.disabled = true;
+      submitOnlyBtn.disabled = true;
       gradeBtn.innerHTML = `<span class="spinner"></span> בודק תשובה מול הסיכום...`;
 
       const systemPrompt = `אתה בודק מבחנים בפילוסופיה. עליך לבדוק את תשובת התלמיד אך ורק על בסיס סיכום הלימוד המצורף, ללא הוספת מושגים או עובדות חיצוניות שאינם מופיעים בסיכום.
@@ -2659,6 +2769,8 @@ ${qObj.a}
 ${userAnswer}`;
 
       const fallbackModels = [
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
         "gemini-3.5-flash-lite",
         "gemini-3.6-flash",
         "gemini-4-hydrogen",
@@ -2724,11 +2836,16 @@ ${userAnswer}`;
         };
 
         openState.aiResults[idx] = resultObj;
+        openState.submittedOnly[idx] = true;
         openState.ratings[idx] = resultObj.score >= 80 ? "mastered" : "review";
         saveOpenState();
 
         renderOpenDots();
         renderAiResultBox(resultObj);
+
+        const ansEl = document.getElementById("open-card-answer");
+        ansEl.textContent = "תשובה מלאה מהסיכום: " + qObj.a;
+        ansEl.classList.add("visible");
         document.getElementById("open-rating-row").classList.add("visible");
 
         const masteredCount = Object.values(openState.ratings).filter(v => v === "mastered").length;
@@ -2740,17 +2857,9 @@ ${userAnswer}`;
         showAiError("לא ניתן היה להשלים את בדיקת ה-AI: " + err.message);
       } finally {
         gradeBtn.disabled = false;
+        submitOnlyBtn.disabled = false;
         gradeBtn.textContent = "בדוק תשובה ותן ציון (Gemini AI)";
       }
-    }
-
-    function revealOpenCard() {
-      const ansEl = document.getElementById("open-card-answer");
-      const ratingRow = document.getElementById("open-rating-row");
-      const btn = document.getElementById("open-reveal-btn");
-      const isVisible = ansEl.classList.toggle("visible");
-      ratingRow.classList.add("visible");
-      btn.textContent = isVisible ? "הסתר תשובה" : "הצג תשובה מלאה מהסיכום";
     }
 
     function rateOpenCard(status) {
@@ -2785,6 +2894,7 @@ ${userAnswer}`;
     function resetOpenProgress() {
       openState.ratings = {};
       openState.aiResults = {};
+      openState.submittedOnly = {};
       openState.onlyReview = false;
       openState.currentIdx = 0;
       saveOpenState();
