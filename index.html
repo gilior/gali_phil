@@ -16,6 +16,7 @@
       --primary-hover: #172554;
       --primary-soft: #eff6ff;
       --accent: #0f766e;
+      --accent-hover: #115e59;
       --correct-bg: #ecfdf5;
       --correct-border: #059669;
       --correct-text: #065f46;
@@ -159,15 +160,31 @@
       color: var(--text);
     }
 
-    select {
-      min-height: 46px;
+    select, input[type="password"], input[type="text"], textarea {
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: var(--surface);
       color: var(--text);
+      font-family: inherit;
       font-size: 0.95rem;
       width: 100%;
+    }
+
+    select, input[type="password"], input[type="text"] {
+      min-height: 44px;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
     }
 
     .btn {
@@ -183,6 +200,7 @@
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
       text-align: center;
+      gap: 6px;
     }
 
     .btn:disabled {
@@ -197,6 +215,15 @@
 
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
     }
 
     .btn-secondary {
@@ -501,14 +528,14 @@
       border-right: 4px solid var(--warn-border);
     }
 
-    /* כרטיסיות אינטראקטיביות לשאלות פתוחות */
+    /* כרטיסיות אינטראקטיביות לשאלות פתוחות + בדיקת Gemini AI */
     .open-toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
@@ -517,6 +544,13 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       font-weight: 600;
+    }
+
+    .open-dots-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
     .open-card-box {
@@ -530,8 +564,90 @@
     .open-q-title {
       font-weight: 700;
       font-size: 1.06rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.5;
+    }
+
+    .open-input-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .open-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .open-action-row .btn {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .ai-feedback-box {
+      display: none;
+      margin-top: 14px;
+      padding: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .ai-feedback-box.visible {
+      display: block;
+    }
+
+    .ai-grade-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ai-grade-badge {
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .ai-grade-high {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1px solid var(--correct-border);
+    }
+
+    .ai-grade-mid {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .ai-grade-low {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid var(--wrong-border);
+    }
+
+    .ai-section-block {
+      margin-bottom: 8px;
+    }
+
+    .ai-section-block:last-child {
+      margin-bottom: 0;
     }
 
     .open-q-answer {
@@ -608,6 +724,20 @@
       color: var(--primary);
     }
 
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     .hidden {
       display: none !important;
     }
@@ -644,6 +774,9 @@
         font-size: 0.93rem;
         padding: 10px 12px;
       }
+      .open-action-row .btn {
+        min-width: 100%;
+      }
     }
   </style>
 </head>
@@ -651,7 +784,7 @@
   <div class="container">
     <header>
       <h1>הכנה לבוחן בפילוסופיה: פיידון (אפלטון) וההגיונות (דקארט)</h1>
-      <p>מאגר עיוני של 55 שאלות מתוך סיכום הלימוד. ההתקדמות נשמרת אוטומטית בדפדפן, ובכל מבחן השאלות וסדר התשובות מעורבבים.</p>
+      <p>מאגר עיוני של 55 שאלות מתוך סיכום הלימוד, כולל תרגול שאלות פתוחות עם בדיקה ומתן ציון באמצעות Gemini AI על בסיס הסיכום בלבד.</p>
     </header>
 
     <nav class="nav-bar" aria-label="תפריט ראשי">
@@ -736,24 +869,50 @@
       </div>
     </section>
 
-    <!-- תצוגת שאלות פתוחות אינטראקטיביות -->
+    <!-- תצוגת שאלות פתוחות עם בדיקת Gemini AI -->
     <section id="view-open" class="hidden">
       <div class="card">
         <div class="open-toolbar">
           <div class="open-stats" id="open-stats">שאלה 1 מתוך 8 | נשלטות: 0/8</div>
-          <div style="display: flex; gap: 6px;">
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
             <button type="button" class="btn btn-secondary btn-sm" id="open-filter-btn" onclick="toggleOpenFilter()">הצג רק לחזרה</button>
             <button type="button" class="btn btn-secondary btn-sm" onclick="resetOpenProgress()">אפס סימונים</button>
           </div>
         </div>
 
+        <div class="open-dots-row" id="open-dots-row" aria-label="מעבר בין שאלות פתוחות"></div>
+
         <div class="open-card-box">
           <div class="open-q-title" id="open-card-question"></div>
-          <button type="button" class="btn btn-primary btn-sm" id="open-reveal-btn" onclick="revealOpenCard()">הצג תשובה מלאה מהסיכום</button>
+
+          <div class="open-input-label">
+            <span>התשובה שלך (נשמרת אוטומטית):</span>
+            <span id="open-save-indicator" style="font-weight: 400; font-size: 0.82rem;"></span>
+          </div>
+          <textarea id="open-user-textarea" placeholder="כתוב כאן את תשובתך המלאה לפי הסיכום..." oninput="onOpenTextareaInput()"></textarea>
+
+          <div class="open-action-row">
+            <button type="button" class="btn btn-accent" id="open-ai-grade-btn" onclick="gradeCurrentOpenWithGemini()">בדוק תשובה ותן ציון (Gemini AI)</button>
+            <button type="button" class="btn btn-secondary" id="open-reveal-btn" onclick="revealOpenCard()">הצג תשובה מלאה מהסיכום</button>
+          </div>
+
+          <!-- תוצאת בדיקת ה-AI -->
+          <div class="ai-feedback-box" id="ai-feedback-box">
+            <div class="ai-grade-header">
+              <span style="font-weight: 700; color: var(--primary);">משוב בדיקה מבוסס סיכום (Gemini):</span>
+              <span class="ai-grade-badge" id="ai-grade-badge">ציון: --</span>
+            </div>
+            <div class="ai-section-block" id="ai-feedback-summary"></div>
+            <div class="ai-section-block" id="ai-feedback-strengths"></div>
+            <div class="ai-section-block" id="ai-feedback-missing"></div>
+          </div>
+
+          <!-- תשובת ייחוס מלאה מהסיכום -->
           <div class="open-q-answer" id="open-card-answer"></div>
+
           <div class="open-rating-row" id="open-rating-row">
-            <button type="button" class="btn btn-secondary btn-sm" style="border-color: var(--correct-border); color: var(--correct-text);" onclick="rateOpenCard('mastered')">עניתי נכון – סמן כנשלטת</button>
-            <button type="button" class="btn btn-secondary btn-sm" style="border-color: var(--warn-border); color: var(--warn-text);" onclick="rateOpenCard('review')">צריך לחזור על שאלה זו</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="border-color: var(--correct-border); color: var(--correct-text);" onclick="rateOpenCard('mastered')">סמן שאלה כנשלטת</button>
+            <button type="button" class="btn btn-secondary btn-sm" style="border-color: var(--warn-border); color: var(--warn-text);" onclick="rateOpenCard('review')">סמן לחזרה נוספת</button>
           </div>
         </div>
 
@@ -936,6 +1095,48 @@
   </div>
 
   <script>
+    // הדביקו כאן את מפתח ה-Gemini API שלכם (לשימוש פרטי / POC)
+    const GEMINI_API_KEY = "AIzaSyDsvkIyH6eOWv-BXIrpvv-xrJpiK0Drmsw";
+
+    // טקסט הסיכום המלא המשמש כמקור הייחוס הבלעדי עבור בדיקת התשובות הפתוחות
+    const STUDY_CONTEXT = `
+סיכום הכנה לבוחן: פיידון והגיונות
+
+פיידון של אפלטון: המהלך המרכזי
+סוקרטס נמצא בכלא ביום האחרון לחייו, מוקף בחבריו, ומסביר להם למה הוא רגוע לקראת המוות: הנפש שלו תמשיך לחיות גם אחרי שהוא ישתה את הרעל וימות.
+סיפור המסגרת: ביום האחרון לחייו סוקרטס מדבר עם חבריו (ביניהם סימיאס וקבס) ומשתדל להסביר להם מדוע אינו בוכה ואינו מפחד.
+הפילוסוף מתאמן למות ("השאיפה למוות"): הפילוסוף מתרכז כל חייו בנפש ובמחשבה, לא בתאוות הגוף. המוות הוא הפרדה של הנפש מהגוף, ולכן הוא לא אמור לפחד ממנו. זה לא אומר שרוצים למות: סוקרטס אומר שאסור לאדם להמית את עצמו.
+החברים אינם משוכנעים: הם דורשים הוכחות שהנפש אכן נשארת בחיים אחרי המוות, וסוקרטס מביא שלושה טיעונים.
+טיעון ההפכים: דברים נוצרים מהפכיהם: הערות מהשינה והשינה מהערות (ער נהיה ישן וישן נהיה ער). אם החיים נהיים מתים, אז גם המתים חייבים לחזור לחיים, אחרת הכל היה נגמר במוות.
+טיעון ההיזכרות: למידה היא היזכרות (דבר שהנפש כבר ידעה קודם להתחברות לגוף). אנחנו לא פוגשים בחיים בדברים שווים לחלוטין (אף שני עצים או מקלות אינם שווים לחלוטין), אבל יודעים מהו שוויון מושלם. זה מרמז שהנפש הייתה שם לפני הלידה ופגשה את "הצורות".
+הצורות: רעיונות מושלמים וקבועים (היופי עצמו, השוויון עצמו), בלתי נראים, ורק המחשבה תופסת אותם. היופי עצמו לא הולך ונשבר כשיפה נשבר.
+החושים בפיידון: החושים מראים לנו דברים משתנים ולא מושלמים, ולכן אינם דרך טובה לידיעה אמיתית.
+טיעון הקרבה: הנפש דומה לדברים הבלתי נראים, הקבועים והנצחיים, כמו הצורות. הגוף דומה לדברים הנראים, המשתנים והנובלים/מתכלים. לכן הגוף יתפוגג והנפש לא.
+הסיום: סוקרטס מסכם שהנפש מביאה חיים, ולכן לא יכולה להיות מתה. אחרי השיחה הוא שותה את הרעל בשקט.
+
+ההגיונות של דקארט: המהלך המרכזי
+דקארט רוצה לבנות ידע בטוח מהיסוד. לכן הוא מתחיל בפקפוק בכל מה שאפשר לפקפק בו, ומחפש דבר אחד שנותר אחרי הספק.
+המטרה: דקארט מגיע לחשוב שיש בו הרבה אמונות שלמד בילדות, וחלקן טעויות. הוא מחליט להתחיל מהתחלה ולבדוק איפה אפשר להיות בטוח באמת.
+הספק השיטתי (המתודה הספקנית): דקארט מחליט לא להאמין בשום דבר שיש עליו אפילו ספק קטן. הספק הוא כלי לבדיקה, לא הסוף: הוא לא אומר שאי אפשר לדעת דבר.
+החושים יכולים לרמות: לפעמים החושים טועים (מגדל רחוק נראה עגול ומקרוב הוא מרובע), ולכן אין לסמוך עליהם "בעיניים עצומות".
+טיעון החלום: בחלום הכל נראה ומרגיש אמיתי, ואין סימן ברור שמבדיל בין חלום לערות. אז אולי גם עכשיו אני חולם?
+השד המתעתע: דקארט מדמיין שד חזק ומרמה שמשבש את כל מה שאני חושב. זה ניסוי מחשבה: הוא לא מאמין שהשד קיים באמת, הוא רק בודק אם יש משהו שאפילו השד לא יכול לעשות אותו לשגוי.
+הקוגיטו ("אני קיים"): גם אם השד מרמה אותי בכל דבר, חייב להיות מישהו שמרומה. כל עוד אני חושב או מפקפק, אני בטוח שאני קיים ("אני חושב, משמע אני קיים"). זו הוודאות הראשונה שלא נשברת.
+מה אני? "דבר חושב": דקארט מסיק שאני "דבר חושב": מישהו שמפקפק, מבין, מאמין, רוצה וחושב. קודם כל מחשבה, לא גוף.
+חתיכת השעווה: שעווה שמתחממת משנה צבע, ריח וצורה, ועדיין אנחנו יודעים שזו אותה שעווה. השכל מזהה אותה, לא החושים. לכן אנחנו מכירים את המחשבה שלנו טוב יותר מהגוף.
+המשך היצירה: דקארט מנסה להוכיח שאלוהים קיים ושהוא לא מרמה, ולכן אפשר לסמוך על מה שהשכל רואה בבהירות, ובסוף מסביר שהנפש החושבת והגוף החומרי הם שני דברים שונים.
+
+השוואה: אפלטון (פיידון) מול דקארט (ההגיונות)
+- דמיון: שניהם אומרים שאין לסמוך רק על החושים ושהנפש והמחשבה הן דרך לידיעה.
+- חושים: אפלטון – מראים דברים משתנים ולא מושלמים; דקארט – יכולים לרמות אותנו.
+- נקודת מוצא: אפלטון – הנפש ועולם הצורות, שאינם מפקפקים בהם; דקארט – ספק גורף וחיפוש דבר אחד בטוח.
+- איך מגיעים לידיעה אמיתית: אפלטון – במחשבה ובהיזכרות בצורות; דקארט – בספק שיטתי עד שמגיעים למשהו ודאי ("אני קיים").
+- מהי הנפש או המחשבה: אפלטון – בלתי נראית ונצחית, דומה לצורות; דקארט – דבר חושב שהוודאות על קיומו היא הבטוחה ביותר.
+- היחס לגוף: אפלטון – הגוף מפריע, והפילוסוף מתאמן להיפרד ממנו; דקארט – הגוף לא בטוח בהתחלה, הנפש יודעת טוב יותר.
+- מה רוצים להראות: אפלטון – שהנפש נשארת אחרי המוות; דקארט – שיש ידע בטוח שאפשר לבנות עליו.
+- דוגמה בולטת: אפלטון – שני עצים שווים ורעיון השוויון המושלם; דקארט – חתיכת השעווה והשד המתעתע.
+`;
+
     const QUESTION_BANK = [
       // --- פיידון (אפלטון) - 22 שאלות ---
       {
@@ -1752,18 +1953,17 @@
     const LETTERS = ["א", "ב", "ג", "ד"];
     const STORAGE_KEY_QUIZ = "phil_quiz_state_v2";
     const STORAGE_KEY_WRONG = "phil_quiz_wrong_ids_v2";
-    const STORAGE_KEY_OPEN = "phil_open_state_v2";
+    const STORAGE_KEY_OPEN = "phil_open_state_v3";
 
-    // מצב המבחן האמריקאי
-    // כל פריט ב-quizItems: { qId, optionOrder: [0..3], selectedIdx: null|number, flagged: boolean }
     let quizState = null;
-    let activeView = "quiz";
 
-    // מצב שאלות פתוחות
+    // מצב שאלות פתוחות: כולל טיוטות טקסט, דירוג עצמי ומשוב AI שמור לכל שאלה
     let openState = {
       currentIdx: 0,
       onlyReview: false,
-      ratings: {} // { [idx]: 'mastered' | 'review' }
+      ratings: {},   // { [idx]: 'mastered' | 'review' }
+      drafts: {},    // { [idx]: string }
+      aiResults: {}  // { [idx]: { score, verdict, strengths, missing } }
     };
 
     function shuffleArray(arr) {
@@ -1827,12 +2027,15 @@
           openState = {
             currentIdx: parsed.currentIdx || 0,
             onlyReview: Boolean(parsed.onlyReview),
-            ratings: parsed.ratings || {}
+            ratings: parsed.ratings || {},
+            drafts: parsed.drafts || {},
+            aiResults: parsed.aiResults || {}
           };
         }
       } catch (e) {}
     }
 
+    // --- מבחן אמריקאי ---
     function updateCountOptions() {
       const topic = document.getElementById("topic-select").value;
       const countSelect = document.getElementById("count-select");
@@ -1888,7 +2091,6 @@
     }
 
     function switchView(viewName) {
-      activeView = viewName;
       document.getElementById("view-quiz").classList.toggle("hidden", viewName !== "quiz");
       document.getElementById("view-open").classList.toggle("hidden", viewName !== "open");
       document.getElementById("view-summary").classList.toggle("hidden", viewName !== "summary");
@@ -2173,12 +2375,64 @@
       }
     }
 
-    // --- ניהול כרטיסיות לשאלות פתוחות ---
+    // --- ניהול שאלות פתוחות + בדיקת Gemini AI ---
     function getFilteredOpenIndices() {
       const all = OPEN_QUESTIONS.map((_, i) => i);
       if (!openState.onlyReview) return all;
       const filtered = all.filter(i => openState.ratings[i] !== "mastered");
       return filtered.length > 0 ? filtered : all;
+    }
+
+    function renderOpenDots() {
+      const row = document.getElementById("open-dots-row");
+      row.innerHTML = "";
+      OPEN_QUESTIONS.forEach((_, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-dot";
+        btn.textContent = i + 1;
+        if (i === openState.currentIdx) btn.classList.add("current");
+        if (openState.ratings[i] === "mastered") btn.classList.add("answered-right");
+        if (openState.ratings[i] === "review") btn.classList.add("answered-wrong");
+        btn.onclick = () => {
+          openState.currentIdx = i;
+          saveOpenState();
+          renderOpenCard();
+        };
+        row.appendChild(btn);
+      });
+    }
+
+    function renderAiResultBox(result) {
+      const box = document.getElementById("ai-feedback-box");
+      if (!result) {
+        box.classList.remove("visible");
+        return;
+      }
+
+      const badge = document.getElementById("ai-grade-badge");
+      const numericScore = Number(result.score);
+      badge.textContent = `ציון: ${numericScore}/100`;
+      badge.className = "ai-grade-badge " + (
+        numericScore >= 80 ? "ai-grade-high" : (numericScore >= 55 ? "ai-grade-mid" : "ai-grade-low")
+      );
+
+      document.getElementById("ai-feedback-summary").innerHTML =
+        `<strong>הערכה כללית:</strong> ${escapeHtml(result.verdict || "")}`;
+      document.getElementById("ai-feedback-strengths").innerHTML =
+        `<strong>נקודות נכונות לפי הסיכום:</strong> ${escapeHtml(result.strengths || "—")}`;
+      document.getElementById("ai-feedback-missing").innerHTML =
+        `<strong>נקודות חסרות או לא מדויקות לפי הסיכום:</strong> ${escapeHtml(result.missing || "אין")}`;
+
+      box.classList.add("visible");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function renderOpenCard() {
@@ -2187,8 +2441,9 @@
         openState.currentIdx = indices[0];
       }
 
-      const pos = indices.indexOf(openState.currentIdx);
-      const qObj = OPEN_QUESTIONS[openState.currentIdx];
+      const idx = openState.currentIdx;
+      const pos = indices.indexOf(idx);
+      const qObj = OPEN_QUESTIONS[idx];
       const masteredCount = Object.values(openState.ratings).filter(v => v === "mastered").length;
 
       document.getElementById("open-stats").textContent =
@@ -2197,19 +2452,131 @@
       const filterBtn = document.getElementById("open-filter-btn");
       filterBtn.textContent = openState.onlyReview ? "הצג את כל 8 השאלות" : "הצג רק לחזרה";
 
-      const rating = openState.ratings[openState.currentIdx];
+      renderOpenDots();
+
+      const rating = openState.ratings[idx];
       const statusSuffix = rating === "mastered" ? " [סומנה כנשלטת]" : (rating === "review" ? " [מסומנת לחזרה]" : "");
       document.getElementById("open-card-question").textContent = qObj.q + statusSuffix;
 
+      const textarea = document.getElementById("open-user-textarea");
+      textarea.value = openState.drafts[idx] || "";
+      document.getElementById("open-save-indicator").textContent = textarea.value.trim() ? "טיוטה שמורה" : "";
+
+      // הצגת משוב AI שמור לשאלה זו אם קיים
+      renderAiResultBox(openState.aiResults[idx] || null);
+
       const ansEl = document.getElementById("open-card-answer");
-      ansEl.textContent = qObj.a;
+      ansEl.textContent = "תשובה מלאה מהסיכום: " + qObj.a;
       ansEl.classList.remove("visible");
 
-      document.getElementById("open-rating-row").classList.remove("visible");
+      const ratingRow = document.getElementById("open-rating-row");
+      ratingRow.classList.toggle("visible", Boolean(openState.aiResults[idx]));
       document.getElementById("open-reveal-btn").textContent = "הצג תשובה מלאה מהסיכום";
 
       document.getElementById("open-prev-btn").disabled = pos <= 0;
       document.getElementById("open-next-btn").disabled = pos >= indices.length - 1;
+    }
+
+    function onOpenTextareaInput() {
+      const idx = openState.currentIdx;
+      const val = document.getElementById("open-user-textarea").value;
+      openState.drafts[idx] = val;
+      saveOpenState();
+      document.getElementById("open-save-indicator").textContent = val.trim() ? "נשמר" : "";
+    }
+
+    async function gradeCurrentOpenWithGemini() {
+      const idx = openState.currentIdx;
+      const userAnswer = (document.getElementById("open-user-textarea").value || "").trim();
+
+      if (!userAnswer) {
+        alert("אנא כתוב תשובה בתיבת הטקסט לפני שליחה לבדיקה.");
+        return;
+      }
+
+      const apiKey = (GEMINI_API_KEY || "").trim();
+      if (!apiKey || apiKey === "YOUR_GEMINI_API_KEY_HERE") {
+        alert("יש להציב מפתח Gemini API בקבוע GEMINI_API_KEY בקוד ה-HTML.");
+        return;
+      }
+
+      const qObj = OPEN_QUESTIONS[idx];
+      const gradeBtn = document.getElementById("open-ai-grade-btn");
+      gradeBtn.disabled = true;
+      gradeBtn.innerHTML = `<span class="spinner"></span> בודק תשובה מול הסיכום...`;
+
+      const systemPrompt = `אתה בודק מבחנים בפילוסופיה. עליך לבדוק את תשובת התלמיד אך ורק על בסיס סיכום הלימוד המצורף, ללא הוספת מושגים או עובדות חיצוניות שאינם מופיעים בסיכום.
+החזר תשובה בפורמט JSON בלבד (ללא סימני markdown מסביב) עם השדות הבאים:
+- "score": מספר שלם בין 0 ל-100 המשקף את מידת הדיוק והשלמות ביחס לסיכום.
+- "verdict": משפט סיכום קצר וברור בעברית.
+- "strengths": פירוט הנקודות הנכונות שהתלמיד ציין על פי הסיכום.
+- "missing": פירוט הנקודות החשובות מהסיכום שהתלמיד החסיר או ניסח באופן לא מדויק (אם התשובה מלאה, כתוב "התשובה מכסה את כל הנקודות הנדרשות מהסיכום").`;
+
+      const userPrompt = `סיכום הלימוד (מקור הייחוס הבלעדי):
+${STUDY_CONTEXT}
+
+השאלה:
+${qObj.q}
+
+תשובת הייחוס המלאה מתוך הסיכום:
+${qObj.a}
+
+תשובת התלמיד לבדיקה:
+${userAnswer}`;
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          const msg = errData?.error?.message || `שגיאת תקשורת (${response.status})`;
+          throw new Error(msg);
+        }
+
+        const data = await response.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        const parsed = JSON.parse(cleaned);
+
+        const resultObj = {
+          score: Math.max(0, Math.min(100, Math.round(Number(parsed.score) || 0))),
+          verdict: parsed.verdict || "",
+          strengths: parsed.strengths || "",
+          missing: parsed.missing || ""
+        };
+
+        openState.aiResults[idx] = resultObj;
+        // סימון אוטומטי ראשוני לפי הציון (ניתן לשינוי ידני)
+        openState.ratings[idx] = resultObj.score >= 80 ? "mastered" : "review";
+        saveOpenState();
+
+        renderOpenDots();
+        renderAiResultBox(resultObj);
+        document.getElementById("open-rating-row").classList.add("visible");
+
+        const masteredCount = Object.values(openState.ratings).filter(v => v === "mastered").length;
+        const indices = getFilteredOpenIndices();
+        const pos = indices.indexOf(idx);
+        document.getElementById("open-stats").textContent =
+          `כרטיסייה ${pos + 1} מתוך ${indices.length} | נשלטות: ${masteredCount}/${OPEN_QUESTIONS.length}`;
+      } catch (err) {
+        alert("לא ניתן היה להשלים את בדיקת ה-AI: " + err.message);
+      } finally {
+        gradeBtn.disabled = false;
+        gradeBtn.textContent = "בדוק תשובה ותן ציון (Gemini AI)";
+      }
     }
 
     function revealOpenCard() {
@@ -2217,7 +2584,7 @@
       const ratingRow = document.getElementById("open-rating-row");
       const btn = document.getElementById("open-reveal-btn");
       const isVisible = ansEl.classList.toggle("visible");
-      ratingRow.classList.toggle("visible", isVisible);
+      ratingRow.classList.add("visible");
       btn.textContent = isVisible ? "הסתר תשובה" : "הצג תשובה מלאה מהסיכום";
     }
 
@@ -2252,6 +2619,7 @@
 
     function resetOpenProgress() {
       openState.ratings = {};
+      openState.aiResults = {};
       openState.onlyReview = false;
       openState.currentIdx = 0;
       saveOpenState();
