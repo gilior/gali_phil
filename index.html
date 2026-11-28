@@ -635,15 +635,7 @@
     }
 
     .open-action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       margin-top: 12px;
-    }
-
-    .open-action-row .btn {
-      flex: 1;
-      min-width: 170px;
     }
 
     .ai-error-box {
@@ -847,9 +839,6 @@
         font-size: 0.93rem;
         padding: 10px 12px;
       }
-      .open-action-row .btn {
-        min-width: 100%;
-      }
     }
   </style>
 </head>
@@ -966,14 +955,13 @@
           <div class="open-q-title" id="open-card-question"></div>
 
           <div class="open-input-label">
-            <span>התשובה שלך (נשמרת אוטומטית; התשובה מהסיכום תוצג רק לאחר שליחה):</span>
+            <span>התשובה שלך (נשמרת אוטומטית; התשובה מהסיכום תוצג רק לאחר שליחה ובדיקה ב-Gemini):</span>
             <span id="open-save-indicator" style="font-weight: 400; font-size: 0.82rem;"></span>
           </div>
           <textarea id="open-user-textarea" placeholder="כתוב כאן את תשובתך המלאה לפי הסיכום..." oninput="onOpenTextareaInput()"></textarea>
 
           <div class="open-action-row">
-            <button type="button" class="btn btn-accent" id="open-ai-grade-btn" onclick="gradeCurrentOpenWithGemini()">בדוק תשובה ותן ציון (Gemini AI)</button>
-            <button type="button" class="btn btn-secondary" id="open-submit-only-btn" onclick="submitOpenAnswerWithoutAi()">שלח תשובה והצג תשובת סיכום</button>
+            <button type="button" class="btn btn-accent btn-full" id="open-ai-grade-btn" onclick="gradeCurrentOpenWithGemini()">שלח תשובה לבדיקה וציון (Gemini AI)</button>
           </div>
 
           <div class="ai-error-box" id="ai-error-box"></div>
@@ -2123,7 +2111,7 @@
     const LETTERS = ["א", "ב", "ג", "ד"];
     const STORAGE_KEY_QUIZ = "phil_quiz_state_v2";
     const STORAGE_KEY_WRONG = "phil_quiz_wrong_ids_v2";
-    const STORAGE_KEY_OPEN = "phil_open_state_v4";
+    const STORAGE_KEY_OPEN = "phil_open_state_v5";
 
     let quizState = null;
 
@@ -2132,8 +2120,7 @@
       onlyReview: false,
       ratings: {},
       drafts: {},
-      aiResults: {},
-      submittedOnly: {}
+      aiResults: {}
     };
 
     function shuffleArray(arr) {
@@ -2199,8 +2186,7 @@
             onlyReview: Boolean(parsed.onlyReview),
             ratings: parsed.ratings || {},
             drafts: parsed.drafts || {},
-            aiResults: parsed.aiResults || {},
-            submittedOnly: parsed.submittedOnly || {}
+            aiResults: parsed.aiResults || {}
           };
         }
       } catch (e) {}
@@ -2615,10 +2601,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    function hasSubmittedOpenCard(idx) {
-      return Boolean(openState.aiResults[idx] || openState.submittedOnly[idx]);
-    }
-
     function renderOpenCard() {
       const indices = getFilteredOpenIndices();
       if (!indices.includes(openState.currentIdx)) {
@@ -2652,11 +2634,11 @@
       textarea.value = openState.drafts[idx] || "";
       document.getElementById("open-save-indicator").textContent = textarea.value.trim() ? "טיוטה שמורה" : "";
 
-      renderAiResultBox(openState.aiResults[idx] || null);
+      const gradedResult = openState.aiResults[idx] || null;
+      renderAiResultBox(gradedResult);
 
-      const isSubmitted = hasSubmittedOpenCard(idx);
       const ansEl = document.getElementById("open-card-answer");
-      if (isSubmitted) {
+      if (gradedResult) {
         ansEl.textContent = "תשובה מלאה מהסיכום: " + qObj.a;
         ansEl.classList.add("visible");
       } else {
@@ -2665,7 +2647,7 @@
       }
 
       const ratingRow = document.getElementById("open-rating-row");
-      ratingRow.classList.toggle("visible", isSubmitted);
+      ratingRow.classList.toggle("visible", Boolean(gradedResult));
 
       document.getElementById("open-prev-btn").disabled = pos <= 0;
       document.getElementById("open-next-btn").disabled = pos >= indices.length - 1;
@@ -2677,25 +2659,6 @@
       openState.drafts[idx] = val;
       saveOpenState();
       document.getElementById("open-save-indicator").textContent = val.trim() ? "נשמר" : "";
-    }
-
-    function submitOpenAnswerWithoutAi() {
-      const idx = openState.currentIdx;
-      const userAnswer = (document.getElementById("open-user-textarea").value || "").trim();
-      showAiError("");
-
-      if (!userAnswer) {
-        showAiError("יש לכתוב תשובה לפני השליחה כדי לחשוף את תשובת הסיכום.");
-        return;
-      }
-
-      openState.submittedOnly[idx] = true;
-      if (!openState.ratings[idx]) {
-        openState.ratings[idx] = "review";
-      }
-      saveOpenState();
-      renderOpenDots();
-      renderOpenCard();
     }
 
     async function callGeminiModel(modelId, apiKey, systemPrompt, userPrompt) {
@@ -2737,17 +2700,15 @@
       const inputEl = document.getElementById("gemini-key-input");
       const apiKey = ((inputEl && inputEl.value) || getStoredApiKey() || "").trim();
       if (!apiKey) {
-        showAiError("אנא הדבק מפתח Gemini API בשדה המפתח שבראש הכרטיסייה לבדיקת AI, או לחץ על 'שלח תשובה והצג תשובת סיכום'.");
+        showAiError("אנא הדבק מפתח Gemini API בשדה המפתח שבראש הכרטיסייה לפני שליחה לבדיקה.");
         if (inputEl) inputEl.focus();
         return;
       }
 
       const qObj = OPEN_QUESTIONS[idx];
       const gradeBtn = document.getElementById("open-ai-grade-btn");
-      const submitOnlyBtn = document.getElementById("open-submit-only-btn");
       gradeBtn.disabled = true;
-      submitOnlyBtn.disabled = true;
-      gradeBtn.innerHTML = `<span class="spinner"></span> בודק תשובה מול הסיכום...`;
+      gradeBtn.innerHTML = `<span class="spinner"></span> שולח תשובה ובודק מול הסיכום...`;
 
       const systemPrompt = `אתה בודק מבחנים בפילוסופיה. עליך לבדוק את תשובת התלמיד אך ורק על בסיס סיכום הלימוד המצורף, ללא הוספת מושגים או עובדות חיצוניות שאינם מופיעים בסיכום.
 החזר תשובה בפורמט JSON בלבד (ללא סימני markdown מסביב) עם השדות הבאים:
@@ -2836,7 +2797,6 @@ ${userAnswer}`;
         };
 
         openState.aiResults[idx] = resultObj;
-        openState.submittedOnly[idx] = true;
         openState.ratings[idx] = resultObj.score >= 80 ? "mastered" : "review";
         saveOpenState();
 
@@ -2857,8 +2817,7 @@ ${userAnswer}`;
         showAiError("לא ניתן היה להשלים את בדיקת ה-AI: " + err.message);
       } finally {
         gradeBtn.disabled = false;
-        submitOnlyBtn.disabled = false;
-        gradeBtn.textContent = "בדוק תשובה ותן ציון (Gemini AI)";
+        gradeBtn.textContent = "שלח תשובה לבדיקה וציון (Gemini AI)";
       }
     }
 
@@ -2894,7 +2853,6 @@ ${userAnswer}`;
     function resetOpenProgress() {
       openState.ratings = {};
       openState.aiResults = {};
-      openState.submittedOnly = {};
       openState.onlyReview = false;
       openState.currentIdx = 0;
       saveOpenState();
